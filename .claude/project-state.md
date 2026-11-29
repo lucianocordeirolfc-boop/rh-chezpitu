@@ -8,12 +8,20 @@
 ## Identificação
 
 - **Projeto:** RH Chez Pitu — Sistema de Gestão de Pessoal (SPA web)
-- **Versão atual:** `20261129.06` (exibida como `v2026.11.29.06`) — fonte: `js/version.js`
+- **Versão atual:** `20261129.07` (exibida como `v2026.11.29.07`) — fonte: `js/version.js`
 - **Branch atual:** `main` — sincronizado com `origin/main`
-- **Último commit de código:** `704d9e1` — feat(escala): 2ª folga 5x2 entra quando
-  passaria de 5 dias seguidos (+ carimbo)
-- **Status geral:** 🟢 EM PRODUÇÃO — `20261129.06`, aguardando aprovação do
-  usuário (`20261129.05` também sem aprovação registrada). Pendente do usuário: configurar Jéssica (Folga fixa Sábado + 2ª folga fixa Domingo) no Cadastro.
+- **Último commit de código:** `d8b682d` — feat(escala): alerta de compensação sem
+  CO + correções de CO (+ carimbo)
+- **Status geral:** 🟢 EM PRODUÇÃO — `20261129.07`, aguardando aprovação do
+  usuário (`.05` e `.06` também sem aprovação registrada). Pendente: decidir
+  compensações da Cinthia (Pengold) em dias de férias (01/07 e 03/07). Pendente do usuário: configurar Jéssica (Folga fixa Sábado + 2ª folga fixa Domingo) no Cadastro.
+
+## 🆕 2026-11-29 (12) — Alerta compensação sem CO (PUBLICADO, `20261129.07`, commit `d8b682d`)
+
+- Painel na Escala + seletor do CO oferece feriado já compensado no dia.
+- Dados corrigidos (autorizado): Edna, Tatiane, Catherina, Cristiane,
+  Jefferson, André Elias, Hyorram — CO religado ao feriado.
+- validate 42/42, test 47/47. Aguardando aprovação do usuário.
 
 ## 🆕 2026-11-29 (10) — 2ª folga no 6º dia (PUBLICADO, `20261129.06`, commit `704d9e1`)
 

@@ -1,3 +1,10 @@
+2026-11-29 (12) - Escala: alerta de compensacao de feriado sem CO + correcoes de CO (20261129.07)
+- [NOVO] Painel "Compensacao de feriado sem CO na escala": dia em que o feriado registra a compensacao mas a escala mostra outro codigo (so aviso)
+- [AJUSTE] Seletor do CO oferece o feriado ja compensado naquele dia, para religar pela tela
+- [DADO] CO religado (autorizado): Edna 16/11, Tatiane 19/11, Catherina 09/06, Cristiane 10/06, Jefferson 10/06 (Chez Pitu); Andre Elias 10/06, Hyorram 21/06 (Pengold)
+- Arquivos: js/data.js, js/escala.js, scripts/verify-compensacao-sem-co.mjs, scripts/run-validate.mjs
+- verify-compensacao-sem-co 23/23; npm test 47/47; npm run validate 42/42
+
 2026-11-29 (10) - Escala: 2a folga 5x2 entra quando passaria de 5 dias seguidos (20261129.06)
 - [CORRECAO] Semana com domingo de folga: a 2a folga 5x2 tambem e lancada quando, sem ela, o funcionario passaria de 5 dias seguidos sem folga (caso Rosana 28/12/2026)
 - [REGRA] Nao retroativo (desde 21/12/2026); lancamento manual no dia prevalece; nenhum dado gravado muda

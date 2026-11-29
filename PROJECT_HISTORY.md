@@ -32,7 +32,9 @@ Pedido: "corrija os outros e crie o alerta".
 - **Testes:** nova suíte `verify-compensacao-sem-co` (23) no validate.
   npm test 47/47; npm run validate 42/42.
 
-**Publicação:** pendente de autorização.
+**Publicação:** versão `20261129.07`, commit `d8b682d` (feito pelo usuário,
+junto com o histórico da entrada 11) + carimbo; deploy e push executados pelo
+usuário em 2026-11-29.
 
 ## 2026-11-29 (11) — Correção de dado: CO da Edna (16/11) e da Tatiane (19/11)
 
