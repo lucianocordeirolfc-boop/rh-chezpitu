@@ -24,7 +24,8 @@ permita salvar a escala, apenas para eles, demais regras mantidas".
 - Nenhum dado de produção alterado.
 
 **Publicação:** versão `20261129.03`, commit `9b56afa` + carimbo; commit e
-deploy autorizados pelo usuário em 2026-11-29 ("sim"). Push pendente de autorização.
+deploy autorizados pelo usuário em 2026-11-29 ("sim"); push autorizado em seguida ("sim").
+**Aprovação:** usuário aprovou a `20261129.03` em 2026-11-29 ("tudo certo, aprovado").
 (Comentários no código citam "2026-11-30" por engano; a data correta é 29/11.)
 
 ## 2026-11-29 (4) — Encerramento da sessão

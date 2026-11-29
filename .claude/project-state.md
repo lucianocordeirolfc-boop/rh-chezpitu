@@ -12,15 +12,15 @@
 - **Branch atual:** `main` — sincronizado com `origin/main`
 - **Último commit de código:** `9b56afa` — feat(escala): cobertura de Fernando (NM)
   e Carlos Andrey (NR) apenas alerta (+ carimbo)
-- **Status geral:** 🟢 EM PRODUÇÃO — `20261129.03`, aguardando aprovação
-  (`20261129.02` aprovada em 2026-11-29). Pendente do usuário: configurar Jéssica (Folga fixa Sábado + 2ª
+- **Status geral:** 🟢 EM PRODUÇÃO — `20261129.03`, **aprovada pelo usuário
+  em 2026-11-29**. Pendente do usuário: configurar Jéssica (Folga fixa Sábado + 2ª
   folga fixa Domingo) na tela do Cadastro.
 
-## 🆕 2026-11-29 (5) — NM/NR só alerta (PUBLICADO `20261129.03`, commit `9b56afa`, aguardando aprovação)
+## 🆕 2026-11-29 (5) — NM/NR só alerta (APROVADO, `20261129.03`, commit `9b56afa`)
 
 - Fernando (NM) e Carlos Andrey (NR): falta de cobertura só alerta e a escala
   salva; TR/TM/MR e domingos da Rosana seguem bloqueando.
-- Pendente: autorização do push; aprovação do usuário.
+- Aprovado pelo usuário em 2026-11-29 ("tudo certo, aprovado").
 
 ## 🏁 Sessão 2026-11-29 encerrada
 
