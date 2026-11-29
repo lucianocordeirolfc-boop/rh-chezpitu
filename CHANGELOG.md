@@ -1,3 +1,9 @@
+2026-11-29 (10) - Escala: 2a folga 5x2 entra quando passaria de 5 dias seguidos (20261129.06)
+- [CORRECAO] Semana com domingo de folga: a 2a folga 5x2 tambem e lancada quando, sem ela, o funcionario passaria de 5 dias seguidos sem folga (caso Rosana 28/12/2026)
+- [REGRA] Nao retroativo (desde 21/12/2026); lancamento manual no dia prevalece; nenhum dado gravado muda
+- Arquivos: js/data.js, scripts/verify-segunda-folga.mjs, verify-folga-sexto-dia.mjs, verify-cobertura-domingos.mjs
+- npm test 47/47; npm run validate 41/41
+
 2026-11-29 (9) - Escala: salvar sempre - todas as regras viram so alerta (20261129.05)
 - [AJUSTE] 5x2, domingos intercalados, cobertura de posto (TR/TM/MR/NM/NR) e folga no 6o dia nao impedem mais salvar; aparecem como aviso na mensagem "Escala salva com avisos" e nas faixas da tela
 - [CORRECAO] Rosana 21-27/12 com 1 folga: a escala salva (com aviso da 5x2)

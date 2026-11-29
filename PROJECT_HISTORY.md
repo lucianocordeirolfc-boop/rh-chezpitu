@@ -27,7 +27,8 @@ folga 5x2 porém não aparece na escala."
   verify-folga-sexto-dia e verify-cobertura-domingos ajustados ao novo
   comportamento. npm test 47/47; npm run validate 41/41.
 
-**Publicação:** pendente de autorização.
+**Publicação:** versão `20261129.06`, commit `704d9e1` + carimbo; commit,
+deploy e push autorizados pelo usuário em 2026-11-29 ("sim").
 
 ## 2026-11-29 (9) — Escala salva sempre: todas as regras viram só alerta
 

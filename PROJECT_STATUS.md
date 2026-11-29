@@ -9,16 +9,17 @@ Cursor: OK
 
 ## Status Geral
 
-**Versão:** 20261129.05 (Escala: salvar sempre — todas as regras viram só alerta)
+**Versão:** 20261129.06 (Escala: 2ª folga 5x2 entra quando passaria de 5 dias seguidos)
 **Data:** 2026-11-29
 **Status:** ✅ Publicado em Produção (Firebase Hosting) — aguardando aprovação do usuário.
 
 ## Último Deploy
 
 Data: 29/11/2026
-Versão: 20261129.05 (Firebase Hosting — chez-pitu-rh), commit `a6fafe4` (+ carimbo),
+Versão: 20261129.06 (Firebase Hosting — chez-pitu-rh), commit `704d9e1` (+ carimbo),
 push em `origin/main`. Nenhuma regra bloqueia o salvamento da escala: 5x2,
-domingos intercalados, cobertura de posto e folga no 6º dia são só alerta.
+domingos intercalados, cobertura de posto e folga no 6º dia são só alerta;
+2ª folga 5x2 entra também quando passaria de 5 dias seguidos (caso Rosana 28/12).
 
 ## Deploy anterior (4)
 
