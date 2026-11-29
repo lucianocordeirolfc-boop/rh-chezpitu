@@ -22,7 +22,16 @@
   salva; TR/TM/MR e domingos da Rosana seguem bloqueando.
 - Aprovado pelo usuário em 2026-11-29 ("tudo certo, aprovado").
 
-## 🏁 Sessão 2026-11-29 encerrada
+## 🏁 Sessão 2026-11-29 encerrada (2ª vez — após a `20261129.03`)
+
+- Última tarefa concluída: `20261129.03` aprovada (commits `9b56afa`,
+  `c7db4ae`, `b6d70f5`); Git limpo e sincronizado. Nada em andamento.
+- Próximos passos (usuário, pela tela): posto dos 5 titulares no cadastro;
+  coberturas TR/TM/MR de dez/2026; folga da Rosana em 06/12 se preciso; Jéssica.
+- Técnico menor: comentários "2026-11-30" no código → corrigir para 29/11 na
+  próxima alteração.
+
+### Encerramento anterior (mesmo dia)
 
 - Última tarefa concluída: `20261129.02` aprovada (commits `7b3c5e5`,
   `831bfd4`, `775032b`); Git limpo e sincronizado.

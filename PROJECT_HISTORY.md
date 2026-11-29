@@ -7,6 +7,17 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-11-29 (6) — Encerramento da sessão
+
+Sessão encerrada a pedido do usuário. Entregue e aprovado: `20261129.03`
+(cobertura de Fernando/NM e Carlos Andrey/NR apenas alerta), além da
+`20261129.02` já encerrada antes. Pendências do usuário (pela tela): conferir o
+posto dos 5 titulares no cadastro; lançar coberturas TR/TM/MR de dez/2026 (e a
+folga da Rosana em 06/12 se trabalhou em 29/11); configurar a Jéssica. Ajuste
+técnico menor pendente: comentários em js/data.js, js/scale-rules.js e
+js/escala.js citam "2026-11-30" (data correta 29/11) — corrigir na próxima
+alteração de código. Só documentação; sem deploy.
+
 ## 2026-11-29 (5) — Cobertura de Fernando (NM) e Carlos Andrey (NR) vira só alerta
 
 Pedido: "ao invés de não permitir salvar a escala, mantenha apenas o alerta e
