@@ -8,7 +8,7 @@
 ## Identificação
 
 - **Projeto:** RH Chez Pitu — Sistema de Gestão de Pessoal (SPA web)
-- **Versão atual:** `20261129.01` (exibida como `v2026.11.29.01`) — fonte: `js/version.js`
+- **Versão atual:** `20261129.02` (exibida como `v2026.11.29.02`) — fonte: `js/version.js`
 - **Branch atual:** `main` — sincronizado com `origin/main`
 - **Último commit de código:** `5499cec` — feat(cadastro): 2ª folga fixa
   (2 folgas fixas por semana) (+ carimbo)
@@ -16,7 +16,7 @@
   em 2026-11-29**. Pendente do usuário: configurar Jéssica (Folga fixa Sábado + 2ª
   folga fixa Domingo) na tela do Cadastro.
 
-## 🆕 2026-11-29 (3) — Domingos alternados + cobertura obrigatória (LOCAL, sem commit)
+## 🆕 2026-11-29 (3) — Domingos alternados + cobertura obrigatória (PUBLICADO `20261129.02`, commit `7b3c5e5`, aguardando aprovação)
 
 - Domingos alternados: mês com 5 domingos → 1º, 3º e 5º (desde dez/2026,
   regime no histórico). Campo renomeado "Domingos alternados".
@@ -25,7 +25,7 @@
   cadastro) e Rosana com 2 domingos seguidos trabalhados.
 - Sucessão do posto no pop-up de inativação. Excel coluna AF.
 - Testes: verify-cobertura-domingos (60) e -ui (22); validate 40/40, test 47/47.
-- **Pendente:** autorização do usuário para commit/deploy; conferir em produção
+- **Pendente:** autorização para push; aprovação do usuário; conferir em produção
   (somente leitura) se Rosana/Fernando/Carlos/Catherina/André são reconhecidos
   e se dez/2026 já tem os códigos de cobertura lançados.
 
@@ -88,7 +88,7 @@
 - **Escala:** grade só grava no "Salvar escala" e só com a 5x2 cumprida
   (`js/scale-5x2.js`, fonte única; semana seg→dom a partir de 21/12/2026).
 - **Feriado vale para as duas empresas** (lei/CCT; "Interno" só a aba).
-- **Coberturas (desde 01/12/2026, local — não publicado):** bloqueiam o Salvar escala
+- **Coberturas (desde 01/12/2026, em produção `20261129.02`):** bloqueiam o Salvar escala
   (`ScaleRules.validateCoverageForMonth`; posto no cadastro `coverageHistory`,
   sucessão ao inativar). Rosana: domingos intercalados. Alertas antigos
   (`COVERAGE_PRINCIPALS`) seguem vazios.

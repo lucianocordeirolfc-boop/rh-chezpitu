@@ -1,3 +1,11 @@
+2026-11-29 (3) - Escala: domingos alternados, cobertura obrigatoria e domingos intercalados da Rosana (20261129.02)
+- [REGRA] Campo "Domingos alternados" (antes "2 domingos/mes - regime feminino"): par intercalado 1o+3o ou 2o+4o; em mes com 5 domingos folga no 1o, 3o e 5o (desde dez/2026, nao retroativo)
+- [REGRA] Salvar escala bloqueado quando o titular do posto (Fernando NM, Carlos Andrey NR, Rosana MR, Catherina TR, Andre TM) nao trabalha e ninguem esta com o codigo de cobertura (desde 01/12/2026)
+- [REGRA] Rosana: 2 domingos seguidos trabalhados (inclusive na virada do mes) bloqueiam o salvamento
+- [NOVO] Cadastro: campo "Posto com cobertura obrigatoria"; ao inativar o titular, o pop-up pergunta quem assume o posto; Exportar Excel coluna AF
+- Arquivos: js/data.js, js/scale-rules.js, js/escala.js, js/funcionarios.js, js/scale-5x2.js, js/manual.js, scripts/verify-cobertura-domingos*.mjs
+- verify-cobertura-domingos 60/60; verify-cobertura-domingos-ui 22/22; npm test 47/47; npm run validate 40/40
+
 2026-11-29 (1) - Cadastro: 2a folga fixa - 2 folgas fixas por semana (20261129.01)
 - [NOVO] Campo "2a folga fixa" no cadastro (ex.: Jessica, sabado + domingo toda semana, independente da 5x2); vale a partir da data da alteracao, nada para tras muda
 - [REGRA] Com 2a folga fixa vigente, a 2a folga da 5x2 e os domingos adicionais nao se aplicam; sugestao 5x2 nao grava o funcionario; nao pode repetir a folga fixa

@@ -45,7 +45,11 @@ na escala**; vale para **qualquer dia sem trabalhar**; sucessão por
   (assinatura nova), `verify-escala-editar-salvar` (André da fixture sem
   posto — suíte é só da 5x2). `npm test` 47/47, `npm run validate` 40/40.
 - **Nenhum dado de produção alterado.** Postos iniciais reconhecidos pelo nome
-  só em memória. Sem commit/deploy (aguardando autorização).
+  só em memória.
+
+**Publicação:** versão `20261129.02`, commit `7b3c5e5` + carimbo; commit e
+deploy autorizados pelo usuário em 2026-11-29 ("sim, pode fazer o commit e
+deploy"). Push pendente de autorização.
 
 ## 2026-11-29 (2) — Aprovação da 20261129.01 + dúvida sobre domingos e 5x2
 
