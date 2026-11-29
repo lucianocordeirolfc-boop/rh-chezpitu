@@ -7,6 +7,28 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-11-29 — Cadastro: 2ª folga fixa (2 folgas fixas por semana)
+
+Pedido: a Jéssica (Chez Pitu) folga todo sábado e domingo, independente da
+regra 5x2 — permitir definir 2 folgas fixas no caso dela.
+
+- `js/data.js`: campos `fixedDay2` / `fixedDay2History` (histórico igual ao da
+  folga fixa — não retroativo), `resolveFixedDay2ForDate`; `getScaleCode`
+  lança FOLGA (domingo = DOM) e, com ela vigente, ignora a 2ª folga da 5x2 e
+  os domingos adicionais; `upsertEmployee` recusa 2ª folga fixa = folga fixa.
+- `js/funcionarios.js`: campo "2ª folga fixa" no formulário, validação, aviso
+  ao salvar, lista ("Sábado + Domingo"), sugestão 5x2 trava e não grava quem
+  tem 2ª folga fixa, Exportar Excel com coluna AE "2ª folga fixa" (fim) e
+  coluna X "Não se aplica (2 folgas fixas)".
+- `js/escala.js`: coluna "Folga fixa" do CSV mostra as duas folgas.
+- `js/manual.js`: parágrafo da 2ª folga fixa.
+- Testes: `scripts/verify-segunda-folga-fixa.mjs` (23, novo, cadastrado em
+  `run-validate.mjs`), `verify-exportar-excel.mjs` (49), `npm test` 47/47,
+  `npm run validate` 38/38.
+- Nenhum dado de produção alterado. A configuração da Jéssica (Folga fixa
+  Sábado + 2ª folga fixa Domingo) será feita pelo usuário na tela, valendo a
+  partir da data em que salvar.
+
 ## 2026-11-23 (3) — Encerramento da sessão
 
 Sessão encerrada a pedido do usuário. Entregue e aprovado: `20261123.01`

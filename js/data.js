@@ -394,6 +394,20 @@
     return String(employee.fixedDay || "").trim();
   }
 
+  // ── 2ª folga fixa (REGRA 2026-11-29) ───────────────────────────────────
+  // Para quem folga 2 dias fixos TODA semana (ex.: sábado + domingo),
+  // independente da escala 5x2. Mesmo histórico da folga fixa
+  // ({fixedDay, from, to}): a troca vale a partir da data da alteração e nada
+  // para trás muda. Enquanto vigente, a 2ª folga da 5x2 (e os domingos
+  // adicionais dela) não se aplica ao funcionário.
+  function fixedDay2View(employee) {
+    return employee ? { fixedDay: employee.fixedDay2 || "", fixedDayHistory: employee.fixedDay2History } : null;
+  }
+
+  function resolveFixedDay2ForDate(employee, date) {
+    return employee ? resolveFixedDayForDate(fixedDay2View(employee), date) : "";
+  }
+
   function scheduleFixedDayChange(existing, newFixedDay) {
     const oldDay = String(existing?.fixedDay || "").trim();
     const nextDay = String(newFixedDay || "").trim();
@@ -3594,6 +3608,7 @@
     const resolved = company || getPrimaryPageCompany("funcionarios");
     const data = getCompanyData(resolved);
     const hasFixedDay = Object.prototype.hasOwnProperty.call(employee, "fixedDay");
+    const hasFixedDay2 = Object.prototype.hasOwnProperty.call(employee, "fixedDay2");
     const cpfFormatted = formatCpf(employee.cpf || "");
     const cpfDigits = normalizeCpfDigits(cpfFormatted);
     const existingById = employee.id ? data.employees.find((item) => item.id === employee.id) : null;
@@ -3643,7 +3658,9 @@
       // funcionário ainda pode ser excluído. Preserva o valor do registro
       // existente; só é definido no primeiro cadastro. Ver canDeleteEmployee.
       createdAt: existing?.createdAt || employee.createdAt || now(),
-      fixedDayHistory: normalizeFixedDayHistory(existing)
+      fixedDayHistory: normalizeFixedDayHistory(existing),
+      fixedDay2: hasFixedDay2 ? String(employee.fixedDay2 || "").trim() : String(existing?.fixedDay2 || "").trim(),
+      fixedDay2History: normalizeFixedDayHistory(fixedDay2View(existing))
     };
 
     if (existing && Object.prototype.hasOwnProperty.call(employee, "sundayOffWeeks")) {
@@ -3656,6 +3673,16 @@
       const scheduled = scheduleFixedDayChange(existing, normalized.fixedDay);
       normalized.fixedDay = scheduled.fixedDay;
       normalized.fixedDayHistory = scheduled.fixedDayHistory;
+    }
+
+    // 2ª folga fixa não pode repetir a folga fixa.
+    if (normalized.fixedDay2 && normalized.fixedDay2 === normalized.fixedDay) {
+      throw new Error("A 2ª folga fixa não pode ser no mesmo dia da folga fixa.");
+    }
+    if (existing && hasFixedDay2) {
+      const scheduled2 = scheduleFixedDayChange(fixedDay2View(existing), normalized.fixedDay2);
+      normalized.fixedDay2 = scheduled2.fixedDay;
+      normalized.fixedDay2History = scheduled2.fixedDayHistory;
     }
 
     const idClash = findEmployeeIdInOtherCompany(normalized.id, resolved);
@@ -5616,9 +5643,12 @@
         return "DOM";
       }
     }
+    // 2ª folga fixa vigente (2 folgas fixas por semana) substitui a 5x2.
+    const fixedDay2ForDate = resolveFixedDay2ForDate(employee, date);
+
     // Domingo de folga ADICIONAL da 5x2 (ex.: 2º domingo do regime feminino),
     // vigente só a partir da data registrada.
-    if (weekdayName(date) === "Domingo") {
+    if (!fixedDay2ForDate && weekdayName(date) === "Domingo") {
       const entry = resolveSecondFolgaEntry(employee, date);
       // 2ª folga no domingo vale TODO domingo (ex.: sábado fixo + domingo).
       if (entry?.day === "Domingo") return "DOM";
@@ -5627,6 +5657,11 @@
 
     const fixedDayForDate = resolveFixedDayForDate(employee, date);
     if (fixedDayForDate && fixedDayForDate === weekdayName(date)) return "FOLGA";
+
+    if (fixedDay2ForDate) {
+      if (fixedDay2ForDate !== weekdayName(date)) return "";
+      return fixedDay2ForDate === "Domingo" ? "DOM" : "FOLGA";
+    }
 
     // 2ª folga semanal (5x2): só nas semanas sem domingo de folga no cadastro.
     const secondDay = resolveSecondFixedDayForDate(employee, date);
@@ -6087,6 +6122,7 @@
     applyManualScaleBatch,
     SECOND_FOLGA_START,
     resolveSecondFixedDayForDate,
+    resolveFixedDay2ForDate,
     getSecondFixedDay: (employee) => {
       const history = normalizeSecondFixedDayHistory(employee);
       return history.length ? history[history.length - 1].day : "";

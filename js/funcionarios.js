@@ -680,6 +680,10 @@
         ${sundaySelectorHTML("", "false")}
       </div>
       <div class="func-form-row cols-3">
+        <label>2ª folga fixa
+          <select name="fixedDay2" id="fixedDay2Select">${dayOptions("")}</select>
+          <small class="help-text compact-help">Para quem folga 2 dias fixos toda semana (ex.: sábado + domingo), independente da 5x2. Vale a partir da data em que salvar; com ela, a 2ª folga da 5x2 não se aplica.</small>
+        </label>
         <label>2ª folga semanal (5x2)
           <select name="secondFixedDay" id="secondFixedDaySelect">${secondDayOptions("")}</select>
           <small class="help-text compact-help" id="secondFixedDayHint">Lançada pela escala nas semanas sem domingo de folga ("Domingo" = todos os domingos), a partir de ${esc(AppData.formatDateBR(AppData.nextSecondFolgaStart ? AppData.nextSecondFolgaStart() : "2026-12-21"))}. Use "Sugerir 2ª folga (5x2)" na lista.</small>
@@ -741,6 +745,8 @@
     if (fixedDayHint) { fixedDayHint.style.display = "none"; fixedDayHint.textContent = ""; }
     const secondSelect = form.querySelector("#secondFixedDaySelect");
     if (secondSelect) secondSelect.value = "";
+    const fixedDay2Select = form.querySelector("#fixedDay2Select");
+    if (fixedDay2Select) fixedDay2Select.value = "";
   }
 
   function fillEmployeeForm(form, employee, company) {
@@ -968,6 +974,11 @@
       const formData = new FormData(form);
       const payload = Object.fromEntries(formData.entries());
       if (!payload.fixedDay) payload.fixedDay = "";
+      if (!payload.fixedDay2) payload.fixedDay2 = "";
+      if (payload.fixedDay2 && payload.fixedDay2 === payload.fixedDay) {
+        alert("A 2ª folga fixa não pode ser no mesmo dia da folga fixa.");
+        return;
+      }
       if (payload.secondFixedDay && payload.secondFixedDay === payload.fixedDay) {
         alert("A 2ª folga semanal não pode ser no mesmo dia da folga fixa.");
         return;
@@ -1015,6 +1026,7 @@
       const targetCompany = AppData.getActiveCompany();
       const existing = AppData.getCompanyData(targetCompany).employees.find((item) => item.id === payload.id);
       const previousFixedDay = existing?.fixedDay || "";
+      const previousFixedDay2 = existing?.fixedDay2 || "";
       payload.source = existing?.source === "imported" ? "imported" : "manual";
       payload.vtDaily = AppData.parseVtDaily(payload.vtDaily);
 
@@ -1044,10 +1056,12 @@
         const nextSundays = String(payload.sundayOffWeeks || "").split(",").map((s) => s.trim()).filter(Boolean).sort().join(",");
         const fixedChanged = existing && String(previousFixedDay).trim() !== String(payload.fixedDay || "").trim();
         const sundaysChanged = existing && previousSundays !== nextSundays;
-        if (fixedChanged || sundaysChanged) {
+        const fixed2Changed = existing && String(previousFixedDay2).trim() !== String(payload.fixedDay2 || "").trim();
+        if (fixedChanged || sundaysChanged || fixed2Changed) {
           const fromLabel = AppData.formatDateBR(AppData.todayISO());
+          const changedLabels = [fixedChanged && "Folga fixa", fixed2Changed && "2ª folga fixa", sundaysChanged && "domingos de folga"].filter(Boolean);
           window.App?.toast?.(
-            `${fixedChanged ? "Folga fixa" : ""}${fixedChanged && sundaysChanged ? " e " : ""}${sundaysChanged ? "domingos de folga" : ""} atualizado(s): vale(m) a partir de hoje, ${fromLabel}. Nada para trás foi alterado.`,
+            `${changedLabels.join(", ").replace(/, ([^,]*)$/, " e $1")} atualizado(s): vale(m) a partir de hoje, ${fromLabel}. Nada para trás foi alterado.`,
             "info",
             6000
           );
@@ -1164,7 +1178,9 @@
         <td><span class="pill ${employee.status === "Ativo" ? "success" : "muted"}">${esc(employee.status)}</span></td>
         <td>${esc(AppData.formatDateBR(employee.admissionDate))}</td>
         <td>${esc(employee.fixedDay || "—")}${
-          AppData.getSecondFixedDay?.(employee) ? `<small class="func-second-day"> + 2ª: ${esc(shortDay(AppData.getSecondFixedDay(employee)))}</small>` : ""
+          employee.fixedDay2
+            ? ` + ${esc(employee.fixedDay2)}`
+            : AppData.getSecondFixedDay?.(employee) ? `<small class="func-second-day"> + 2ª: ${esc(shortDay(AppData.getSecondFixedDay(employee)))}</small>` : ""
         }</td>
         <td>${esc(employee.defaultShift || "—")}</td>
         <td>${esc(AppData.formatVtCurrency(employee.vtDaily))}</td>
@@ -1312,7 +1328,8 @@
     { header: "Insalubridade (%)", width: 16 },
     { header: "Base insalubridade", width: 16 },
     { header: "Valor insalubridade", width: 16 },
-    { header: "Gratificação", width: 14 }
+    { header: "Gratificação", width: 14 },
+    { header: "2ª folga fixa", width: 15 }
   ];
 
   /** CBO e salário vêm SEMPRE da função em Cargos e Salários. */
@@ -1352,6 +1369,12 @@
           : employee.fixedDay || "";
       const pending = AppData.getFixedDayChangeInfo?.(employee) || null;
       const inactive = !AppData.isEmployeeActive(employee);
+      // 2ª folga fixa vigente hoje (2 folgas fixas por semana): com ela, a 2ª
+      // folga da 5x2 não se aplica — a planilha não mostra o dia da 5x2 gravado.
+      const fixedDay2 =
+        typeof AppData.resolveFixedDay2ForDate === "function"
+          ? AppData.resolveFixedDay2ForDate(employee, today)
+          : String(employee.fixedDay2 || "").trim();
       return [
         company,
         info.legalName || company,
@@ -1376,7 +1399,7 @@
         employee.notes || "",
         { type: "datetime", value: employee.createdAt },
         { type: "datetime", value: employee.updatedAt },
-        AppData.getSecondFixedDay?.(employee) || "",
+        fixedDay2 ? "Não se aplica (2 folgas fixas)" : AppData.getSecondFixedDay?.(employee) || "",
         exportCargo(employee, company)?.cbo ? { type: "text", value: exportCargo(employee, company).cbo } : null,
         exportCargo(employee, company)?.salary != null
           ? { type: "currency", value: exportCargo(employee, company).salary }
@@ -1392,7 +1415,8 @@
           : null,
         exportCargo(employee, company)?.gratificacao != null
           ? { type: "currency", value: exportCargo(employee, company).gratificacao }
-          : null
+          : null,
+        fixedDay2 || ""
       ];
     });
 
@@ -1427,6 +1451,9 @@
     const baseSundays = (employee) =>
       String(employee.sundayOffWeeks || "").split(",").map((n) => n.trim()).filter(Boolean);
     const currentExtra = (employee) => (AppData.getSecondExtraSundays ? AppData.getSecondExtraSundays(employee) : []);
+    // Quem tem 2ª folga fixa no cadastro fica fora da 5x2: entra só como carga
+    // do setor (2ª folga travada) e nunca é gravado pela sugestão.
+    const fixed2 = (employee) => (AppData.resolveFixedDay2ForDate ? AppData.resolveFixedDay2ForDate(employee, start) : "");
 
     function compute() {
       current = window.Scale5x2.suggestSecondFolgas({
@@ -1438,7 +1465,7 @@
           fixedDay: AppData.resolveFixedDayForDate(employee, start),
           sundayWeeks: [...new Set([...baseSundays(employee), ...currentExtra(employee)])],
           double: doubles.get(employee.id),
-          lockedSecond: overrides.get(employee.id) || ""
+          lockedSecond: fixed2(employee) || overrides.get(employee.id) || ""
         }))
       });
       return current;
@@ -1455,6 +1482,18 @@
           const base = baseSundays(employee);
           const extra = row.sundayWeeks.filter((n) => !base.includes(n));
           const notes = [];
+          if (fixed2(employee)) {
+            return `
+            <tr data-sf-row="${esc(employee.id)}">
+              <td>${esc(employee.name)}</td>
+              <td>${esc(employee.department || "—")}</td>
+              <td>${esc(shortDay(fixed))}</td>
+              <td class="sf-center">—</td>
+              <td>${fixed2(employee) === "Domingo" ? `<strong class="sf-add">todos</strong>` : esc(base.length ? base.map((n) => `${n}º`).join(", ") : "—")}</td>
+              <td>${esc(fixed2(employee))}</td>
+              <td><span class="sf-info">2 folgas fixas no cadastro (fora da 5x2)</span></td>
+            </tr>`;
+          }
           if (row.overLimit) notes.push(`<span class="sf-warn">acima de 2 no setor</span>`);
           if (["Sexta-feira", "Sábado"].includes(row.secondDay)) notes.push(`<span class="sf-info">sexta/sábado</span>`);
           if (row.secondDay === "Domingo" && fixed === "Sábado") notes.push(`<span class="sf-info">fim de semana (sáb + dom)</span>`);
@@ -1553,6 +1592,7 @@
       const changes = employees
         .map((employee) => {
           const row = byId.get(employee.id);
+          if (fixed2(employee)) return null; // 2 folgas fixas: a sugestão não grava nada
           const base = baseSundays(employee);
           const extra = row.sundayWeeks.filter((n) => !base.includes(n));
           const double = doubles.get(employee.id);

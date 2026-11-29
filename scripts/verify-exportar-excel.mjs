@@ -39,7 +39,7 @@ const DATA = {
     employees: [
       {
         id: "e1", name: "Ana Fixture", cpf: "012.345.678-90", ctps: "0001234", role: "Garçom",
-        department: "Salão", status: "Ativo", admissionDate: "2024-01-15", fixedDay: "Segunda",
+        department: "Salão", status: "Ativo", admissionDate: "2024-01-15", fixedDay: "Segunda", fixedDay2: "Domingo",
         defaultShift: "07h às 15:20h", sundayOffWeeks: "1,3", doubleSundayOff: "true", vtDaily: 17.3,
         notes: 'Obs com "aspas" & <tags>\nsegunda linha', source: "manual",
         createdAt: Date.UTC(2024, 0, 15, 12, 0), updatedAt: Date.UTC(2026, 10, 1, 12, 0)
@@ -191,7 +191,7 @@ try {
   }
   const sheetXml = files["xl/worksheets/sheet1.xml"].text;
   assert(/<sheet name="Funcionários Chez Pitu"/.test(files["xl/workbook.xml"].text), "aba nomeada com a empresa");
-  assert(/state="frozen"/.test(sheetXml) && /<autoFilter ref="A1:AD4"\/>/.test(sheetXml), "cabeçalho congelado e autofiltro A1:AD4 (com CBO, salário, insalubridade e gratificação)");
+  assert(/state="frozen"/.test(sheetXml) && /<autoFilter ref="A1:AE4"\/>/.test(sheetXml), "cabeçalho congelado e autofiltro A1:AE4 (com CBO, salário, insalubridade, gratificação e 2ª folga fixa)");
 
   console.log("[3] Conteúdo linear: 1 cabeçalho + 1 linha por funcionário");
   const cells = parseCells(sheetXml);
@@ -203,6 +203,9 @@ try {
   assert(cells.AA1?.v === "Insalubridade (%)" && !cells.AA2, "coluna AA: insalubridade da função (em branco sem Cargos e Salários)");
   assert(cells.AB1?.v === "Base insalubridade" && cells.AC1?.v === "Valor insalubridade" && !cells.AB2 && !cells.AC2, "colunas AB/AC: base e valor da insalubridade");
   assert(cells.AD1?.v === "Gratificação" && !cells.AD2, "coluna AD: gratificação da função");
+  assert(cells.AE1?.v === "2ª folga fixa", "coluna AE: 2ª folga fixa — no fim, sem mover as demais");
+  assert(cells.AE2?.v === "Domingo" && cells.X2?.v === "Não se aplica (2 folgas fixas)", "Ana: 2ª folga fixa Domingo; 5x2 marcada como não se aplica");
+  assert(!cells.AE3 && !cells.AE4 && !cells.X3, "sem 2ª folga fixa: AE em branco e coluna X como antes");
   assert(!cells.Y2 && !cells.Z2, "sem Cargos e Salários carregado, CBO/salário ficam em branco (nada inventado)");
   assert(cells.E2.v === "Ana Fixture" && cells.E3.v === "Bia Fixture" && cells.E4.v === "Caio Fixture", "ordem alfabética por nome");
   assert(!Object.values(cells).some((c) => c.v === "Eva Pengold"), "não mistura funcionário de outra empresa");

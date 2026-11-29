@@ -1152,7 +1152,7 @@
         employee.name,
         employee.role,
         employee.department,
-        employee.fixedDay,
+        employee.fixedDay2 ? `${employee.fixedDay || "—"} + ${employee.fixedDay2}` : employee.fixedDay,
         ...days.map((day) => AppData.getScaleCode(employee, day, data))
       ]);
     });

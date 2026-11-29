@@ -67,6 +67,27 @@ partir da data da alteração, nada para trás deve ser alterado").
 
 Cobertura: `scripts/verify-folga-sem-retroativo.mjs`.
 
+### 2ª folga fixa (2 folgas fixas por semana) — desde 2026-11-29
+
+Pedido do usuário (caso Jéssica, Chez Pitu: folga todo sábado e domingo,
+independente da 5x2).
+
+- Campo `fixedDay2` + `fixedDay2History` no cadastro, mesmo formato e mesma
+  regra da folga fixa (`scheduleFixedDayChange` via `fixedDay2View`): vale a
+  partir da data da alteração, nada para trás muda.
+- `getScaleCode`: com `fixedDay2` vigente, o dia vira FOLGA (domingo = DOM) e a
+  2ª folga da 5x2 e os domingos adicionais dela **não se aplicam** (o registro
+  da 5x2 não é apagado; volta a valer se a 2ª folga fixa for retirada).
+  Domingos do cadastro (`sundayOffWeeks`), manual, férias e ausências seguem
+  como antes.
+- Não pode repetir a folga fixa (`upsertEmployee` recusa).
+- Sugestão 5x2: quem tem 2ª folga fixa entra só como carga travada do setor e
+  nunca é gravado pelo "Aplicar ao cadastro".
+- Exportar Excel do cadastro: coluna AE "2ª folga fixa" (no fim, sem mover as
+  demais); coluna X mostra "Não se aplica (2 folgas fixas)".
+
+Cobertura: `scripts/verify-segunda-folga-fixa.mjs`, `scripts/verify-exportar-excel.mjs`.
+
 ## Lixeira — nada some do sistema (REGRA FIXA)
 
 Vigente desde 2026-10-30. Origem: vínculos de feriado do Carlos Andrey (e
