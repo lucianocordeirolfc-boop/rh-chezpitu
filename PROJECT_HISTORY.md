@@ -7,7 +7,7 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
-## 2026-11-30 — Cobertura de Fernando (NM) e Carlos Andrey (NR) vira só alerta
+## 2026-11-29 (5) — Cobertura de Fernando (NM) e Carlos Andrey (NR) vira só alerta
 
 Pedido: "ao invés de não permitir salvar a escala, mantenha apenas o alerta e
 permita salvar a escala, apenas para eles, demais regras mantidas".
@@ -21,7 +21,11 @@ permita salvar a escala, apenas para eles, demais regras mantidas".
   cobertura nos postos NM/NR (só aviso)".
 - Testes: `verify-cobertura-domingos` 65 (+5) e `verify-cobertura-domingos-ui`
   26 (André/TM bloqueia, Fernando/NM salva com alerta).
-- Nenhum dado de produção alterado. Publicação: pendente de autorização.
+- Nenhum dado de produção alterado.
+
+**Publicação:** versão `20261129.03`, commit `9b56afa` + carimbo; commit e
+deploy autorizados pelo usuário em 2026-11-29 ("sim"). Push pendente de autorização.
+(Comentários no código citam "2026-11-30" por engano; a data correta é 29/11.)
 
 ## 2026-11-29 (4) — Encerramento da sessão
 

@@ -499,7 +499,7 @@ a partir de **01/12/2026**.
 - Postos iniciais (pedido do usuário): Fernando Conceição **NM**, Carlos Andrey
   **NR**, Rosana Freitas **MR**, Catherina Vitória **TR**, André Justo **TM**
   (`AppData.COVERAGE_SEED`).
-- **Postos NM e NR (Fernando e Carlos Andrey) só ALERTAM** (desde 2026-11-30,
+- **Postos NM e NR (Fernando e Carlos Andrey) só ALERTAM** (desde 2026-11-29,
   pedido do usuário): faixa "Atenção — cobertura sem código (só aviso)" e a
   escala salva, com aviso na mensagem de salvo (`COVERAGE_ALERT_ONLY_CODES`,
   `isCoverageAlertOnly`; violação com `blocking: false`). A regra segue o

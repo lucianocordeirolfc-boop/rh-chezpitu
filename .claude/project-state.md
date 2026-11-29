@@ -8,13 +8,19 @@
 ## Identificação
 
 - **Projeto:** RH Chez Pitu — Sistema de Gestão de Pessoal (SPA web)
-- **Versão atual:** `20261129.02` (exibida como `v2026.11.29.02`) — fonte: `js/version.js`
+- **Versão atual:** `20261129.03` (exibida como `v2026.11.29.03`) — fonte: `js/version.js`
 - **Branch atual:** `main` — sincronizado com `origin/main`
-- **Último commit de código:** `7b3c5e5` — feat(escala): domingos alternados,
-  cobertura obrigatória e domingos intercalados da Rosana (+ carimbo `831bfd4`)
-- **Status geral:** 🟢 EM PRODUÇÃO — `20261129.02`, **aprovada pelo usuário
-  em 2026-11-29**. Pendente do usuário: configurar Jéssica (Folga fixa Sábado + 2ª
+- **Último commit de código:** `9b56afa` — feat(escala): cobertura de Fernando (NM)
+  e Carlos Andrey (NR) apenas alerta (+ carimbo)
+- **Status geral:** 🟢 EM PRODUÇÃO — `20261129.03`, aguardando aprovação
+  (`20261129.02` aprovada em 2026-11-29). Pendente do usuário: configurar Jéssica (Folga fixa Sábado + 2ª
   folga fixa Domingo) na tela do Cadastro.
+
+## 🆕 2026-11-29 (5) — NM/NR só alerta (PUBLICADO `20261129.03`, commit `9b56afa`, aguardando aprovação)
+
+- Fernando (NM) e Carlos Andrey (NR): falta de cobertura só alerta e a escala
+  salva; TR/TM/MR e domingos da Rosana seguem bloqueando.
+- Pendente: autorização do push; aprovação do usuário.
 
 ## 🏁 Sessão 2026-11-29 encerrada
 

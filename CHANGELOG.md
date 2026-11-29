@@ -1,3 +1,9 @@
+2026-11-29 (5) - Escala: cobertura de Fernando (NM) e Carlos Andrey (NR) apenas alerta (20261129.03)
+- [AJUSTE] Postos NM e NR: sem cobertura mostram faixa de alerta e a escala pode ser salva (aviso na mensagem de salvo); a regra segue o posto
+- [REGRA] TR, TM, MR e domingos intercalados da Rosana continuam bloqueando
+- Arquivos: js/data.js, js/scale-rules.js, js/escala.js, js/manual.js, scripts/verify-cobertura-domingos*.mjs
+- verify-cobertura-domingos 65/65; verify-cobertura-domingos-ui 26/26; npm test 47/47; npm run validate 40/40
+
 2026-11-29 (3) - Escala: domingos alternados, cobertura obrigatoria e domingos intercalados da Rosana (20261129.02)
 - [REGRA] Campo "Domingos alternados" (antes "2 domingos/mes - regime feminino"): par intercalado 1o+3o ou 2o+4o; em mes com 5 domingos folga no 1o, 3o e 5o (desde dez/2026, nao retroativo)
 - [REGRA] Salvar escala bloqueado quando o titular do posto (Fernando NM, Carlos Andrey NR, Rosana MR, Catherina TR, Andre TM) nao trabalha e ninguem esta com o codigo de cobertura (desde 01/12/2026)
