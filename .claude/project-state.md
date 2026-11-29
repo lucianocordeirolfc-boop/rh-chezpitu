@@ -12,24 +12,24 @@
 - **Branch atual:** `main` — sincronizado com `origin/main`
 - **Último commit de código:** `d8b682d` — feat(escala): alerta de compensação sem
   CO + correções de CO (+ carimbo)
-- **Status geral:** 🟢 EM PRODUÇÃO — `20261129.07`, aguardando aprovação do
-  usuário (`.05` e `.06` também sem aprovação registrada). Pendente: decidir
+- **Status geral:** 🟢 EM PRODUÇÃO — `20261129.07`, **aprovada pelo usuário em
+  2026-11-29** (junto com `.05` e `.06`). Pendente: decidir
   compensações da Cinthia (Pengold) em dias de férias (01/07 e 03/07). Pendente do usuário: configurar Jéssica (Folga fixa Sábado + 2ª folga fixa Domingo) no Cadastro.
 
-## 🆕 2026-11-29 (12) — Alerta compensação sem CO (PUBLICADO, `20261129.07`, commit `d8b682d`)
+## 🆕 2026-11-29 (12) — Alerta compensação sem CO (APROVADO, `20261129.07`, commit `d8b682d`)
 
 - Painel na Escala + seletor do CO oferece feriado já compensado no dia.
 - Dados corrigidos (autorizado): Edna, Tatiane, Catherina, Cristiane,
   Jefferson, André Elias, Hyorram — CO religado ao feriado.
-- validate 42/42, test 47/47. Aguardando aprovação do usuário.
+- validate 42/42, test 47/47. Aprovado pelo usuário em 2026-11-29 ("tudo certo aprovado").
 
-## 🆕 2026-11-29 (10) — 2ª folga no 6º dia (PUBLICADO, `20261129.06`, commit `704d9e1`)
+## 🆕 2026-11-29 (10) — 2ª folga no 6º dia (APROVADO, `20261129.06`, commit `704d9e1`)
 
 - Semana com domingo de folga: 2ª folga 5x2 entra quando sem ela passaria de
   5 dias seguidos (`secondFolgaNeededForSixthDay`). Rosana 28/12 vira FOLGA.
 - validate 41/41, test 47/47. Aguardando aprovação do usuário.
 
-## 🆕 2026-11-29 (9) — Escala salva sempre, regras só alerta (PUBLICADO, `20261129.05`, commit `a6fafe4`)
+## 🆕 2026-11-29 (9) — Escala salva sempre, regras só alerta (APROVADO, `20261129.05`, commit `a6fafe4`)
 
 - `saveScaleDraft` grava sempre; 5x2, domingos intercalados, cobertura (todos
   os postos) e 6º dia viram aviso. Pop-ups de bloqueio removidos.

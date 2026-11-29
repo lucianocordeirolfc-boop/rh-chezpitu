@@ -11,7 +11,7 @@ Cursor: OK
 
 **Versão:** 20261129.07 (Escala: alerta de compensação de feriado sem CO)
 **Data:** 2026-11-29
-**Status:** ✅ Publicado em Produção (Firebase Hosting) — aguardando aprovação do usuário.
+**Status:** ✅ Publicado em Produção (Firebase Hosting) — **aprovado pelo usuário** em 2026-11-29.
 
 ## Último Deploy
 

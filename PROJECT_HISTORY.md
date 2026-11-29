@@ -35,6 +35,8 @@ Pedido: "corrija os outros e crie o alerta".
 **Publicação:** versão `20261129.07`, commit `d8b682d` (feito pelo usuário,
 junto com o histórico da entrada 11) + carimbo; deploy e push executados pelo
 usuário em 2026-11-29.
+**Aprovação:** usuário aprovou as versões `20261129.05`, `20261129.06` e
+`20261129.07` em 2026-11-29 ("tudo certo aprovado").
 
 ## 2026-11-29 (11) — Correção de dado: CO da Edna (16/11) e da Tatiane (19/11)
 
