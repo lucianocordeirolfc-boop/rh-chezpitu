@@ -53,7 +53,7 @@ const DATA = {
         id: "e3", name: "Bia Fixture", cpf: "987.654.321-00", ctps: "55", role: "Recepcionista",
         department: "Recepção", status: "Ativo", admissionDate: "2025-06-10", fixedDay: "Terça",
         defaultShift: "14h às 22:20h", sundayOffWeeks: "2", doubleSundayOff: "false", vtDaily: 8.65,
-        notes: "", source: "manual", __pending: { currentDay: "Quarta", nextDay: "Terça", effectiveFrom: "2026-12-01" }
+        notes: "", source: "manual", coverageHistory: [{ code: "MR", from: "2026-12-01" }], __pending: { currentDay: "Quarta", nextDay: "Terça", effectiveFrom: "2026-12-01" }
       }
     ]
   },
@@ -101,6 +101,7 @@ const html = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"></he
     getFixedDayChangeInfo: (e) => e.__pending || null,
     resolveFixedDayForDate: (e) => (e.__pending ? e.__pending.currentDay : e.fixedDay || ""),
     getNextMonthFirstDay: () => "2026-12-01",
+    getCurrentCoverageCode: (e) => (e.coverageHistory?.length ? e.coverageHistory[e.coverageHistory.length - 1].code : ""),
     upsertEmployee: write, setEmployeeStatus: write, removeEmployee: write, importEmployeesBatch: write
   };
   window.ImportUtils = { importModalMarkup: () => "", bindImportModal: () => {} };
@@ -191,7 +192,7 @@ try {
   }
   const sheetXml = files["xl/worksheets/sheet1.xml"].text;
   assert(/<sheet name="Funcionários Chez Pitu"/.test(files["xl/workbook.xml"].text), "aba nomeada com a empresa");
-  assert(/state="frozen"/.test(sheetXml) && /<autoFilter ref="A1:AE4"\/>/.test(sheetXml), "cabeçalho congelado e autofiltro A1:AE4 (com CBO, salário, insalubridade, gratificação e 2ª folga fixa)");
+  assert(/state="frozen"/.test(sheetXml) && /<autoFilter ref="A1:AF4"\/>/.test(sheetXml), "cabeçalho congelado e autofiltro A1:AF4 (com CBO, salário, insalubridade, gratificação, 2ª folga fixa e cobertura)");
 
   console.log("[3] Conteúdo linear: 1 cabeçalho + 1 linha por funcionário");
   const cells = parseCells(sheetXml);
@@ -206,6 +207,8 @@ try {
   assert(cells.AE1?.v === "2ª folga fixa", "coluna AE: 2ª folga fixa — no fim, sem mover as demais");
   assert(cells.AE2?.v === "Domingo" && cells.X2?.v === "Não se aplica (2 folgas fixas)", "Ana: 2ª folga fixa Domingo; 5x2 marcada como não se aplica");
   assert(!cells.AE3 && !cells.AE4 && !cells.X3, "sem 2ª folga fixa: AE em branco e coluna X como antes");
+  assert(cells.AF1?.v === "Cobertura obrigatória (código)", "coluna AF: Cobertura obrigatória — no fim, sem mover as demais");
+  assert(cells.AF3?.v === "MR" && !cells.AF2 && !cells.AF4, "Bia: posto MR; quem não tem posto fica em branco");
   assert(!cells.Y2 && !cells.Z2, "sem Cargos e Salários carregado, CBO/salário ficam em branco (nada inventado)");
   assert(cells.E2.v === "Ana Fixture" && cells.E3.v === "Bia Fixture" && cells.E4.v === "Caio Fixture", "ordem alfabética por nome");
   assert(!Object.values(cells).some((c) => c.v === "Eva Pengold"), "não mistura funcionário de outra empresa");

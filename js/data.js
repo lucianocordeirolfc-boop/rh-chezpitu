@@ -286,8 +286,60 @@
   function normalizeSundayOffHistory(employee) {
     if (!employee || !Array.isArray(employee.sundayOffWeeksHistory)) return [];
     return employee.sundayOffWeeksHistory
-      .map((entry) => ({ weeks: normalizeSundayList(entry?.weeks).join(","), from: String(entry?.from || "").trim() }))
+      .map((entry) => {
+        const normalized = { weeks: normalizeSundayList(entry?.weeks).join(","), from: String(entry?.from || "").trim() };
+        // Regime de domingos alternados do período (desde 2026-11-29). Entradas
+        // antigas não têm o campo: valem pelo doubleSundayOff do cadastro.
+        if (entry && entry.alternating !== undefined && entry.alternating !== null) {
+          normalized.alternating = entry.alternating === true || entry.alternating === "true";
+        }
+        return normalized;
+      })
       .sort((a, b) => a.from.localeCompare(b.from));
+  }
+
+  function isTrueFlag(value) {
+    return value === true || value === "true";
+  }
+
+  // ── Domingos alternados (regime quinzenal) — REGRA 2026-11-29 ─────────────
+  // Pedido do usuário: o regime alternado dá 2 domingos de folga no mês, mas no
+  // mês com 5 domingos são 3 domingos alternados (1º, 3º e 5º) — assim nunca há
+  // 2 domingos trabalhados seguidos, nem na virada do mês. Vale só para meses a
+  // partir de dezembro/2026 (nada para trás muda).
+  const ALTERNATING_FIVE_SUNDAY_START = "2026-12-01";
+  const ALTERNATING_FIVE_SUNDAY_WEEKS = ["1", "3", "5"];
+
+  /** Regime de domingos alternados vigente na data (histórico; legado = flag do cadastro). */
+  function cadastroAlternatingForDate(employee, date) {
+    let alternating = null;
+    normalizeSundayOffHistory(employee).forEach((entry) => {
+      if (entry.from && entry.from > date) return;
+      alternating = entry.alternating === undefined ? null : entry.alternating;
+    });
+    return alternating === null ? isTrueFlag(employee?.doubleSundayOff) : alternating;
+  }
+
+  /** O mês da data tem 5 domingos? */
+  function monthHasFiveSundays(isoDate) {
+    const [y, m] = String(isoDate).split("-").map(Number);
+    const daysInMonth = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    const firstWeekday = new Date(Date.UTC(y, m - 1, 1)).getUTCDay();
+    const firstSunday = 1 + ((7 - firstWeekday) % 7);
+    return firstSunday + 28 <= daysInMonth;
+  }
+
+  /**
+   * Domingo de mês com 5 domingos para funcionário no regime alternado?
+   * Nesse caso a folga é sempre no 1º, 3º e 5º domingos (substitui o par do
+   * cadastro e os domingos adicionais da 5x2).
+   */
+  function isFiveSundayAlternating(employee, date) {
+    if (!employee || !date || date < ALTERNATING_FIVE_SUNDAY_START) return false;
+    if (weekdayName(date) !== "Domingo") return false;
+    if (!monthHasFiveSundays(date)) return false;
+    if (resolveFixedDayForDate(employee, date) === "Domingo") return false;
+    return cadastroAlternatingForDate(employee, date);
   }
 
   /** Domingos de folga do CADASTRO vigentes na data (sem os adicionais da 5x2). */
@@ -302,16 +354,25 @@
   }
 
   /** Aplica a troca de domingos ao histórico — só da data da alteração em diante. */
-  function scheduleSundayOffWeeks(existing, requested) {
+  function scheduleSundayOffWeeks(existing, requested, requestedAlternating) {
     const next = normalizeSundayList(requested).join(",");
     if (!existing) return { sundayOffWeeks: next, sundayOffWeeksHistory: [] };
     const current = normalizeSundayList(existing.sundayOffWeeks).join(",");
+    const currentAlt = isTrueFlag(existing.doubleSundayOff);
+    const nextAlt = requestedAlternating === undefined ? currentAlt : isTrueFlag(requestedAlternating);
     const history = normalizeSundayOffHistory(existing);
-    if (next === current) return { sundayOffWeeks: next, sundayOffWeeksHistory: history };
+    if (next === current && nextAlt === currentAlt) return { sundayOffWeeks: next, sundayOffWeeksHistory: history };
     const from = todayISO();
-    const kept = history.length ? history.filter((entry) => !entry.from || entry.from < from) : [{ weeks: current, from: "" }];
-    if (!kept.length) kept.push({ weeks: current, from: "" });
-    if (kept[kept.length - 1].weeks !== next) kept.push({ weeks: next, from });
+    const kept = history.length
+      ? history.filter((entry) => !entry.from || entry.from < from)
+      : [{ weeks: current, from: "", alternating: currentAlt }];
+    if (!kept.length) kept.push({ weeks: current, from: "", alternating: currentAlt });
+    // Entradas antigas sem o regime gravado: fixa o que valia até agora.
+    kept.forEach((entry) => {
+      if (entry.alternating === undefined) entry.alternating = currentAlt;
+    });
+    const last = kept[kept.length - 1];
+    if (last.weeks !== next || last.alternating !== nextAlt) kept.push({ weeks: next, from, alternating: nextAlt });
     return { sundayOffWeeks: next, sundayOffWeeksHistory: kept };
   }
 
@@ -340,7 +401,121 @@
   function weekHasCadastroSundayOff(employee, date) {
     const sunday = sundayOfWeek(date);
     if (resolveFixedDayForDate(employee, sunday) === "Domingo") return false; // domingo é a folga fixa
+    if (isFiveSundayAlternating(employee, sunday)) {
+      return ALTERNATING_FIVE_SUNDAY_WEEKS.includes(String(getNthSundayOfMonth(sunday)));
+    }
     return sundayOffWeeksForDate(employee, sunday).includes(String(getNthSundayOfMonth(sunday)));
+  }
+
+  // ── Cobertura obrigatória do posto — REGRA 2026-11-29 ─────────────────────
+  // Pedido do usuário: quando o titular de um posto não trabalha (folga,
+  // domingo, CO, férias, atestado, licença, falta…), alguém da mesma empresa
+  // precisa estar na escala com o CÓDIGO DE COBERTURA do posto naquele dia;
+  // senão a escala não é salva. O posto fica no cadastro (`coverageHistory`
+  // [{code, from}], vale a partir da data em que é salvo — nada para trás) e
+  // passa para quem assume quando o titular é inativado.
+  // Titulares iniciais (sem coverageHistory gravado): reconhecidos pelo nome,
+  // só em memória — nada é gravado na base por causa disso.
+  const COVERAGE_RULE_START = "2026-12-01";
+  const COVERAGE_CODES = ["MM", "TM", "NM", "MN", "TN", "NO", "MR", "TR", "NR"];
+  const COVERAGE_SEED = [
+    { label: "Fernando Conceição", code: "NM", names: [["fernando", "conceicao"]] },
+    { label: "Carlos Andrey", code: "NR", names: [["carlos", "andrey"], ["carlos", "andrei"]] },
+    { label: "Rosana Freitas", code: "MR", names: [["rosana", "freitas"]] },
+    {
+      label: "Catherina Vitória",
+      code: "TR",
+      names: [["catherina", "victoria"], ["catherina", "vitoria"], ["catarina", "victoria"], ["catarina", "vitoria"], ["catherina", "azeredo"]]
+    },
+    { label: "André Justo", code: "TM", names: [["andre", "justo"]] }
+  ];
+
+  function nameWords(name) {
+    return String(name || "")
+      .toLocaleLowerCase("pt-BR")
+      .normalize("NFD")
+      .replace(/[̀-ͯ]/g, "")
+      .split(/[^a-z0-9]+/)
+      .filter(Boolean);
+  }
+
+  /** Todas as palavras de algum dos conjuntos aparecem no nome (palavra inteira)? */
+  function nameMatchesTokens(name, tokenSets) {
+    const words = new Set(nameWords(name));
+    return (tokenSets || []).some((tokens) => tokens.every((token) => words.has(token)));
+  }
+
+  function seedCoverageCode(employee) {
+    if (!employee) return "";
+    return COVERAGE_SEED.find((seed) => nameMatchesTokens(employee.name, seed.names))?.code || "";
+  }
+
+  function normalizeCoverageCode(value) {
+    const code = String(value || "").trim().toUpperCase();
+    return COVERAGE_CODES.includes(code) ? code : "";
+  }
+
+  /** Histórico gravado do posto, ou null quando nunca foi configurado no cadastro. */
+  function normalizeCoverageHistory(employee) {
+    if (!employee || !Array.isArray(employee.coverageHistory)) return null;
+    return employee.coverageHistory
+      .map((entry) => ({ code: normalizeCoverageCode(entry?.code), from: String(entry?.from || "").trim() }))
+      .filter((entry) => entry.from)
+      .sort((a, b) => a.from.localeCompare(b.from));
+  }
+
+  /** Código de cobertura exigido pelo posto do funcionário na data ("" = nenhum). */
+  function resolveCoverageCodeForDate(employee, date) {
+    if (!employee || !date || date < COVERAGE_RULE_START) return "";
+    const history = normalizeCoverageHistory(employee);
+    if (!history) return seedCoverageCode(employee);
+    let code = "";
+    history.forEach((entry) => {
+      if (entry.from <= date) code = entry.code;
+    });
+    return code;
+  }
+
+  /** Código do posto mais recente (inclui troca já agendada) — para o formulário. */
+  function getCurrentCoverageCode(employee) {
+    const history = normalizeCoverageHistory(employee);
+    if (!history) return seedCoverageCode(employee);
+    return history.length ? history[history.length - 1].code : "";
+  }
+
+  /** Aplica a troca do posto ao histórico — só da data da alteração em diante. */
+  function scheduleCoverageChange(existing, requested) {
+    const next = normalizeCoverageCode(requested);
+    const today = todayISO();
+    const from = today > COVERAGE_RULE_START ? today : COVERAGE_RULE_START;
+    const stored = normalizeCoverageHistory(existing);
+    const seed = stored ? "" : seedCoverageCode(existing);
+    const base = stored || (seed ? [{ code: seed, from: COVERAGE_RULE_START }] : []);
+    const last = base.length ? base[base.length - 1].code : "";
+    if (next === last) return stored || (base.length ? base : undefined);
+    const kept = base.filter((entry) => entry.from < from);
+    const previous = kept.length ? kept[kept.length - 1].code : "";
+    if (previous !== next) kept.push({ code: next, from });
+    return kept;
+  }
+
+  /**
+   * Passa o posto do titular inativado para quem assume (a partir de hoje).
+   * O titular não é alterado (o histórico dele fica como está). Retorna o
+   * código transferido ou "" se o titular não tinha posto.
+   */
+  function transferCoveragePost(fromEmployeeId, toEmployeeId, company) {
+    const data = getCompanyData(company);
+    const holder = (data.employees || []).find((item) => item.id === fromEmployeeId);
+    const successor = (data.employees || []).find((item) => item.id === toEmployeeId);
+    if (!holder || !successor || holder.id === successor.id) return "";
+    const code = getCurrentCoverageCode(holder);
+    if (!code) return "";
+    const history = scheduleCoverageChange(successor, code);
+    if (history) successor.coverageHistory = history;
+    successor.updatedAt = now();
+    saveState();
+    return code;
   }
 
   /** Próxima segunda-feira depois de hoje, nunca antes do início da 5x2. */
@@ -3663,8 +3838,20 @@
       fixedDay2History: normalizeFixedDayHistory(fixedDay2View(existing))
     };
 
-    if (existing && Object.prototype.hasOwnProperty.call(employee, "sundayOffWeeks")) {
-      const sundays = scheduleSundayOffWeeks(existing, employee.sundayOffWeeks);
+    // Posto com cobertura obrigatória (histórico, só para frente).
+    const coverageHistory = Object.prototype.hasOwnProperty.call(employee, "coverageCode")
+      ? scheduleCoverageChange(existing, employee.coverageCode)
+      : normalizeCoverageHistory(existing) || undefined;
+    if (coverageHistory) normalized.coverageHistory = coverageHistory;
+
+    const hasSundayWeeks = Object.prototype.hasOwnProperty.call(employee, "sundayOffWeeks");
+    const hasDoubleSunday = Object.prototype.hasOwnProperty.call(employee, "doubleSundayOff");
+    if (existing && (hasSundayWeeks || hasDoubleSunday)) {
+      const sundays = scheduleSundayOffWeeks(
+        existing,
+        hasSundayWeeks ? employee.sundayOffWeeks : existing.sundayOffWeeks,
+        hasDoubleSunday ? employee.doubleSundayOff : undefined
+      );
       normalized.sundayOffWeeks = sundays.sundayOffWeeks;
       normalized.sundayOffWeeksHistory = sundays.sundayOffWeeksHistory;
     }
@@ -5637,7 +5824,12 @@
 
     // Sunday off weeks: mark specific Sundays as "DOM" based on cadastro —
     // vigentes NA DATA (histórico: troca só vale da data da alteração em diante).
-    if (weekdayName(date) === "Domingo") {
+    // Regime alternado em mês com 5 domingos: folga no 1º, 3º e 5º (2026-11-29).
+    const fiveSundayAlternating = isFiveSundayAlternating(employee, date);
+    if (fiveSundayAlternating && ALTERNATING_FIVE_SUNDAY_WEEKS.includes(String(getNthSundayOfMonth(date)))) {
+      return "DOM";
+    }
+    if (!fiveSundayAlternating && weekdayName(date) === "Domingo") {
       const weeks = cadastroSundayWeeksForDate(employee, date);
       if (weeks.length > 0 && weeks.includes(String(getNthSundayOfMonth(date)))) {
         return "DOM";
@@ -5652,7 +5844,7 @@
       const entry = resolveSecondFolgaEntry(employee, date);
       // 2ª folga no domingo vale TODO domingo (ex.: sábado fixo + domingo).
       if (entry?.day === "Domingo") return "DOM";
-      if ((entry?.extraSundays || []).includes(String(getNthSundayOfMonth(date)))) return "DOM";
+      if (!fiveSundayAlternating && (entry?.extraSundays || []).includes(String(getNthSundayOfMonth(date)))) return "DOM";
     }
 
     const fixedDayForDate = resolveFixedDayForDate(employee, date);
@@ -6137,6 +6329,17 @@
     },
     sundayOffWeeksForDate,
     cadastroSundayWeeksForDate,
+    cadastroAlternatingForDate,
+    monthHasFiveSundays,
+    isFiveSundayAlternating,
+    ALTERNATING_FIVE_SUNDAY_START,
+    COVERAGE_RULE_START,
+    COVERAGE_CODES,
+    COVERAGE_SEED,
+    nameMatchesTokens,
+    resolveCoverageCodeForDate,
+    getCurrentCoverageCode,
+    transferCoveragePost,
     nextSecondFolgaStart,
     carryWorkedLinkTombstones,
     setVtDeduction,

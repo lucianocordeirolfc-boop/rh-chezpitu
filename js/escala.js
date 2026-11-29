@@ -1094,13 +1094,81 @@
     });
   }
 
-  /** Salvar: valida a 5x2 sobre o rascunho; só grava se todos cumprirem. */
+  /**
+   * Regras de segurança que bloqueiam o salvamento (2026-11-29): posto com
+   * cobertura obrigatória e domingos intercalados obrigatórios (ScaleRules). Avaliadas sobre o
+   * RASCUNHO, com todos os funcionários da empresa (sem filtros de tela).
+   */
+  function validateScaleSafety(data) {
+    const rules = window.ScaleRules;
+    if (!rules?.validateCoverageForMonth) return { coverage: [], sundays: [] };
+    const options = {
+      yearMonth: scaleState.yearMonth,
+      employees: employeesFor5x2(data),
+      getCode: (employee, date) => effectiveScaleCode(employee, date, data)
+    };
+    return {
+      coverage: rules.validateCoverageForMonth(options),
+      sundays: rules.validateAlternatingSundaysForMonth(options)
+    };
+  }
+
+  function safetyMessages(result) {
+    return [...(result.sundays || []), ...(result.coverage || [])].map((item) => item.message);
+  }
+
+  function renderSafetyBanner(result) {
+    const messages = safetyMessages(result);
+    if (!messages.length) return "";
+    const items = messages.slice(0, 12).map((message) => `<li>${esc(message)}</li>`).join("");
+    const more = messages.length > 12 ? `<li>… e mais ${messages.length - 12} pendência(s).</li>` : "";
+    return `<div class="scale-5x2-banner scale-5x2-bad"><strong>Cobertura / domingos intercalados:</strong> a escala só pode ser salva quando tudo abaixo estiver resolvido.<ul>${items}${more}</ul></div>`;
+  }
+
+  function showSafetyPopup(result) {
+    document.getElementById("scaleSafetyPopup")?.remove();
+    const section = (title, list) =>
+      list.length
+        ? `<h4>${esc(title)}</h4><ul class="scale-5x2-list">${list.map((item) => `<li>${esc(item.message)}</li>`).join("")}</ul>`
+        : "";
+    const overlay = document.createElement("div");
+    overlay.className = "popup-overlay";
+    overlay.id = "scaleSafetyPopup";
+    overlay.innerHTML = `
+      <div class="popup-card scale-5x2-popup" role="alertdialog" aria-labelledby="scaleSafetyTitle">
+        <div class="popup-header">
+          <h3 id="scaleSafetyTitle">Escala não salva — regra de segurança não cumprida</h3>
+          <button class="popup-close" type="button" data-close-safety>✕</button>
+        </div>
+        <p class="help-text">Ajuste os dias abaixo e clique em <strong>Salvar escala</strong> de novo. Nada foi gravado.</p>
+        ${section("Domingos intercalados", result.sundays || [])}
+        ${section("Cobertura do posto (alguém precisa estar com o código de cobertura no dia)", result.coverage || [])}
+        <div class="popup-actions">
+          <button class="primary btn-sm" type="button" data-close-safety>Voltar e ajustar</button>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(overlay);
+    overlay.querySelectorAll("[data-close-safety]").forEach((button) =>
+      button.addEventListener("click", () => overlay.remove())
+    );
+    overlay.addEventListener("click", (event) => {
+      if (event.target === overlay) overlay.remove();
+    });
+  }
+
+  /** Salvar: valida a 5x2 e as regras de segurança sobre o rascunho; só grava se tudo for cumprido. */
   function saveScaleDraft(container) {
     const company = getViewCompany();
     const data = AppData.getCompanyData(company);
     const result = validate5x2(data);
     if (result.violations.length) {
       show5x2ViolationsPopup(result);
+      return false;
+    }
+    const safety = validateScaleSafety(data);
+    if (safetyMessages(safety).length) {
+      showSafetyPopup(safety);
       return false;
     }
 
@@ -1876,6 +1944,7 @@
           </div>
           ${renderToolbar(data)}
           ${render5x2Banner(rule5x2)}
+          ${renderSafetyBanner(validateScaleSafety(data))}
           ${renderSectorOverloadBanner(data, days)}
           ${renderStats(employees, days, data, coverageAlerts.length)}
           <details class="scale-legend-details">

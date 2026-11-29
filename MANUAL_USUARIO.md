@@ -143,8 +143,9 @@ escala continuam sendo gravadas na hora (são cadastros de Férias/Ausências).
 - No **Cadastro de Funcionários**, clique em **Sugerir 2ª folga (5x2)**. O
   sistema sugere, por setor, a 2ª folga de cada um: no máximo 2 do mesmo setor
   de folga no dia, evitando sexta e sábado, nunca no dia da folga fixa.
-- Marque **Regime feminino** para as funcionárias: elas folgam 2 domingos por
-  mês, quinzenais (1º e 3º ou 2º e 4º — CLT art. 386); nessas semanas o
+- Marque **Domingos alternados** para as funcionárias: elas folgam 2 domingos por
+  mês, quinzenais (1º e 3º ou 2º e 4º — CLT art. 386) e **3 no mês com 5
+  domingos (1º, 3º e 5º)**; nessas semanas o
   domingo já é a 2ª folga. Quem não tinha domingo de folga recebe um.
 - A 2ª folga pode ser no **domingo** — vale **todos os domingos**. Para quem
   tem folga fixa no sábado o sistema sugere o domingo (fim de semana inteiro).
@@ -165,9 +166,19 @@ escala continuam sendo gravadas na hora (são cadastros de Férias/Ausências).
 
 ---
 
-### Alertas de cobertura
-As observações de cobertura (Catherina, André Justo e Rosana) foram retiradas
-em 17/11/2026. TR, TM e MR continuam como turnos comuns da escala.
+### Cobertura obrigatória e domingos intercalados (desde 01/12/2026)
+- Quando o titular de um posto **não trabalha** no dia (folga, domingo, CO,
+  férias, atestado, licença, falta), alguém da mesma empresa precisa estar na
+  escala com o **código do posto** naquele dia. Senão, ao clicar em **Salvar
+  escala**, aparece "Escala não salva — regra de segurança não cumprida" com os
+  dias pendentes, e nada é gravado.
+- Postos: Fernando Conceição **NM**, Carlos Andrey **NR**, Rosana Freitas
+  **MR**, Catherina Vitória **TR**, André Justo **TM**.
+- O posto fica no cadastro, campo **Posto com cobertura obrigatória** (vale a
+  partir da data em que salvar). Ao **inativar** um titular, o sistema pergunta
+  **quem assume o posto** — a regra passa a valer para essa pessoa.
+- **Rosana:** domingos de folga sempre intercalados. Dois domingos seguidos
+  trabalhados (inclusive na virada do mês) impedem salvar a escala.
 
 ---
 

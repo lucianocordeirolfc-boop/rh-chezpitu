@@ -100,8 +100,13 @@ emp = AppData.upsertEmployee({ ...emp, secondExtraSundays: "2", doubleSundayOff:
 assert(AppData.getSecondExtraSundays(emp).join() === "2", "2º domingo adicional gravado no histórico");
 assert(emp.sundayOffWeeks === "4", "Campo 'Domingos de folga' do cadastro não é alterado (sem histórico)");
 assert(code("2026-11-08") === "", "2º domingo de nov/2026 (passado) continua trabalhado");
-assert(code("2027-01-10") === "DOM", "2º domingo de jan/2027: DOM");
-assert(code("2027-01-06") === "", "Semana com 2º domingo de folga: quarta 06/01 trabalhada (domingo cobre)");
+// Fev/2027 (4 domingos): par alternado do cadastro + adicional (2º e 4º).
+assert(code("2027-02-14") === "DOM", "2º domingo de fev/2027: DOM");
+assert(code("2027-02-10") === "", "Semana com 2º domingo de folga: quarta 10/02 trabalhada (domingo cobre)");
+// Jan/2027 tem 5 domingos: regime alternado folga 1º, 3º e 5º (regra 2026-11-29).
+assert(code("2027-01-03") === "DOM" && code("2027-01-17") === "DOM" && code("2027-01-31") === "DOM" && code("2027-01-10") === "" && code("2027-01-24") === "",
+  "Jan/2027 (5 domingos) no regime alternado: DOM no 1º, 3º e 5º; 2º e 4º trabalhados");
+assert(code("2027-01-06") === "FOLGA", "Semana do 2º domingo trabalhado (10/01): quarta 06/01 recebe a 2ª folga");
 
 const rule = Scale5x2.validateMonth({ yearMonth: "2027-01", employees: [emp], getCode: (e, d) => AppData.getScaleCode(e, d, data) });
 assert(rule.violations.length === 0, `Jan/2027 cumpre a 5x2 só com o cadastro (${rule.violations.map((v) => v.message).join(" | ")})`);
@@ -127,7 +132,10 @@ assert(ruleDec.violations.length === 0, "Dez/2026 cumpre a 5x2 só com o cadastr
   assert(byId.g1.sundayWeeks.join() === "2,4" && byId.g2.sundayWeeks.join() === "1,3", "Regime feminino: domingo quinzenal (2→4, 1→3)");
   assert(byId.m1.sundayWeeks.length === 1, "Quem não tinha domingo de folga recebe 1 (Lei 10.101)");
   assert(byId.m2.secondDay === "Sábado", "Escolha travada pelo usuário é respeitada");
-  assert(result.sectors.GOV.maxPerDay <= 2, `GOV: no máximo 2 por dia (obtido ${result.sectors.GOV.maxPerDay})`);
+  // Em mês com 5 domingos todo o regime alternado folga 1º/3º/5º (regra
+  // 2026-11-29): o excesso de 2 só pode aparecer no DOMINGO (aviso, não bloqueia).
+  assert(result.sectors.GOV.overLimitDays.every((day) => day === "Domingo"),
+    `GOV: no máximo 2 por dia de seg a sáb (excesso só no domingo de mês com 5 domingos: ${result.sectors.GOV.overLimitDays.join(", ") || "nenhum"})`);
   assert(["g1", "g2", "g3", "g4"].every((id) => !["Sexta-feira", "Sábado"].includes(byId[id].secondDay)), "GOV: com vaga de seg a qui, nada em sexta/sábado");
   assert(byId.g1.activeWeeks < byId.g3.activeWeeks, "Regime feminino usa a 2ª folga em menos semanas");
 

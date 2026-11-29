@@ -7,6 +7,46 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-11-29 (3) — Domingos alternados (3 em mês de 5) + cobertura obrigatória + domingos intercalados da Rosana
+
+Pedido: (1) campo de domingos de folga — mês com 5 domingos = 3 domingos
+alternados; renomear o campo; (2) Rosana: domingos sempre intercalados, senão a
+escala não salva; (3) Fernando Conceição, Carlos Andrey, Rosana Freitas,
+Catherina Vitória e André Justo: de folga/domingo, alguém precisa estar no
+horário deles, senão a escala não salva; (4) a regra passa para quem assumir
+o lugar de quem for desligado.
+
+Decisões do usuário (perguntas na sessão): cobertura = **código de cobertura
+na escala**; vale para **qualquer dia sem trabalhar**; sucessão por
+**marcação no cadastro**; códigos: Fernando **NM**, Carlos Andrey **NR**
+(Catherina TR, André TM, Rosana MR como antes).
+
+- `js/data.js`: `isFiveSundayAlternating` / `monthHasFiveSundays` /
+  `cadastroAlternatingForDate` (regime no histórico de domingos, não
+  retroativo; desde dez/2026); `getScaleCode` e `weekHasCadastroSundayOff`
+  com 1º/3º/5º em mês de 5; cobertura: `COVERAGE_SEED`,
+  `resolveCoverageCodeForDate`, `getCurrentCoverageCode`,
+  `scheduleCoverageChange`, `transferCoveragePost`, `nameMatchesTokens`;
+  `upsertEmployee` grava `coverageHistory` (campo `coverageCode`) e trata
+  troca só do regime alternado.
+- `js/scale-rules.js`: `validateCoverageForMonth`,
+  `validateAlternatingSundaysForMonth` (puras, sobre `getCode`).
+- `js/escala.js`: Salvar bloqueia com pop-up de segurança após a 5x2; faixa
+  de aviso na tela.
+- `js/funcionarios.js`: "Domingos alternados" (par intercalado automático),
+  campo "Posto com cobertura obrigatória", pop-up de inativação pergunta quem
+  assume o posto, Excel coluna AF, textos da sugestão 5x2.
+- `js/scale-5x2.js`: sugestão considera 1º/3º/5º em mês de 5 domingos.
+- Testes: novos `verify-cobertura-domingos.mjs` (60) e
+  `verify-cobertura-domingos-ui.mjs` (22, navegador), cadastrados no
+  `run-validate`. Ajustados (efeito esperado da regra): `verify-segunda-folga`
+  (jan/2027 agora 1º/3º/5º; excesso da sugestão só no domingo),
+  `verify-exportar-excel` (coluna AF), `verify-inativos-visibilidade`
+  (assinatura nova), `verify-escala-editar-salvar` (André da fixture sem
+  posto — suíte é só da 5x2). `npm test` 47/47, `npm run validate` 40/40.
+- **Nenhum dado de produção alterado.** Postos iniciais reconhecidos pelo nome
+  só em memória. Sem commit/deploy (aguardando autorização).
+
 ## 2026-11-29 (2) — Aprovação da 20261129.01 + dúvida sobre domingos e 5x2
 
 Usuário: "Ok aprovado" — aprovada em produção a `20261129.01` (2ª folga fixa).

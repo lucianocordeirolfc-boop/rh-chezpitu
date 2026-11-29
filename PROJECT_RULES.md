@@ -456,9 +456,78 @@ Códigos importantes:
 - CO = Folga compensatória
 - TR = Tarde Recepção (turno comum)
 - TM = Tarde Manutenção (turno comum)
-- MR = cobertura Rosana
+- MR = Manhã Recepção (cobertura do posto da Rosana)
+- NM / NR = Noite Manutenção / Noite Recepção (coberturas dos postos de
+  Fernando e Carlos Andrey)
 
-## Regras de cobertura
+## Domingos alternados (regime quinzenal) — REGRA FIXA desde 2026-11-29
+
+Pedido do usuário: "quando o mês tem 5 domingos serão 3 domingos alternados".
+
+- Campo do cadastro renomeado de "2 domingos/mês — regime feminino" para
+  **"Domingos alternados"** (`doubleSundayOff`). Marcado, o seletor só aceita o
+  par intercalado: 1º+3º ou 2º+4º.
+- Mês com 4 domingos: folga no par do cadastro. **Mês com 5 domingos: folga no
+  1º, 3º e 5º**, qualquer que seja o par (`isFiveSundayAlternating`, em
+  `getScaleCode` e `weekHasCadastroSundayOff`). Assim nunca há 2 domingos
+  trabalhados seguidos, nem na virada do mês. Substitui o par do cadastro e os
+  domingos adicionais da 5x2; folga fixa no domingo, 2ª folga fixa/2ª folga
+  5x2 "Domingo" continuam valendo todo domingo.
+- **Não retroativo:** só meses a partir de dez/2026
+  (`ALTERNATING_FIVE_SUNDAY_START`); o regime passou a ser guardado no
+  histórico de domingos (`sundayOffWeeksHistory[].alternating`), então ligar ou
+  desligar vale a partir da data da alteração. Entradas antigas sem o campo
+  usam a flag do cadastro.
+- Semana do domingo trabalhado (2º/4º em mês de 5) recebe a 2ª folga da 5x2.
+- Sugestão 5x2: em mês de 5 domingos todo o regime alternado converge para
+  1º/3º/5º — o domingo pode passar de 2 de folga no setor (só aviso).
+
+## Escala — regras de segurança que bloqueiam o salvamento (REGRA FIXA desde 2026-11-29)
+
+Avaliadas no **Salvar escala** (depois da 5x2), sobre o rascunho e com todos os
+funcionários da empresa; pop-up "Escala não salva — regra de segurança não
+cumprida" e faixa de aviso na tela. Fonte: `ScaleRules.validateCoverageForMonth`
+e `ScaleRules.validateAlternatingSundaysForMonth` (js/scale-rules.js). Cobradas
+a partir de **01/12/2026**.
+
+### Posto com cobertura obrigatória
+
+- Quando o titular **não trabalha** no dia (qualquer código não trabalhado:
+  F, D, CO, FÉRIAS, ATESTADO, LICENÇA, FALTA, SUSPENSÃO), outro funcionário
+  da mesma empresa, em atividade naquele dia, precisa estar com o **código de
+  cobertura do posto**. Código diferente não cobre.
+- Postos iniciais (pedido do usuário): Fernando Conceição **NM**, Carlos Andrey
+  **NR**, Rosana Freitas **MR**, Catherina Vitória **TR**, André Justo **TM**
+  (`AppData.COVERAGE_SEED`). Enquanto o funcionário não tiver o posto gravado
+  no cadastro, é reconhecido pelo nome (palavras inteiras), **só em memória —
+  nada é gravado na base**.
+- Cadastro: campo **"Posto com cobertura obrigatória"** (`coverageHistory`
+  [{code, from}]): vale a partir da data em que salvar (nunca antes de
+  01/12/2026); "Não exige cobertura" grava posto vazio e substitui o
+  reconhecimento pelo nome. Exportar Excel: coluna AF.
+- **Sucessão:** ao inativar um titular (botão Inativar ou formulário), o pop-up
+  de desligamento pergunta **quem assume o posto**; o posto passa para essa
+  pessoa a partir de hoje (`AppData.transferCoveragePost`). O histórico do
+  titular não é alterado; titular desligado não exige cobertura depois do
+  desligamento. Sem sucessor escolhido, defina depois no cadastro.
+
+### Domingos intercalados (só Rosana Freitas)
+
+- Nunca 2 domingos seguidos trabalhados — inclusive o último domingo do mês
+  anterior com o 1º do mês (`STRICT_ALTERNATING_SUNDAY_NAMES`). Domingo de
+  férias/atestado não conta como trabalhado.
+- Na transição: se ela trabalhou 29/11/2026 (5º domingo de novembro) e o 1º
+  domingo de dezembro também for trabalhado, dezembro não salva até lançar
+  folga em 06/12.
+
+Cobertura: `scripts/verify-cobertura-domingos.mjs`,
+`scripts/verify-cobertura-domingos-ui.mjs`.
+
+## Regras de cobertura (alertas antigos)
+
+2026-11-29: a cobertura voltou como **regra que bloqueia o salvamento** — ver
+"Escala — regras de segurança". O mecanismo antigo de alertas
+(`COVERAGE_PRINCIPALS`) continua vazio.
 
 2026-11-17 (pedido do usuário): retiradas as regras de cobertura de Catherina
 (TR) e André Justo (TM). Alertas TR/TM já gravados na base são ignorados na

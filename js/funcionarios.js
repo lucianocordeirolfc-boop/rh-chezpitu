@@ -96,6 +96,19 @@
       .join("");
   }
 
+  /** Código de cobertura do posto (2026-11-29): "" = não exige cobertura. */
+  function coverageCodeOptions(selected) {
+    const labels = new Map((AppData.SCALE_CODES || []).map((item) => [item.code, item.label]));
+    return [`<option value="" ${!selected ? "selected" : ""}>— Não exige cobertura —</option>`]
+      .concat(
+        (AppData.COVERAGE_CODES || []).map(
+          (code) =>
+            `<option value="${code}" ${code === selected ? "selected" : ""}>${code}${labels.get(code) ? ` — ${esc(labels.get(code))}` : ""}</option>`
+        )
+      )
+      .join("");
+  }
+
   function shortDay(day) {
     return String(day || "").slice(0, 3);
   }
@@ -580,10 +593,10 @@
       <div class="sunday-field-wrapper">
         <span class="sunday-field-label">Domingos de folga no mês <small class="help-text">(alteração vale a partir da data em que for salva)</small></span>
         <div class="sunday-selector">${pills}</div>
-        <label class="double-sunday-label">
+        <label class="double-sunday-label" title="Folga em domingos intercalados: 1º e 3º ou 2º e 4º. Em mês com 5 domingos, folga no 1º, 3º e 5º (3 domingos alternados).">
           <input type="checkbox" class="double-sunday-check" ${isDouble ? "checked" : ""}>
-          <span>2 domingos/mês</span>
-          <small>— regime feminino</small>
+          <span>Domingos alternados</span>
+          <small>— 2 por mês; 3 (1º, 3º e 5º) quando o mês tem 5 domingos</small>
         </label>
         <input type="hidden" name="sundayOffWeeks" id="sundayOffWeeksHidden" value="${esc(weeks.join(","))}">
         <input type="hidden" name="doubleSundayOff" id="doubleSundayOffHidden" value="${isDouble ? "true" : "false"}">
@@ -602,24 +615,35 @@
       if (hiddenDouble) hiddenDouble.value = doubleToggle?.checked ? "true" : "false";
     }
 
+    // Domingos alternados: o par é sempre intercalado — 1º+3º ou 2º+4º. O 5º
+    // domingo (mês com 5) é lançado pela escala automaticamente junto com 1º e 3º.
+    function applyAlternatingPair(reference) {
+      const odd = Number(reference) % 2 === 1;
+      const pair = odd ? ["1", "3"] : ["2", "4"];
+      checks.forEach((c) => { c.checked = pair.includes(c.value); });
+    }
+
     checks.forEach((cb) => {
       cb.addEventListener("change", () => {
-        const max = doubleToggle?.checked ? 2 : 1;
+        if (doubleToggle?.checked) {
+          if (cb.checked) applyAlternatingPair(cb.value);
+          else checks.forEach((c) => { c.checked = false; });
+          syncHidden();
+          return;
+        }
         const checked = [...checks].filter((c) => c.checked);
-        if (checked.length > max) {
-          if (max === 1) {
-            checks.forEach((c) => { if (c !== cb) c.checked = false; });
-          } else {
-            cb.checked = false;
-          }
+        if (checked.length > 1) {
+          checks.forEach((c) => { if (c !== cb) c.checked = false; });
         }
         syncHidden();
       });
     });
 
     doubleToggle?.addEventListener("change", () => {
-      if (!doubleToggle.checked) {
-        const checked = [...checks].filter((c) => c.checked);
+      const checked = [...checks].filter((c) => c.checked);
+      if (doubleToggle.checked) {
+        if (checked.length) applyAlternatingPair(checked[0].value);
+      } else {
         checked.slice(1).forEach((c) => { c.checked = false; });
       }
       syncHidden();
@@ -689,6 +713,12 @@
           <small class="help-text compact-help" id="secondFixedDayHint">Lançada pela escala nas semanas sem domingo de folga ("Domingo" = todos os domingos), a partir de ${esc(AppData.formatDateBR(AppData.nextSecondFolgaStart ? AppData.nextSecondFolgaStart() : "2026-12-21"))}. Use "Sugerir 2ª folga (5x2)" na lista.</small>
         </label>
       </div>
+      <div class="func-form-row cols-3">
+        <label>Posto com cobertura obrigatória
+          <select name="coverageCode" id="coverageCodeSelect">${coverageCodeOptions("")}</select>
+          <small class="help-text compact-help">Quando este funcionário não trabalhar (folga, domingo, CO, férias, atestado…), alguém precisa estar na escala com este código no dia — senão a escala não é salva. Vale a partir de ${esc(AppData.formatDateBR(AppData.COVERAGE_RULE_START || "2026-12-01"))} ou da data em que salvar.</small>
+        </label>
+      </div>
       <div class="func-form-row cols-vt">
         <label>Valor diário VT<input name="vtDaily" inputmode="decimal" placeholder="17,30" autocomplete="off"></label>
         <label>Origem<span id="employeeOriginDisplay" class="func-origin-readonly">Manual</span></label>
@@ -747,6 +777,8 @@
     if (secondSelect) secondSelect.value = "";
     const fixedDay2Select = form.querySelector("#fixedDay2Select");
     if (fixedDay2Select) fixedDay2Select.value = "";
+    const coverageSelect = form.querySelector("#coverageCodeSelect");
+    if (coverageSelect) coverageSelect.value = "";
   }
 
   function fillEmployeeForm(form, employee, company) {
@@ -885,6 +917,9 @@
 
     const secondSelect = form.querySelector("#secondFixedDaySelect");
     if (secondSelect) secondSelect.value = AppData.getSecondFixedDay ? AppData.getSecondFixedDay(employee) : "";
+
+    const coverageSelect = form.querySelector("#coverageCodeSelect");
+    if (coverageSelect) coverageSelect.value = AppData.getCurrentCoverageCode ? AppData.getCurrentCoverageCode(employee) : "";
   }
 
   /** Mostra CBO/salário da função escolhida (somente leitura) e grava o roleId. */
@@ -1035,7 +1070,7 @@
       // informada não há inativação (o campo alimenta deactivatedAt, usado pela
       // Escala para saber até que mês o funcionário ainda aparece).
       if (existing && existing.status === "Ativo" && payload.status === "Inativo") {
-        const terminationDate = await askTerminationDate(existing);
+        const terminationDate = await askTerminationDate(existing, AppData.getActiveCompany());
         if (!terminationDate) {
           return; // Cancelou: nada é salvo, nem as demais edições do formulário
         }
@@ -1044,6 +1079,7 @@
 
       try {
         const saved = AppData.upsertEmployee(payload, targetCompany);
+        applyPendingSuccession();
         // Cadastro vindo de uma admissão concluída (Quadro de Vagas): avisa a origem.
         if (typeof options.onSaved === "function" && saved?.id) {
           try {
@@ -1055,7 +1091,9 @@
         const previousSundays = String(existing?.sundayOffWeeks || "").split(",").map((s) => s.trim()).filter(Boolean).sort().join(",");
         const nextSundays = String(payload.sundayOffWeeks || "").split(",").map((s) => s.trim()).filter(Boolean).sort().join(",");
         const fixedChanged = existing && String(previousFixedDay).trim() !== String(payload.fixedDay || "").trim();
-        const sundaysChanged = existing && previousSundays !== nextSundays;
+        const alternatingChanged =
+          existing && String(existing.doubleSundayOff ?? "false") !== String(payload.doubleSundayOff ?? existing.doubleSundayOff ?? "false");
+        const sundaysChanged = existing && (previousSundays !== nextSundays || alternatingChanged);
         const fixed2Changed = existing && String(previousFixedDay2).trim() !== String(payload.fixedDay2 || "").trim();
         if (fixedChanged || sundaysChanged || fixed2Changed) {
           const fromLabel = AppData.formatDateBR(AppData.todayISO());
@@ -1069,6 +1107,7 @@
         closeEmployeePopup();
         window.App.renderCurrent();
       } catch (error) {
+        pendingSuccession = null;
         alert(error.message || "Não foi possível salvar o funcionário.");
       }
     });
@@ -1209,9 +1248,70 @@
    * Sem data informada não há inativação — é o carimbo que a Escala usa para
    * saber até que mês o funcionário ainda aparece.
    */
-  function askTerminationDate(employee) {
+  /**
+   * Posto com cobertura obrigatória (2026-11-29): ao inativar o titular, o
+   * pop-up pergunta quem assume. Retorna o HTML do campo ou "" sem posto.
+   */
+  function successorFieldHTML(employee, company) {
+    const code = AppData.getCurrentCoverageCode ? AppData.getCurrentCoverageCode(employee) : "";
+    if (!code || !company) return "";
+    const candidates = AppData.sortEmployeesByName(
+      (AppData.getCompanyData(company)?.employees || []).filter(
+        (item) => item.id !== employee.id && AppData.isEmployeeActive(item)
+      )
+    );
+    const options = candidates
+      .map((item) => {
+        const other = AppData.getCurrentCoverageCode ? AppData.getCurrentCoverageCode(item) : "";
+        const note = other ? ` (hoje no posto ${other} — será trocado)` : "";
+        return `<option value="${esc(item.id)}">${esc(item.name)}${esc(note)}</option>`;
+      })
+      .join("");
+    return `
+      <label style="display:flex;flex-direction:column;gap:4px;font-size:0.85rem;font-weight:600">
+        Quem assume o posto (cobertura ${esc(code)})?
+        <select id="terminationSuccessor" class="field-select">
+          <option value="">— Ninguém por enquanto (definir depois no cadastro) —</option>
+          ${options}
+        </select>
+        <small class="help-text" style="font-weight:400">A regra de cobertura passa a valer para quem assumir, a partir de hoje. Nada para trás muda.</small>
+      </label>`;
+  }
+
+  function askTerminationDate(employee, company) {
+    return askTermination(employee, company).then((result) => {
+      if (!result) return null;
+      if (result.successorId && AppData.transferCoveragePost) {
+        // A transferência acontece depois da inativação (quem chamou grava o status).
+        pendingSuccession = { from: employee.id, to: result.successorId, company };
+      }
+      return result.date;
+    });
+  }
+
+  /** Transferência do posto escolhida no pop-up de inativação (aplicada após inativar). */
+  let pendingSuccession = null;
+
+  function applyPendingSuccession() {
+    const succession = pendingSuccession;
+    pendingSuccession = null;
+    if (!succession) return;
+    try {
+      const code = AppData.transferCoveragePost(succession.from, succession.to, succession.company);
+      if (code) {
+        const successor = AppData.getCompanyData(succession.company).employees.find((item) => item.id === succession.to);
+        window.App?.toast?.(`Posto ${code} passou para ${successor?.name || "o novo titular"} a partir de hoje.`, "info", 6000);
+      }
+    } catch (error) {
+      alert(error?.message || "Não foi possível transferir o posto de cobertura.");
+    }
+  }
+
+  function askTermination(employee, company) {
     const employeeName = employee?.name || "Funcionário";
     const admissionDate = String(employee?.admissionDate || "").trim();
+    const successorHTML = successorFieldHTML(employee, company);
+    pendingSuccession = null;
     return new Promise((resolve) => {
       document.getElementById("terminationDatePicker")?.remove();
 
@@ -1230,6 +1330,7 @@
             Data de desligamento (obrigatória)
             <input id="terminationDateInput" type="date" class="field-select" max="${esc(AppData.todayISO())}"${admissionDate ? ` min="${esc(admissionDate)}"` : ""} required>
           </label>
+          ${successorHTML}
           <p id="terminationDateError" class="help-text" style="color:var(--danger,#c0392b);display:none;margin:0"></p>
         </div>
         <div class="co-picker-actions">
@@ -1277,7 +1378,8 @@
           showError(`A data de desligamento não pode ser anterior à admissão (${AppData.formatDateBR(admissionDate)}).`);
           return;
         }
-        finish(value);
+        const successorId = String(picker.querySelector("#terminationSuccessor")?.value || "").trim();
+        finish({ date: value, successorId });
       });
 
       input.focus();
@@ -1316,7 +1418,7 @@
     { header: "Nova folga a partir de", width: 20 },
     { header: "Horário", width: 18 },
     { header: "Domingos de folga", width: 18 },
-    { header: "2 domingos/mês", width: 15 },
+    { header: "Domingos alternados", width: 15 },
     { header: "VT diário", width: 12 },
     { header: "Origem", width: 11 },
     { header: "Observações", width: 40 },
@@ -1329,7 +1431,8 @@
     { header: "Base insalubridade", width: 16 },
     { header: "Valor insalubridade", width: 16 },
     { header: "Gratificação", width: 14 },
-    { header: "2ª folga fixa", width: 15 }
+    { header: "2ª folga fixa", width: 15 },
+    { header: "Cobertura obrigatória (código)", width: 18 }
   ];
 
   /** CBO e salário vêm SEMPRE da função em Cargos e Salários. */
@@ -1416,7 +1519,8 @@
         exportCargo(employee, company)?.gratificacao != null
           ? { type: "currency", value: exportCargo(employee, company).gratificacao }
           : null,
-        fixedDay2 || ""
+        fixedDay2 || "",
+        AppData.getCurrentCoverageCode?.(employee) || ""
       ];
     });
 
@@ -1505,7 +1609,7 @@
               <td>${esc(employee.name)}</td>
               <td>${esc(employee.department || "—")}</td>
               <td>${esc(shortDay(fixed))}</td>
-              <td class="sf-center"><input type="checkbox" data-sf-double="${esc(employee.id)}" ${doubles.get(employee.id) ? "checked" : ""} aria-label="Regime feminino (2 domingos) — ${esc(employee.name)}"></td>
+              <td class="sf-center"><input type="checkbox" data-sf-double="${esc(employee.id)}" ${doubles.get(employee.id) ? "checked" : ""} aria-label="Domingos alternados — ${esc(employee.name)}"></td>
               <td>${
                 row.secondDay === "Domingo"
                   ? `<strong class="sf-add">todos</strong>`
@@ -1542,14 +1646,14 @@
         <p class="help-text compact-help">
           Regras: no máximo 2 do mesmo setor de folga no dia; sexta e sábado só quando não houver outro jeito;
           a 2ª folga vale nas semanas <strong>sem</strong> domingo de folga — 2ª folga no <strong>domingo</strong> vale todos os
-          domingos (com folga fixa no sábado, forma o fim de semana). Regime feminino = 2 domingos quinzenais
-          (1º+3º ou 2º+4º, CLT art. 386). Quem não tem domingo de folga recebe 1 (Lei 10.101/2000, art. 6º).
+          domingos (com folga fixa no sábado, forma o fim de semana). Domingos alternados = 2 domingos quinzenais
+          (1º+3º ou 2º+4º, CLT art. 386); em mês com 5 domingos, 1º, 3º e 5º. Quem não tem domingo de folga recebe 1 (Lei 10.101/2000, art. 6º).
           Tudo vale a partir de <strong>${esc(AppData.formatDateBR(start))}</strong> — semanas passadas não mudam.
-          Marque o regime feminino e ajuste a 2ª folga se quiser; a sugestão se recalcula.
+          Marque os domingos alternados e ajuste a 2ª folga se quiser; a sugestão se recalcula.
         </p>
         <div class="table-wrap table-compact sf-table-wrap">
           <table>
-            <thead><tr><th>Funcionário</th><th>Setor</th><th>Folga fixa</th><th>Regime feminino</th><th>Domingos de folga</th><th>2ª folga</th><th>Situação</th></tr></thead>
+            <thead><tr><th>Funcionário</th><th>Setor</th><th>Folga fixa</th><th>Domingos alternados</th><th>Domingos de folga</th><th>2ª folga</th><th>Situação</th></tr></thead>
             <tbody data-sf-body></tbody>
           </table>
         </div>
@@ -1920,14 +2024,16 @@
             alert("Funcionário não encontrado.");
             return;
           }
-          askTerminationDate(employee).then((terminationDate) => {
+          askTerminationDate(employee, company).then((terminationDate) => {
             if (!terminationDate) return; // cancelou: nada é alterado
             try {
               AppData.setEmployeeStatus(employeeId, "Inativo", company, { terminationDate });
             } catch (error) {
+              pendingSuccession = null;
               alert(error?.message || "Não foi possível inativar o funcionário.");
               return;
             }
+            applyPendingSuccession();
             window.App?.toast?.(
               `${employee.name} inativado. Desligamento em ${AppData.formatDateBR(terminationDate)}.`,
               "success"

@@ -174,16 +174,28 @@
     return Math.ceil(Number(String(iso).slice(8, 10)) / 7);
   }
 
+  /** Mês da data tem 5 domingos? */
+  function monthHasFiveSundays(iso) {
+    const [y, m] = String(iso).split("-").map(Number);
+    const daysInMonth = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    const firstSunday = 1 + ((7 - new Date(Date.UTC(y, m - 1, 1)).getUTCDay()) % 7);
+    return firstSunday + 28 <= daysInMonth;
+  }
+
   function horizonWeeks(start, count) {
     const first = mondayOf(start || firstEnforcedMonday());
     return Array.from({ length: count || 52 }, (_, index) => {
       const monday = addDays(first, index * 7);
-      return { monday, nth: nthSunday(addDays(monday, 6)) };
+      const sunday = addDays(monday, 6);
+      return { monday, nth: nthSunday(sunday), five: monthHasFiveSundays(sunday) };
     });
   }
 
   function hasDom(row, week) {
-    return row.fixedDay !== "Domingo" && row.sundayWeeks.includes(String(week.nth));
+    if (row.fixedDay === "Domingo") return false;
+    // Domingos alternados em mês com 5 domingos: folga no 1º, 3º e 5º (2026-11-29).
+    if (row.double && week.five) return [1, 3, 5].includes(week.nth);
+    return row.sundayWeeks.includes(String(week.nth));
   }
 
   function sundayLoadByNth(rows) {

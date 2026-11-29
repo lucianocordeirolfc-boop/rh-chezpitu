@@ -533,7 +533,107 @@
     return true;
   }
 
+  // ── Regras que BLOQUEIAM o salvamento da escala (2026-11-29) ─────────────
+  // 1) Posto com cobertura obrigatória: titular sem trabalhar no dia (qualquer
+  //    código não trabalhado) exige outro funcionário da mesma empresa com o
+  //    código de cobertura do posto (AppData.resolveCoverageCodeForDate).
+  // 2) Domingos intercalados (só Rosana Freitas): nunca 2 domingos seguidos
+  //    trabalhados — inclusive o último domingo do mês anterior com o 1º do mês.
+  // Puras: recebem getCode(employee, date) para validar o RASCUNHO da edição.
+
+  /** Funcionária(s) com domingos intercalados obrigatórios (pedido do usuário: só a Rosana). */
+  const STRICT_ALTERNATING_SUNDAY_NAMES = [["rosana", "freitas"]];
+
+  function shiftISO(iso, days) {
+    const [y, m, d] = String(iso).split("-").map(Number);
+    const date = new Date(Date.UTC(y, m - 1, d));
+    date.setUTCDate(date.getUTCDate() + days);
+    return date.toISOString().slice(0, 10);
+  }
+
+  function isOnDutyOnDate(employee, date) {
+    const admission = String(employee?.admissionDate || "").slice(0, 10);
+    if (admission && date < admission) return false;
+    if (!isEmployeeActive(employee)) {
+      const deactivated = String(employee?.deactivatedAt || "").slice(0, 10);
+      if (!deactivated || date > deactivated) return false;
+    }
+    return true;
+  }
+
+  /**
+   * options: { yearMonth, employees, getCode(employee, date) }
+   * Retorna [{ employeeId, employeeName, date, situation, coverageCode, message }].
+   */
+  function validateCoverageForMonth(options = {}) {
+    const employees = options.employees || [];
+    const getCode = options.getCode;
+    const violations = [];
+    AppData.getDaysInMonth(options.yearMonth).forEach((date) => {
+      employees.forEach((holder) => {
+        const coverageCode = AppData.resolveCoverageCodeForDate(holder, date);
+        if (!coverageCode || !isOnDutyOnDate(holder, date)) return;
+        const code = String(getCode(holder, date) ?? "").trim();
+        if (AppData.isWorkedScaleCode(code)) return;
+        const covered = employees.some(
+          (other) =>
+            other.id !== holder.id &&
+            isOnDutyOnDate(other, date) &&
+            String(getCode(other, date) ?? "").trim() === coverageCode
+        );
+        if (covered) return;
+        const name = holder.name || holder.id;
+        violations.push({
+          employeeId: holder.id,
+          employeeName: name,
+          date,
+          situation: situationLabel(code),
+          coverageCode,
+          message: `${formatDateBR(date)} — ${name} está de ${situationLabel(code)} e ninguém está escalado com ${coverageCode} (cobertura do posto).`
+        });
+      });
+    });
+    return violations;
+  }
+
+  function isStrictAlternatingSundayEmployee(employee) {
+    return AppData.nameMatchesTokens(employee?.name, STRICT_ALTERNATING_SUNDAY_NAMES);
+  }
+
+  /**
+   * options: { yearMonth, employees, getCode(employee, date) }
+   * Retorna [{ employeeId, employeeName, previousSunday, sunday, message }].
+   */
+  function validateAlternatingSundaysForMonth(options = {}) {
+    const getCode = options.getCode;
+    const sundays = AppData.getDaysInMonth(options.yearMonth).filter((date) => AppData.weekdayName(date) === "Domingo");
+    const start = AppData.ALTERNATING_FIVE_SUNDAY_START;
+    const violations = [];
+    (options.employees || []).filter(isStrictAlternatingSundayEmployee).forEach((employee) => {
+      sundays.forEach((sunday) => {
+        if (sunday < start) return;
+        const previousSunday = shiftISO(sunday, -7);
+        if (!isOnDutyOnDate(employee, sunday) || !isOnDutyOnDate(employee, previousSunday)) return;
+        const worked = (date) => AppData.isWorkedScaleCode(String(getCode(employee, date) ?? "").trim());
+        if (!worked(previousSunday) || !worked(sunday)) return;
+        const name = employee.name || employee.id;
+        violations.push({
+          employeeId: employee.id,
+          employeeName: name,
+          previousSunday,
+          sunday,
+          message: `${name} trabalha 2 domingos seguidos (${formatDateBR(previousSunday)} e ${formatDateBR(sunday)}) — os domingos de folga precisam ser intercalados.`
+        });
+      });
+    });
+    return violations;
+  }
+
   window.ScaleRules = {
+    STRICT_ALTERNATING_SUNDAY_NAMES,
+    validateCoverageForMonth,
+    validateAlternatingSundaysForMonth,
+    isStrictAlternatingSundayEmployee,
     COVERAGE_PRINCIPALS,
     isScaleCodeWorked,
     isScaleCodeNotWorked,

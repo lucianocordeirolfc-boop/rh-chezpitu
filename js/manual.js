@@ -81,11 +81,12 @@
        <strong>2 folgas por semana</strong> (segunda a domingo; F e D contam, CO não). A escala só é salva se todos
        cumprirem — senão abre um aviso com o nome do funcionário e a semana em que falta folga. Semanas com férias,
        atestado, licença, suspensão, admissão ou desligamento não são cobradas.</p>
-    <p><strong>Alertas de cobertura:</strong> retirados (Catherina, André e Rosana). TR, TM e MR são turnos comuns.</p>
+    <p><strong>Cobertura obrigatória (desde 01/12/2026):</strong> quando o titular de um posto não trabalha (folga, domingo, CO, férias, atestado…), alguém precisa estar na escala com o código do posto naquele dia — senão a escala <strong>não é salva</strong>. Postos: Fernando Conceição <strong>NM</strong>, Carlos Andrey <strong>NR</strong>, Rosana Freitas <strong>MR</strong>, Catherina Vitória <strong>TR</strong>, André Justo <strong>TM</strong>. O posto fica no cadastro ("Posto com cobertura obrigatória"); ao inativar o titular, o sistema pergunta quem assume.</p>
+    <p><strong>Domingos alternados:</strong> no cadastro, o campo "Domingos alternados" dá 2 domingos de folga no mês (1º e 3º ou 2º e 4º); no mês com 5 domingos são 3 (1º, 3º e 5º). A Rosana precisa sempre folgar domingos intercalados — 2 domingos seguidos trabalhados impedem salvar a escala.</p>
     <p><strong>2ª folga semanal (5x2):</strong> no Cadastro, clique em <strong>Sugerir 2ª folga (5x2)</strong>. A sugestão é por setor
        (no máximo 2 de folga no dia, evitando sexta e sábado). A 2ª folga pode ser no <strong>domingo</strong> (todos os domingos) —
-       sugerida para quem folga no sábado, formando o fim de semana. Marque <strong>Regime feminino</strong> para as funcionárias
-       (2 domingos quinzenais, CLT art. 386) e clique em <strong>Aplicar ao cadastro</strong>. A escala lança a 2ª folga sozinha nas
+       sugerida para quem folga no sábado, formando o fim de semana. Marque <strong>Domingos alternados</strong> para as funcionárias
+       (2 domingos quinzenais, CLT art. 386; 3 no mês com 5 domingos) e clique em <strong>Aplicar ao cadastro</strong>. A escala lança a 2ª folga sozinha nas
        semanas sem domingo de folga, a partir de 21/12/2026 — meses passados não mudam.</p>
     <p><strong>2ª folga fixa (2 folgas toda semana):</strong> para quem folga sempre os mesmos 2 dias, independente da 5x2
        (ex.: sábado e domingo), escolha no Cadastro a <strong>Folga fixa</strong> e a <strong>2ª folga fixa</strong>. A escala lança as duas

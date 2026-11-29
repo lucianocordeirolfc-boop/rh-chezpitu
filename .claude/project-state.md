@@ -16,6 +16,19 @@
   em 2026-11-29**. Pendente do usuário: configurar Jéssica (Folga fixa Sábado + 2ª
   folga fixa Domingo) na tela do Cadastro.
 
+## 🆕 2026-11-29 (3) — Domingos alternados + cobertura obrigatória (LOCAL, sem commit)
+
+- Domingos alternados: mês com 5 domingos → 1º, 3º e 5º (desde dez/2026,
+  regime no histórico). Campo renomeado "Domingos alternados".
+- Salvar escala bloqueia: posto sem cobertura (Fernando NM, Carlos Andrey NR,
+  Rosana MR, Catherina TR, André TM — por nome só em memória até gravar no
+  cadastro) e Rosana com 2 domingos seguidos trabalhados.
+- Sucessão do posto no pop-up de inativação. Excel coluna AF.
+- Testes: verify-cobertura-domingos (60) e -ui (22); validate 40/40, test 47/47.
+- **Pendente:** autorização do usuário para commit/deploy; conferir em produção
+  (somente leitura) se Rosana/Fernando/Carlos/Catherina/André são reconhecidos
+  e se dez/2026 já tem os códigos de cobertura lançados.
+
 ## 🆕 2026-11-29 — 2ª folga fixa no cadastro (APROVADO, `20261129.01`)
 
 - Campo `fixedDay2` (+ histórico, não retroativo). Com ele vigente, a escala
@@ -75,7 +88,10 @@
 - **Escala:** grade só grava no "Salvar escala" e só com a 5x2 cumprida
   (`js/scale-5x2.js`, fonte única; semana seg→dom a partir de 21/12/2026).
 - **Feriado vale para as duas empresas** (lei/CCT; "Interno" só a aba).
-- **Coberturas:** nenhuma regra ativa (`COVERAGE_PRINCIPALS` vazio).
+- **Coberturas (desde 01/12/2026, local — não publicado):** bloqueiam o Salvar escala
+  (`ScaleRules.validateCoverageForMonth`; posto no cadastro `coverageHistory`,
+  sucessão ao inativar). Rosana: domingos intercalados. Alertas antigos
+  (`COVERAGE_PRINCIPALS`) seguem vazios.
 - **`AppData.state` é getter** do estado vigente — nunca guardar referência.
 Fonte: `PROJECT_RULES.md` / `CLAUDE.md`.
 

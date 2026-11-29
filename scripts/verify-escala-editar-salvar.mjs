@@ -92,7 +92,9 @@ try {
     const data = A.getCompanyData(company);
     const base = { department: "Recepção", admissionDate: "2020-01-01", status: "Ativo", sundayOffWeeks: "" };
     data.employees = [
-      { ...base, id: "emp-andre", name: "André Justo de Barros", fixedDay: "Segunda-feira" },
+      // coverageHistory: [] = sem posto de cobertura (esta suíte testa só a 5x2;
+      // a cobertura obrigatória tem suíte própria: verify-cobertura-domingos*.mjs).
+      { ...base, id: "emp-andre", name: "André Justo de Barros", fixedDay: "Segunda-feira", coverageHistory: [] },
       { ...base, id: "emp-bia", name: "Bia Fixture", fixedDay: "Segunda-feira" }
     ];
     data.manualScale = { "emp-bia|2026-12-23": "FOLGA" };

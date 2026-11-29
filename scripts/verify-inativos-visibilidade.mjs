@@ -167,12 +167,12 @@ assert(
   "Cadastro: caixa de diálogo de data de desligamento existe"
 );
 assert(
-  funcionarios.includes("askTerminationDate(employee).then") &&
+  funcionarios.includes("askTerminationDate(employee, company).then") &&
     funcionarios.includes('AppData.setEmployeeStatus(employeeId, "Inativo", company, { terminationDate })'),
   "Botão Inativar da tabela exige a data antes de inativar"
 );
 assert(
-  funcionarios.includes("const terminationDate = await askTerminationDate(existing)") &&
+  funcionarios.includes("const terminationDate = await askTerminationDate(existing, AppData.getActiveCompany())") &&
     funcionarios.includes("payload.deactivatedAt = terminationDate"),
   "Formulário exige a data ao mudar de Ativo para Inativo"
 );
