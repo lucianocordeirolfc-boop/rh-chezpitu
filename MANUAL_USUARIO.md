@@ -174,6 +174,9 @@ escala continuam sendo gravadas na hora (são cadastros de Férias/Ausências).
   dias pendentes, e nada é gravado.
 - Postos: Fernando Conceição **NM**, Carlos Andrey **NR**, Rosana Freitas
   **MR**, Catherina Vitória **TR**, André Justo **TM**.
+- **Fernando (NM) e Carlos Andrey (NR):** sem cobertura aparece só um **alerta**
+  ("cobertura sem código — só aviso") e a escala **pode ser salva**. Os demais
+  postos continuam impedindo salvar.
 - O posto fica no cadastro, campo **Posto com cobertura obrigatória** (vale a
   partir da data em que salvar). Ao **inativar** um titular, o sistema pergunta
   **quem assume o posto** — a regra passa a valer para essa pessoa.

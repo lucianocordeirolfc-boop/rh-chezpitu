@@ -418,6 +418,14 @@
   // só em memória — nada é gravado na base por causa disso.
   const COVERAGE_RULE_START = "2026-12-01";
   const COVERAGE_CODES = ["MM", "TM", "NM", "MN", "TN", "NO", "MR", "TR", "NR"];
+  // 2026-11-30 (pedido do usuário): postos de Fernando (NM) e Carlos Andrey (NR)
+  // só ALERTAM — a escala pode ser salva sem a cobertura. A regra segue o posto
+  // (quem assumir herda o alerta). Os demais postos continuam bloqueando.
+  const COVERAGE_ALERT_ONLY_CODES = ["NM", "NR"];
+
+  function isCoverageAlertOnly(code) {
+    return COVERAGE_ALERT_ONLY_CODES.includes(String(code || "").trim().toUpperCase());
+  }
   const COVERAGE_SEED = [
     { label: "Fernando Conceição", code: "NM", names: [["fernando", "conceicao"]] },
     { label: "Carlos Andrey", code: "NR", names: [["carlos", "andrey"], ["carlos", "andrei"]] },
@@ -6335,6 +6343,8 @@
     ALTERNATING_FIVE_SUNDAY_START,
     COVERAGE_RULE_START,
     COVERAGE_CODES,
+    COVERAGE_ALERT_ONLY_CODES,
+    isCoverageAlertOnly,
     COVERAGE_SEED,
     nameMatchesTokens,
     resolveCoverageCodeForDate,

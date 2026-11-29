@@ -1107,22 +1107,38 @@
       employees: employeesFor5x2(data),
       getCode: (employee, date) => effectiveScaleCode(employee, date, data)
     };
+    const allCoverage = rules.validateCoverageForMonth(options);
     return {
-      coverage: rules.validateCoverageForMonth(options),
-      sundays: rules.validateAlternatingSundaysForMonth(options)
+      // Bloqueiam o salvamento.
+      coverage: allCoverage.filter((item) => item.blocking !== false),
+      sundays: rules.validateAlternatingSundaysForMonth(options),
+      // Só alerta (postos NM/NR — pedido de 2026-11-30): salva mesmo assim.
+      coverageAlerts: allCoverage.filter((item) => item.blocking === false)
     };
   }
 
+  /** Mensagens que BLOQUEIAM o salvamento (os alertas não entram). */
   function safetyMessages(result) {
     return [...(result.sundays || []), ...(result.coverage || [])].map((item) => item.message);
   }
 
+  function bannerList(messages, limit = 12) {
+    const items = messages.slice(0, limit).map((message) => `<li>${esc(message)}</li>`).join("");
+    const more = messages.length > limit ? `<li>… e mais ${messages.length - limit} pendência(s).</li>` : "";
+    return `<ul>${items}${more}</ul>`;
+  }
+
   function renderSafetyBanner(result) {
     const messages = safetyMessages(result);
-    if (!messages.length) return "";
-    const items = messages.slice(0, 12).map((message) => `<li>${esc(message)}</li>`).join("");
-    const more = messages.length > 12 ? `<li>… e mais ${messages.length - 12} pendência(s).</li>` : "";
-    return `<div class="scale-5x2-banner scale-5x2-bad"><strong>Cobertura / domingos intercalados:</strong> a escala só pode ser salva quando tudo abaixo estiver resolvido.<ul>${items}${more}</ul></div>`;
+    const alerts = (result.coverageAlerts || []).map((item) => item.message);
+    let html = "";
+    if (messages.length) {
+      html += `<div class="scale-5x2-banner scale-5x2-bad"><strong>Cobertura / domingos intercalados:</strong> a escala só pode ser salva quando tudo abaixo estiver resolvido.${bannerList(messages)}</div>`;
+    }
+    if (alerts.length) {
+      html += `<div class="scale-5x2-banner scale-overload-warn scale-coverage-alert"><strong>Atenção — cobertura sem código (só aviso, não impede salvar):</strong>${bannerList(alerts)}</div>`;
+    }
+    return html;
   }
 
   function showSafetyPopup(result) {
@@ -1196,6 +1212,10 @@
 
     discardDraft();
     renderCurrent(container);
+    if ((safety.coverageAlerts || []).length) {
+      const days = safety.coverageAlerts.length;
+      warnings.push(`${days} dia(s) sem cobertura nos postos ${[...new Set(safety.coverageAlerts.map((item) => item.coverageCode))].join("/")} (só aviso)`);
+    }
     if (warnings.length) {
       window.App?.toast?.(`Escala salva com avisos: ${warnings.join(" | ")}`, "warning", 8000);
     } else {

@@ -7,6 +7,22 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-11-30 — Cobertura de Fernando (NM) e Carlos Andrey (NR) vira só alerta
+
+Pedido: "ao invés de não permitir salvar a escala, mantenha apenas o alerta e
+permita salvar a escala, apenas para eles, demais regras mantidas".
+
+- `js/data.js`: `COVERAGE_ALERT_ONLY_CODES = ["NM", "NR"]` e
+  `isCoverageAlertOnly` — a regra segue o posto (sucessor herda o alerta).
+- `js/scale-rules.js`: violação de cobertura com `blocking` (false para NM/NR).
+- `js/escala.js`: Salvar só bloqueia pelas pendências que bloqueiam (TR, TM,
+  MR e domingos da Rosana); faixa separada "Atenção — cobertura sem código (só
+  aviso, não impede salvar)"; mensagem "Escala salva com avisos: N dia(s) sem
+  cobertura nos postos NM/NR (só aviso)".
+- Testes: `verify-cobertura-domingos` 65 (+5) e `verify-cobertura-domingos-ui`
+  26 (André/TM bloqueia, Fernando/NM salva com alerta).
+- Nenhum dado de produção alterado. Publicação: pendente de autorização.
+
 ## 2026-11-29 (4) — Encerramento da sessão
 
 Sessão encerrada a pedido do usuário. Entregue e aprovado: `20261129.02`

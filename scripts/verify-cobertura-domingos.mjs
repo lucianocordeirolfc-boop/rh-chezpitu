@@ -202,8 +202,22 @@ const coverage = (ym, employees = data.employees, fn = coverCode) => ScaleRules.
 
 v = coverage("2026-12");
 assert(v.length === 4 && v.every((i) => i.employeeId === "emp-fer" && i.coverageCode === "NM"),
-  `Dez/2026: 4 segundas de folga do Fernando sem NM → 4 bloqueios (${v.map((i) => i.date.slice(8)).join(",")})`);
+  `Dez/2026: 4 segundas de folga do Fernando sem NM → 4 pendências (${v.map((i) => i.date.slice(8)).join(",")})`);
 assert(/Fernando Conceição está de FOLGA e ninguém está escalado com NM/.test(v[0].message), `Mensagem: ${v[0].message}`);
+// 2026-11-30: postos NM (Fernando) e NR (Carlos Andrey) só alertam; os demais bloqueiam.
+assert(v.every((i) => i.blocking === false), "Posto NM (Fernando): pendências só de alerta (não bloqueiam o salvar)");
+assert(AppData.isCoverageAlertOnly("NM") && AppData.isCoverageAlertOnly("NR"), "NM e NR são só alerta");
+assert(["TR", "TM", "MR"].every((c) => !AppData.isCoverageAlertOnly(c)), "TR, TM e MR continuam bloqueando");
+{
+  const andre = { ...base, id: "emp-andre-x", name: "André Justo de Barros", fixedDay: "Quarta-feira" };
+  const carlos = { ...base, id: "emp-carlos-x", name: "Carlos Andrey", fixedDay: "Quinta-feira" };
+  const plain = (e, d) => AppData.getScaleCode(e, d, data);
+  const va = ScaleRules.validateCoverageForMonth({ yearMonth: "2026-12", employees: [andre, carlos], getCode: plain });
+  assert(va.filter((i) => i.coverageCode === "TM").length > 0 && va.filter((i) => i.coverageCode === "TM").every((i) => i.blocking === true),
+    "Posto TM (André): pendências bloqueiam");
+  assert(va.filter((i) => i.coverageCode === "NR").length > 0 && va.filter((i) => i.coverageCode === "NR").every((i) => i.blocking === false),
+    "Posto NR (Carlos Andrey): pendências só alertam");
+}
 assert(coverage("2026-11").length === 0, "Novembro/2026 não é cobrado");
 
 ["2026-12-07", "2026-12-14", "2026-12-21", "2026-12-28"].forEach((d) => cover.set(`emp-pedro|${d}`, "NM"));

@@ -2,9 +2,8 @@
  * Regras de 2026-11-29 no Chrome real (perfil temporário, sem Firebase —
  * nenhum dado de produção é tocado):
  *
- *  Escala: faixa de aviso de cobertura; "Salvar" bloqueado com pop-up quando o
- *  titular (Fernando Conceição, posto NM) está de folga sem ninguém com NM;
- *  com NM lançado no rascunho, salva.
+ *  Escala: posto TM (André) sem cobertura bloqueia o "Salvar"; postos NM/NR
+ *  (Fernando/Carlos Andrey) só alertam e a escala salva (pedido de 2026-11-30).
  *  Cadastro: campo "Domingos alternados" (par intercalado automático), campo
  *  "Posto com cobertura obrigatória" e sucessão do posto ao inativar.
  *
@@ -82,9 +81,11 @@ try {
     const base = { department: "Recepção", admissionDate: "2020-01-01", status: "Ativo", sundayOffWeeks: "" };
     data.employees = [
       { ...base, id: "emp-fer", name: "Fernando Conceição", fixedDay: "Segunda-feira", sundayOffWeeks: "4" },
-      { ...base, id: "emp-pedro", name: "Pedro Fixture", fixedDay: "Terça-feira" }
+      { ...base, id: "emp-pedro", name: "Pedro Fixture", fixedDay: "Terça-feira" },
+      { ...base, id: "emp-andre", name: "André Justo de Barros", fixedDay: "Quarta-feira", sundayOffWeeks: "4" },
+      { ...base, id: "emp-bruno", name: "Bruno Fixture", fixedDay: "Quinta-feira" }
     ];
-    data.manualScale = { "emp-pedro|2026-12-23": "FOLGA" };
+    data.manualScale = { "emp-pedro|2026-12-23": "FOLGA", "emp-bruno|2026-12-25": "FOLGA" };
     data.manualScaleMeta = {};
     data.vacations = [];
     data.absences = [];
@@ -112,31 +113,50 @@ try {
     }, employee, date, value);
   const click = (sel) => page.evaluate((s) => document.querySelector(s).click(), sel);
 
-  console.log("[1] Escala — aviso e bloqueio de cobertura");
+  console.log("[1] Escala — André (TM) bloqueia; Fernando (NM) só alerta");
   const before = (await state()).manual;
   let s = await state();
-  assert(/Cobertura \/ domingos intercalados/.test(s.text), "Faixa de aviso de cobertura na tela");
-  assert(/07\/12\/2026 — Fernando Conceição está de FOLGA e ninguém está escalado com NM/.test(s.text), "Aviso nomeia o titular, o dia e o código NM");
+  const BLOCK = "Cobertura / domingos intercalados";
+  const ALERT = "só aviso, não impede salvar";
+  assert(s.text.includes(BLOCK) && s.text.includes("André Justo de Barros está de FOLGA e ninguém está escalado com TM"),
+    "Faixa de bloqueio nomeia o André e o código TM");
+  assert(s.text.includes(ALERT) && s.text.includes("07/12/2026 — Fernando Conceição está de FOLGA e ninguém está escalado com NM"),
+    "Fernando (NM) aparece na faixa de alerta (só aviso)");
   await click("#editScale");
   await click("#saveScale");
   s = await state();
   assert(!s.popup5x2, "5x2 cumprida (o bloqueio vem da cobertura)");
-  assert(/Escala não salva — regra de segurança/.test(s.popup) && /NM/.test(s.popup), "Salvar bloqueado com pop-up de cobertura");
-  assert(/27\/12\/2026 — Fernando Conceição está de D/.test(s.popup), "Domingo de folga do titular também exige cobertura");
+  assert(/Escala não salva — regra de segurança/.test(s.popup) && /TM/.test(s.popup), "Salvar bloqueado pelo posto TM do André");
+  assert(s.popup.includes("27/12/2026 — André Justo de Barros está de D"), "Domingo de folga do titular TM também exige cobertura");
+  assert(!/Fernando|NM/.test(s.popup), "Fernando (NM) não aparece no pop-up de bloqueio");
   assert(s.manual === before, "Bloqueado: nada gravado");
   await page.evaluate(() => document.querySelector("[data-close-safety]").click());
 
-  console.log("[2] Escala — cobertura no rascunho libera o salvamento");
+  console.log("[2] Escala — com TM coberto, salva mesmo sem NM (Fernando só alerta)");
+  for (const d of ["2026-12-02", "2026-12-09", "2026-12-16", "2026-12-23", "2026-12-30", "2026-12-27"]) {
+    await choose("emp-bruno", d, "TM");
+  }
+  await click("#saveScale");
+  s = await state();
+  let saved = JSON.parse(s.manual);
+  const toasts = JSON.stringify(await page.evaluate(() => window.__toasts));
+  assert(!s.popup, "Sem pop-up: os dias do Fernando sem NM não impedem salvar");
+  assert(saved["emp-bruno|2026-12-02"] === "TM" && saved["emp-bruno|2026-12-27"] === "TM", "Cobertura TM gravada");
+  assert(toasts.includes("Escala salva com avisos") && toasts.includes("NM (só aviso)"), "Mensagem de salvo avisa os dias sem cobertura NM");
+  assert(s.text.includes(ALERT) && !s.text.includes(BLOCK),
+    "Depois de salvar: some o bloqueio, fica o alerta do Fernando");
+
+  console.log("[3] Escala — com NM coberto, o alerta some");
+  await click("#editScale");
   for (const d of ["2026-12-07", "2026-12-14", "2026-12-21", "2026-12-28", "2026-12-27"]) {
     await choose("emp-pedro", d, "NM");
   }
   await click("#saveScale");
   s = await state();
-  const saved = JSON.parse(s.manual);
-  assert(!s.popup, "Com NM em todos os dias de folga do titular, nenhum pop-up");
-  assert(saved["emp-pedro|2026-12-07"] === "NM" && saved["emp-pedro|2026-12-27"] === "NM", "Cobertura NM gravada");
-  assert(saved["emp-pedro|2026-12-23"] === "FOLGA", "Lançamento existente preservado");
-  assert(!/Cobertura \/ domingos intercalados/.test(s.text), "Faixa de aviso some quando tudo está coberto");
+  saved = JSON.parse(s.manual);
+  assert(!s.popup && saved["emp-pedro|2026-12-07"] === "NM", "Cobertura NM gravada");
+  assert(saved["emp-pedro|2026-12-23"] === "FOLGA" && saved["emp-bruno|2026-12-25"] === "FOLGA", "Lançamentos existentes preservados");
+  assert(!s.text.includes(ALERT) && !s.text.includes(BLOCK), "Sem faixas quando tudo está coberto");
   assert(pageErrors.length === 0, `Escala sem erros de JavaScript (${pageErrors.join(" | ")})`);
 
   // ── Cadastro ──────────────────────────────────────────────────────────────
@@ -159,7 +179,7 @@ try {
     window.FuncionariosModule.render(document.getElementById("funcionarios"));
   });
 
-  console.log("[3] Cadastro — campos novos");
+  console.log("[4] Cadastro — campos novos");
   await cad.evaluate(() => document.querySelector('[data-edit="emp-fer"]').click());
   let form = await cad.evaluate(() => {
     const popup = document.getElementById("employeePopup");
@@ -189,7 +209,7 @@ try {
   assert(form.after3 === "1,3", `Marcar o 3º troca para o par 1º+3º (${form.after3})`);
   await cad.evaluate(() => document.getElementById("employeePopupCancel").click());
 
-  console.log("[4] Cadastro — inativar o titular passa o posto para quem assume");
+  console.log("[5] Cadastro — inativar o titular passa o posto para quem assume");
   await cad.evaluate(() => document.querySelector('[data-inactivate="emp-fer"]').click());
   const picker = await cad.evaluate(() => {
     const el = document.getElementById("terminationDatePicker");
