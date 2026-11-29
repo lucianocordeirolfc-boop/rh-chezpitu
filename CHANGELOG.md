@@ -1,3 +1,10 @@
+2026-11-29 (1) - Cadastro: 2a folga fixa - 2 folgas fixas por semana (20261129.01)
+- [NOVO] Campo "2a folga fixa" no cadastro (ex.: Jessica, sabado + domingo toda semana, independente da 5x2); vale a partir da data da alteracao, nada para tras muda
+- [REGRA] Com 2a folga fixa vigente, a 2a folga da 5x2 e os domingos adicionais nao se aplicam; sugestao 5x2 nao grava o funcionario; nao pode repetir a folga fixa
+- [AJUSTE] Exportar Excel: coluna AE "2a folga fixa" (no fim) e coluna X "Nao se aplica (2 folgas fixas)"; CSV da escala mostra as duas folgas; manual atualizado
+- Arquivos: js/data.js, js/funcionarios.js, js/escala.js, js/manual.js, scripts/verify-segunda-folga-fixa.mjs, scripts/verify-exportar-excel.mjs, scripts/run-validate.mjs
+- verify-segunda-folga-fixa 23/23; verify-exportar-excel 49/49; npm test 47/47; npm run validate 38/38
+
 2026-11-23 (1) - Feriados: data de compensacao unica por funcionario (20261123.01)
 - [REGRA] Mesma data de compensacao nao pode servir a dois feriados diferentes do mesmo funcionario; aviso cita o feriado que ja usa a data (tabela, formulario de vinculo, CO da Escala, importacao)
 - [CORRECAO] Trocar o feriado de um CO ja lancado desfaz o vinculo anterior (causa da duplicidade)

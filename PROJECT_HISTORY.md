@@ -29,6 +29,9 @@ regra 5x2 — permitir definir 2 folgas fixas no caso dela.
   Sábado + 2ª folga fixa Domingo) será feita pelo usuário na tela, valendo a
   partir da data em que salvar.
 
+**Publicação:** versão `20261129.01`, commit `5499cec` + carimbo; autorizados
+pelo usuário em 2026-11-29 ("sim pode seguir commit e deploy").
+
 ## 2026-11-23 (3) — Encerramento da sessão
 
 Sessão encerrada a pedido do usuário. Entregue e aprovado: `20261123.01`

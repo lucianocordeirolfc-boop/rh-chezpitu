@@ -8,13 +8,21 @@
 ## Identificação
 
 - **Projeto:** RH Chez Pitu — Sistema de Gestão de Pessoal (SPA web)
-- **Versão atual:** `20261123.01` (exibida como `v2026.11.23.01`) — fonte: `js/version.js`
+- **Versão atual:** `20261129.01` (exibida como `v2026.11.29.01`) — fonte: `js/version.js`
 - **Branch atual:** `main` — sincronizado com `origin/main`
-- **Último commit de código:** `4986a82` — feat(feriados): data de compensação
-  única por funcionário (+ carimbo)
-- **Status geral:** 🟢 EM PRODUÇÃO — `20261123.01`, **aprovada pelo usuário
-  em 2026-11-23**. Nenhuma tarefa de código pendente. Sessão encerrada em
-  2026-11-23.
+- **Último commit de código:** `5499cec` — feat(cadastro): 2ª folga fixa
+  (2 folgas fixas por semana) (+ carimbo)
+- **Status geral:** 🟢 EM PRODUÇÃO — `20261129.01`, aguardando aprovação do
+  usuário. Pendente do usuário: configurar Jéssica (Folga fixa Sábado + 2ª
+  folga fixa Domingo) na tela do Cadastro.
+
+## 🆕 2026-11-29 — 2ª folga fixa no cadastro (PUBLICADO, `20261129.01`)
+
+- Campo `fixedDay2` (+ histórico, não retroativo). Com ele vigente, a escala
+  lança as 2 folgas toda semana (domingo = DOM) e ignora a 5x2; sugestão 5x2
+  não grava o funcionário. Exportar Excel: coluna AE + coluna X "Não se aplica".
+- `scripts/verify-segunda-folga-fixa.mjs` 23/23. Ver PROJECT_RULES.md →
+  "2ª folga fixa".
 
 ## 🆕 2026-11-23 — Data de compensação única (APROVADO, `20261123.01`)
 

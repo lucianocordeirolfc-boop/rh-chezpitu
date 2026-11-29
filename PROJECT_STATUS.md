@@ -9,11 +9,18 @@ Cursor: OK
 
 ## Status Geral
 
-**Versão:** 20261123.01 (Feriados: data de compensação única por funcionário)
-**Data:** 2026-11-23
-**Status:** ✅ Publicado em Produção (Firebase Hosting) — **aprovado pelo usuário** em 2026-11-23. Versões `20261122.01` a `.13` também aprovadas.
+**Versão:** 20261129.01 (Cadastro: 2ª folga fixa — 2 folgas fixas por semana)
+**Data:** 2026-11-29
+**Status:** ✅ Publicado em Produção (Firebase Hosting) — aguardando aprovação do usuário. Versões até `20261123.01` aprovadas.
 
 ## Último Deploy
+
+Data: 29/11/2026
+Versão: 20261129.01 (Firebase Hosting — chez-pitu-rh), commit `5499cec` (+ carimbo),
+push em `origin/main`. Campo "2ª folga fixa" no cadastro (caso Jéssica: sábado +
+domingo toda semana, fora da 5x2), não retroativo; Exportar Excel com coluna AE.
+
+## Deploy anterior (2)
 
 Data: 23/11/2026
 Versão: 20261123.01 (Firebase Hosting — chez-pitu-rh), commit `4986a82` (+ carimbo),
