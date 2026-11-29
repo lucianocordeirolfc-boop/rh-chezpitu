@@ -12,11 +12,11 @@
 - **Branch atual:** `main` — sincronizado com `origin/main`
 - **Último commit de código:** `5499cec` — feat(cadastro): 2ª folga fixa
   (2 folgas fixas por semana) (+ carimbo)
-- **Status geral:** 🟢 EM PRODUÇÃO — `20261129.01`, aguardando aprovação do
-  usuário. Pendente do usuário: configurar Jéssica (Folga fixa Sábado + 2ª
+- **Status geral:** 🟢 EM PRODUÇÃO — `20261129.01`, **aprovada pelo usuário
+  em 2026-11-29**. Pendente do usuário: configurar Jéssica (Folga fixa Sábado + 2ª
   folga fixa Domingo) na tela do Cadastro.
 
-## 🆕 2026-11-29 — 2ª folga fixa no cadastro (PUBLICADO, `20261129.01`)
+## 🆕 2026-11-29 — 2ª folga fixa no cadastro (APROVADO, `20261129.01`)
 
 - Campo `fixedDay2` (+ histórico, não retroativo). Com ele vigente, a escala
   lança as 2 folgas toda semana (domingo = DOM) e ignora a 5x2; sugestão 5x2

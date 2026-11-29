@@ -11,7 +11,7 @@ Cursor: OK
 
 **Versão:** 20261129.01 (Cadastro: 2ª folga fixa — 2 folgas fixas por semana)
 **Data:** 2026-11-29
-**Status:** ✅ Publicado em Produção (Firebase Hosting) — aguardando aprovação do usuário. Versões até `20261123.01` aprovadas.
+**Status:** ✅ Publicado em Produção (Firebase Hosting) — **aprovado pelo usuário** em 2026-11-29.
 
 ## Último Deploy
 

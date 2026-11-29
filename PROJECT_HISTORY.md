@@ -7,6 +7,21 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-11-29 (2) — Aprovação da 20261129.01 + dúvida sobre domingos e 5x2
+
+Usuário: "Ok aprovado" — aprovada em produção a `20261129.01` (2ª folga fixa).
+
+Dúvida respondida (sem alteração de código): na semana (seg→dom) em que o
+funcionário tem domingo de folga pelo cadastro, a 2ª folga da 5x2 NÃO é
+lançada — o domingo é a 2ª folga daquela semana (`weekHasCadastroSundayOff`).
+Vale igual para 1 domingo/mês e para 2 domingos (regime feminino, ex.:
+Rosana): só as semanas com DOM perdem a 2ª folga da 5x2; VT, Dashboard e
+Feriados acompanham (todos leem `getScaleCode`). Não precisa lançar manual.
+O campo "2ª folga fixa" (caso Jéssica) é diferente: vale toda semana e não é
+cancelado pelo domingo — usar só para quem folga sempre os mesmos 2 dias.
+Simulado com fixtures (jan/2027). Só documentação; sem deploy (sem mudança
+de código).
+
 ## 2026-11-29 — Cadastro: 2ª folga fixa (2 folgas fixas por semana)
 
 Pedido: a Jéssica (Chez Pitu) folga todo sábado e domingo, independente da
