@@ -8,21 +8,21 @@
 ## Identificação
 
 - **Projeto:** RH Chez Pitu — Sistema de Gestão de Pessoal (SPA web)
-- **Versão atual:** `20261129.03` (exibida como `v2026.11.29.03`) — fonte: `js/version.js`
+- **Versão atual:** `20261129.04` (exibida como `v2026.11.29.04`) — fonte: `js/version.js`
 - **Branch atual:** `main` — sincronizado com `origin/main`
-- **Último commit de código:** `9b56afa` — feat(escala): cobertura de Fernando (NM)
-  e Carlos Andrey (NR) apenas alerta (+ carimbo)
-- **Status geral:** 🟢 EM PRODUÇÃO — `20261129.03`, **aprovada pelo usuário
-  em 2026-11-29**. Pendente do usuário: configurar Jéssica (Folga fixa Sábado + 2ª
-  folga fixa Domingo) na tela do Cadastro.
+- **Último commit de código:** `9c0743d` — feat(escala): alerta de folga no 6º dia
+  (+ carimbo)
+- **Status geral:** 🟢 EM PRODUÇÃO — `20261129.04`, aguardando aprovação final do
+  usuário. Pendente do usuário: ajustar folga fixa/2ª folga da Rosana (21–27/12);
+  configurar Jéssica (Folga fixa Sábado + 2ª folga fixa Domingo) no Cadastro.
 
-## 🆕 2026-11-29 (7) — Folga no 6º dia, só alerta (EM TESTE — sem commit)
+## 🆕 2026-11-29 (7) — Folga no 6º dia, só alerta (PUBLICADO `20261129.04`, commit `9c0743d`)
 
 - Rosana 21–27/12: bloqueio correto da 5x2 (folga fixa não vigente na semana
   e/ou falta 2ª folga 5x2) → correção de dado pelo usuário.
 - Novo: `Scale5x2.consecutiveWorkAlerts` (máx. 5 dias seguidos sem F/D), faixa
   na escala + aviso no salvar; não bloqueia. Suíte verify-folga-sexto-dia (30).
-- validate 41/41, test 47/47. Aguarda aprovação para commit/deploy.
+- validate 41/41, test 47/47. Publicado; aguarda aprovação final do usuário.
 
 ## 🆕 2026-11-29 (5) — NM/NR só alerta (APROVADO, `20261129.03`, commit `9b56afa`)
 

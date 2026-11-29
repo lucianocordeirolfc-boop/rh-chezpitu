@@ -9,14 +9,14 @@ Cursor: OK
 
 ## Status Geral
 
-**Versão:** 20261129.03 (Escala: cobertura de Fernando/NM e Carlos Andrey/NR apenas alerta)
+**Versão:** 20261129.04 (Escala: alerta de folga no 6º dia — máx. 5 dias seguidos)
 **Data:** 2026-11-29
 **Status:** ✅ Publicado em Produção (Firebase Hosting) — **aprovado pelo usuário** em 2026-11-29.
 
 ## Último Deploy
 
 Data: 29/11/2026
-Versão: 20261129.03 (Firebase Hosting — chez-pitu-rh), commit `9b56afa` (+ carimbo),
+Versão: 20261129.04 (Firebase Hosting — chez-pitu-rh), commit `9c0743d` (+ carimbo),
 push em `origin/main`. Postos NM/NR (Fernando e Carlos Andrey) só alertam
 e a escala salva; demais coberturas e domingos da Rosana continuam bloqueando.
 

@@ -30,8 +30,9 @@ analisar o erro e revisar as regras pela legislação, com o critério "trabalha
 - **Arquivos:** js/scale-5x2.js, js/escala.js, js/data.js e js/scale-rules.js
   (só comentários), scripts/verify-folga-sexto-dia.mjs (30),
   scripts/run-validate.mjs, PROJECT_RULES.md.
-- **Testes:** npm test 47/47; npm run validate 41/41. Sem commit/deploy
-  (aguarda autorização).
+- **Testes:** npm test 47/47; npm run validate 41/41.
+- **Publicação:** versão `20261129.04`, commit `9c0743d` + carimbo; commit,
+  deploy e push autorizados pelo usuário em 2026-11-29.
 
 ## 2026-11-29 (6) — Encerramento da sessão
 

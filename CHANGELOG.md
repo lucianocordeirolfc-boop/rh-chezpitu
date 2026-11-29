@@ -1,3 +1,10 @@
+2026-11-29 (7) - Escala: alerta de folga no 6o dia - max. 5 dias seguidos sem folga (20261129.04)
+- [NOVO] Faixa "Atencao - folga no 6o dia" na escala e aviso no salvar quando ha mais de 5 dias seguidos sem F/D (so aviso, nao bloqueia)
+- [REGRA] 5x2 (2 folgas por semana) continua bloqueando; CO/FALTA nao sao folga semanal; ferias/atestado/licenca/suspensao zeram a contagem; desde 21/12/2026
+- [DIAGNOSTICO] Rosana 21-27/12: bloqueio correto da 5x2 (folga fixa/2a folga do cadastro)
+- Arquivos: js/scale-5x2.js, js/escala.js, scripts/verify-folga-sexto-dia.mjs
+- verify-folga-sexto-dia 30/30; npm test 47/47; npm run validate 41/41
+
 2026-11-29 (5) - Escala: cobertura de Fernando (NM) e Carlos Andrey (NR) apenas alerta (20261129.03)
 - [AJUSTE] Postos NM e NR: sem cobertura mostram faixa de alerta e a escala pode ser salva (aviso na mensagem de salvo); a regra segue o posto
 - [REGRA] TR, TM, MR e domingos intercalados da Rosana continuam bloqueando
