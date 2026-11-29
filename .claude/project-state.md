@@ -8,13 +8,19 @@
 ## Identificação
 
 - **Projeto:** RH Chez Pitu — Sistema de Gestão de Pessoal (SPA web)
-- **Versão atual:** `20261129.04` (exibida como `v2026.11.29.04`) — fonte: `js/version.js`
+- **Versão atual:** `20261129.05` (exibida como `v2026.11.29.05`) — fonte: `js/version.js`
 - **Branch atual:** `main` — sincronizado com `origin/main`
-- **Último commit de código:** `9c0743d` — feat(escala): alerta de folga no 6º dia
-  (+ carimbo)
-- **Status geral:** 🟢 EM PRODUÇÃO — `20261129.04`, **aprovada pelo usuário em
-  2026-11-29**. Pendente do usuário: ajustar folga fixa/2ª folga da Rosana (21–27/12);
-  configurar Jéssica (Folga fixa Sábado + 2ª folga fixa Domingo) no Cadastro.
+- **Último commit de código:** `a6fafe4` — feat(escala): salvar sempre — todas as
+  regras viram só alerta (+ carimbo)
+- **Status geral:** 🟢 EM PRODUÇÃO — `20261129.05`, aguardando aprovação do
+  usuário. Pendente do usuário: configurar Jéssica (Folga fixa Sábado + 2ª folga fixa Domingo) no Cadastro.
+
+## 🆕 2026-11-29 (9) — Escala salva sempre, regras só alerta (PUBLICADO, `20261129.05`, commit `a6fafe4`)
+
+- `saveScaleDraft` grava sempre; 5x2, domingos intercalados, cobertura (todos
+  os postos) e 6º dia viram aviso. Pop-ups de bloqueio removidos.
+- Rosana 21–27/12 com 1 folga passa a salvar (aviso da 5x2).
+- validate 41/41, test 47/47. Aguardando aprovação do usuário.
 
 ## 🏁 Sessão 2026-11-29 encerrada (3ª vez — após a `20261129.04`)
 

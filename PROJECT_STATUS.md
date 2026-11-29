@@ -9,16 +9,16 @@ Cursor: OK
 
 ## Status Geral
 
-**Versão:** 20261129.04 (Escala: alerta de folga no 6º dia — máx. 5 dias seguidos)
+**Versão:** 20261129.05 (Escala: salvar sempre — todas as regras viram só alerta)
 **Data:** 2026-11-29
-**Status:** ✅ Publicado em Produção (Firebase Hosting) — **aprovado pelo usuário** em 2026-11-29.
+**Status:** ✅ Publicado em Produção (Firebase Hosting) — aguardando aprovação do usuário.
 
 ## Último Deploy
 
 Data: 29/11/2026
-Versão: 20261129.04 (Firebase Hosting — chez-pitu-rh), commit `9c0743d` (+ carimbo),
-push em `origin/main`. Postos NM/NR (Fernando e Carlos Andrey) só alertam
-e a escala salva; demais coberturas e domingos da Rosana continuam bloqueando.
+Versão: 20261129.05 (Firebase Hosting — chez-pitu-rh), commit `a6fafe4` (+ carimbo),
+push em `origin/main`. Nenhuma regra bloqueia o salvamento da escala: 5x2,
+domingos intercalados, cobertura de posto e folga no 6º dia são só alerta.
 
 ## Deploy anterior (4)
 

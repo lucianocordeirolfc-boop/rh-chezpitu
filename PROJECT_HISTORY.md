@@ -27,8 +27,10 @@ as regras de bloqueio para salvar a escala, manter apenas os alertas."
   verify-cobertura-domingos-ui (TM salva com aviso), verify-escala-5x2 e
   verify-folga-sexto-dia (sem `return false`/pop-ups no Salvar).
   npm test 47/47; npm run validate 41/41.
-- Nenhum dado de produção lido ou alterado. Sem commit/deploy (aguardando
-  autorização).
+- Nenhum dado de produção lido ou alterado.
+
+**Publicação:** versão `20261129.05`, commit `a6fafe4` + carimbo; commit,
+deploy e push autorizados pelo usuário em 2026-11-29 ("sim").
 
 ## 2026-11-29 (8) — Encerramento da sessão
 

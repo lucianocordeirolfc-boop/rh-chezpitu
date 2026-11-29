@@ -1,3 +1,10 @@
+2026-11-29 (9) - Escala: salvar sempre - todas as regras viram so alerta (20261129.05)
+- [AJUSTE] 5x2, domingos intercalados, cobertura de posto (TR/TM/MR/NM/NR) e folga no 6o dia nao impedem mais salvar; aparecem como aviso na mensagem "Escala salva com avisos" e nas faixas da tela
+- [CORRECAO] Rosana 21-27/12 com 1 folga: a escala salva (com aviso da 5x2)
+- [REMOVIDO] Pop-ups "Escala nao salva" (5x2 e regra de seguranca)
+- Arquivos: js/escala.js, scripts/verify-escala-editar-salvar.mjs, verify-cobertura-domingos-ui.mjs, verify-escala-5x2.mjs, verify-folga-sexto-dia.mjs
+- npm test 47/47; npm run validate 41/41
+
 2026-11-29 (7) - Escala: alerta de folga no 6o dia - max. 5 dias seguidos sem folga (20261129.04)
 - [NOVO] Faixa "Atencao - folga no 6o dia" na escala e aviso no salvar quando ha mais de 5 dias seguidos sem F/D (so aviso, nao bloqueia)
 - [REGRA] 5x2 (2 folgas por semana) continua bloqueando; CO/FALTA nao sao folga semanal; ferias/atestado/licenca/suspensao zeram a contagem; desde 21/12/2026
