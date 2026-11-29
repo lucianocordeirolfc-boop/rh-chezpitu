@@ -7,6 +7,32 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-11-29 (7) — Rosana sem folga em 21–27/12 + folga no 6º dia (alerta)
+
+Pedido: a escala não salva porque a Rosana não tem folga de 21 a 27/12;
+analisar o erro e revisar as regras pela legislação, com o critério "trabalhar
+5 dias e folgar no sexto".
+
+- **Diagnóstico (fixtures; leitura da base não autorizada nesta sessão):** o
+  bloqueio está correto — é a 5x2 (`Scale5x2.validateMonth`). 27/12 é o 4º
+  domingo de dez/2026; com domingos 1º+3º ele é trabalhado e, na semana sem
+  domingo de folga, só a folga fixa e a 2ª folga 5x2 cobrem a semana. "0 de 2"
+  só acontece se a folga fixa da Rosana não estiver valendo em 21–27/12 (campo
+  vazio, histórico de folga fixa, ou folga sobrescrita na grade); "1 de 2" =
+  falta a 2ª folga 5x2 no cadastro. Correção é de dado (cadastro/grade), pelo
+  usuário.
+- **Lacuna encontrada:** a 5x2 por semana calendário aceitava até 10 dias
+  seguidos sem folga; e a geração pelo cadastro cria 6 dias seguidos na virada
+  de semana (2ª folga não lançada na semana com domingo de folga).
+- **Decisão do usuário:** manter 2 folgas/semana (bloqueia) + máx. 5 dias
+  seguidos **só alerta**. `Scale5x2.consecutiveWorkAlerts` + faixa na escala +
+  aviso no salvar. Comentários "2026-11-30" corrigidos para 29/11.
+- **Arquivos:** js/scale-5x2.js, js/escala.js, js/data.js e js/scale-rules.js
+  (só comentários), scripts/verify-folga-sexto-dia.mjs (30),
+  scripts/run-validate.mjs, PROJECT_RULES.md.
+- **Testes:** npm test 47/47; npm run validate 41/41. Sem commit/deploy
+  (aguarda autorização).
+
 ## 2026-11-29 (6) — Encerramento da sessão
 
 Sessão encerrada a pedido do usuário. Entregue e aprovado: `20261129.03`

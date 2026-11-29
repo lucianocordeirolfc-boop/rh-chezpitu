@@ -387,7 +387,90 @@
     return result;
   }
 
+  // ── Folga no 6º dia (máx. 5 dias seguidos sem folga) — 2026-11-29 ───────
+  // Pedido do usuário: "trabalhar 5 dias e folgar no sexto", sempre com uma
+  // das 2 folgas semanais caindo no 6º dia. Complementa a 5x2 (2 folgas por
+  // semana seg→dom), que sozinha permite sequências longas na virada da semana
+  // (folgas no início de uma semana e no fim da seguinte). Base: CF art. 7º,
+  // XV; CLT art. 67; Lei 605/1949; OJ 410 da SDI-1/TST (repouso após o 7º dia
+  // consecutivo é concedido em dobro) — o limite de 5 é a regra da empresa.
+  //  - Só FOLGA e DOM encerram a sequência como folga; CO e FALTA não são
+  //    folga semanal (contam como dia sem folga).
+  //  - FÉRIAS, ATESTADO, LICENÇA e SUSPENSÃO e dias fora do vínculo
+  //    (antes da admissão / depois do desligamento) zeram a contagem.
+  //  - Lê os dias do mês anterior (sequência que atravessa a virada do mês).
+  //  - Cobrada a partir da 1ª semana da 5x2 (21/12/2026). SÓ ALERTA — não
+  //    impede salvar (decisão do usuário em 2026-11-29).
+  const MAX_CONSECUTIVE_WORK_DAYS = 5;
+  const CONSECUTIVE_LOOKBACK_DAYS = 31;
+
+  function isOutsideEmployment(employee, date) {
+    const admission = String(employee?.admissionDate || "").slice(0, 10);
+    if (admission && date < admission) return true;
+    const active = String(employee?.status || "").trim().toLocaleLowerCase("pt-BR") === "ativo";
+    const deactivated = String(employee?.deactivatedAt || "").slice(0, 10);
+    return !active && Boolean(deactivated) && date > deactivated;
+  }
+
+  /**
+   * Sequências com mais de MAX_CONSECUTIVE_WORK_DAYS dias seguidos sem folga
+   * (F/D) que têm dia excedente no mês avaliado (a partir de 21/12/2026).
+   * options: { yearMonth, employees, getCode(employee, date), isApplicable?(employee) }
+   * Retorna [{ employeeId, employeeName, start, end, length, sixthDay, message }].
+   */
+  function consecutiveWorkAlerts(options = {}) {
+    const [year, month] = String(options.yearMonth || "").split("-").map(Number);
+    if (!year || !month) return [];
+    const monthStart = `${options.yearMonth}-01`;
+    const monthEnd = toISO(new Date(Date.UTC(year, month, 0)));
+    const enforcedFrom = firstEnforcedMonday();
+    if (monthEnd < enforcedFrom) return [];
+    const evalFrom = monthStart > enforcedFrom ? monthStart : enforcedFrom;
+    const scanFrom = addDays(evalFrom, -CONSECUTIVE_LOOKBACK_DAYS);
+    const isApplicable = options.isApplicable || (() => true);
+    const alerts = [];
+
+    (options.employees || []).forEach((employee) => {
+      if (!isApplicable(employee)) return;
+      let runStart = "";
+      let runLength = 0;
+      let flagged = false;
+      const close = (lastDay) => {
+        if (flagged) {
+          const sixthDay = addDays(runStart, MAX_CONSECUTIVE_WORK_DAYS);
+          const name = employee.name || employee.id;
+          alerts.push({
+            employeeId: employee.id,
+            employeeName: name,
+            start: runStart,
+            end: lastDay,
+            length: runLength,
+            sixthDay,
+            message: `${name}: ${runLength} dias seguidos sem folga (${formatBR(runStart)} a ${formatBR(lastDay)}) — a folga deveria cair no 6º dia (${formatBR(sixthDay)}).`
+          });
+        }
+        runStart = "";
+        runLength = 0;
+        flagged = false;
+      };
+      for (let date = scanFrom; date <= monthEnd; date = addDays(date, 1)) {
+        const code = String(options.getCode(employee, date) ?? "").trim();
+        if (isOutsideEmployment(employee, date) || REST_CODES.has(code) || EXEMPT_CODES.has(code)) {
+          if (runLength) close(addDays(date, -1));
+          continue;
+        }
+        if (!runLength) runStart = date;
+        runLength += 1;
+        if (runLength > MAX_CONSECUTIVE_WORK_DAYS && date >= evalFrom) flagged = true;
+      }
+      if (runLength) close(monthEnd);
+    });
+    return alerts;
+  }
+
   const api = {
+    MAX_CONSECUTIVE_WORK_DAYS,
+    consecutiveWorkAlerts,
     MAX_OFF_PER_DAY,
     suggestSecondFolgas,
     sectorDayOverload,

@@ -1023,6 +1023,29 @@
       : `<div class="scale-5x2-banner scale-5x2-ok"><strong>Escala 5x2:</strong> todos os funcionários com 2 folgas semanais nas semanas cobradas deste mês.</div>`;
   }
 
+  /** Alerta (não bloqueia): mais de 5 dias seguidos sem folga — a folga deve cair no 6º dia. */
+  function validateConsecutive(data) {
+    if (!window.Scale5x2?.consecutiveWorkAlerts) return [];
+    return window.Scale5x2.consecutiveWorkAlerts({
+      yearMonth: scaleState.yearMonth,
+      employees: employeesFor5x2(data),
+      getCode: (employee, date) => effectiveScaleCode(employee, date, data)
+    });
+  }
+
+  function renderConsecutiveBanner(alerts) {
+    if (!alerts.length) return "";
+    const items = alerts
+      .slice(0, 12)
+      .map(
+        (item) =>
+          `<li><strong>${esc(displayName(item.employeeName))}</strong> — ${item.length} dias seguidos sem folga (${esc(AppData.formatDateBR(item.start))} a ${esc(AppData.formatDateBR(item.end))}); a folga deveria cair em ${esc(AppData.formatDateBR(item.sixthDay))}</li>`
+      )
+      .join("");
+    const more = alerts.length > 12 ? `<li>… e mais ${alerts.length - 12} sequência(s).</li>` : "";
+    return `<div class="scale-5x2-banner scale-overload-warn"><strong>Atenção — folga no 6º dia:</strong> trabalhar no máximo 5 dias seguidos; uma das 2 folgas semanais (F ou D) deve cair no 6º dia (só aviso — não impede salvar).<ul>${items}${more}</ul></div>`;
+  }
+
   /** Alerta (não bloqueia): mais de 2 do mesmo setor de folga no mesmo dia. */
   function renderSectorOverloadBanner(data, days) {
     if (!window.Scale5x2?.sectorDayOverload) return "";
@@ -1112,7 +1135,7 @@
       // Bloqueiam o salvamento.
       coverage: allCoverage.filter((item) => item.blocking !== false),
       sundays: rules.validateAlternatingSundaysForMonth(options),
-      // Só alerta (postos NM/NR — pedido de 2026-11-30): salva mesmo assim.
+      // Só alerta (postos NM/NR — pedido de 2026-11-29): salva mesmo assim.
       coverageAlerts: allCoverage.filter((item) => item.blocking === false)
     };
   }
@@ -1187,6 +1210,8 @@
       showSafetyPopup(safety);
       return false;
     }
+    // Só aviso: sequências acima de 5 dias sem folga (avaliadas antes de gravar).
+    const consecutiveAlerts = validateConsecutive(data);
 
     // Só o que realmente difere do que está gravado.
     const entries = [...scaleState.draft.values()].filter((entry) => {
@@ -1215,6 +1240,10 @@
     if ((safety.coverageAlerts || []).length) {
       const days = safety.coverageAlerts.length;
       warnings.push(`${days} dia(s) sem cobertura nos postos ${[...new Set(safety.coverageAlerts.map((item) => item.coverageCode))].join("/")} (só aviso)`);
+    }
+    if (consecutiveAlerts.length) {
+      const people = new Set(consecutiveAlerts.map((item) => item.employeeId)).size;
+      warnings.push(`${people} funcionário(s) com mais de 5 dias seguidos sem folga — folga no 6º dia (só aviso)`);
     }
     if (warnings.length) {
       window.App?.toast?.(`Escala salva com avisos: ${warnings.join(" | ")}`, "warning", 8000);
@@ -1965,6 +1994,7 @@
           ${renderToolbar(data)}
           ${render5x2Banner(rule5x2)}
           ${renderSafetyBanner(validateScaleSafety(data))}
+          ${renderConsecutiveBanner(validateConsecutive(data))}
           ${renderSectorOverloadBanner(data, days)}
           ${renderStats(employees, days, data, coverageAlerts.length)}
           <details class="scale-legend-details">

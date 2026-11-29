@@ -35,6 +35,7 @@ const SUITES = [
   { name: "Feriados — lista completa/editar/excluir", script: "scripts/verify-feriados-todos-anos.mjs" },
   { name: "Feriados — valer para as duas empresas", script: "scripts/verify-feriados-empresas.mjs" },
   { name: "Escala — regra 5x2 (EC 141/2026)", script: "scripts/verify-escala-5x2.mjs" },
+  { name: "Escala — folga no 6º dia (só alerta)", script: "scripts/verify-folga-sexto-dia.mjs" },
   { name: "Escala — Editar/Salvar com 5x2 (navegador)", script: "scripts/verify-escala-editar-salvar.mjs" },
   { name: "Escala — 2ª folga semanal (5x2)", script: "scripts/verify-segunda-folga.mjs" },
   { name: "Cadastro — Sugerir 2ª folga (navegador)", script: "scripts/verify-segunda-folga-ui.mjs" },

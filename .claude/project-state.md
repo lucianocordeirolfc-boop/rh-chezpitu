@@ -16,6 +16,14 @@
   em 2026-11-29**. Pendente do usuário: configurar Jéssica (Folga fixa Sábado + 2ª
   folga fixa Domingo) na tela do Cadastro.
 
+## 🆕 2026-11-29 (7) — Folga no 6º dia, só alerta (EM TESTE — sem commit)
+
+- Rosana 21–27/12: bloqueio correto da 5x2 (folga fixa não vigente na semana
+  e/ou falta 2ª folga 5x2) → correção de dado pelo usuário.
+- Novo: `Scale5x2.consecutiveWorkAlerts` (máx. 5 dias seguidos sem F/D), faixa
+  na escala + aviso no salvar; não bloqueia. Suíte verify-folga-sexto-dia (30).
+- validate 41/41, test 47/47. Aguarda aprovação para commit/deploy.
+
 ## 🆕 2026-11-29 (5) — NM/NR só alerta (APROVADO, `20261129.03`, commit `9b56afa`)
 
 - Fernando (NM) e Carlos Andrey (NR): falta de cobertura só alerta e a escala

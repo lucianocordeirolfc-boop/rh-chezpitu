@@ -418,7 +418,7 @@
   // só em memória — nada é gravado na base por causa disso.
   const COVERAGE_RULE_START = "2026-12-01";
   const COVERAGE_CODES = ["MM", "TM", "NM", "MN", "TN", "NO", "MR", "TR", "NR"];
-  // 2026-11-30 (pedido do usuário): postos de Fernando (NM) e Carlos Andrey (NR)
+  // 2026-11-29 (pedido do usuário): postos de Fernando (NM) e Carlos Andrey (NR)
   // só ALERTAM — a escala pode ser salva sem a cobertura. A regra segue o posto
   // (quem assumir herda o alerta). Os demais postos continuam bloqueando.
   const COVERAGE_ALERT_ONLY_CODES = ["NM", "NR"];

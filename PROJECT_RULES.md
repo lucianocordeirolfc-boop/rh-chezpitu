@@ -366,6 +366,27 @@ Vigente desde 2026-11-17, a pedido do usuário (EC 141/2026, art. 7º, XV).
 
 Cobertura: `scripts/verify-escala-5x2.mjs`, `scripts/verify-escala-editar-salvar.mjs`.
 
+### Folga no 6º dia — máx. 5 dias seguidos (ALERTA, desde 2026-11-29)
+
+Pedido do usuário: "trabalhar 5 dias e folgar no sexto", com uma das 2 folgas
+semanais caindo sempre no 6º dia. Decisão: **mantém as 2 folgas por semana
+(5x2, bloqueia)** e acrescenta o limite de 5 dias seguidos **só como alerta**.
+
+- `Scale5x2.consecutiveWorkAlerts` (js/scale-5x2.js): sequência com mais de 5
+  dias seguidos sem FOLGA/DOM → faixa "Atenção — folga no 6º dia" na escala e
+  aviso na mensagem de "Escala salva". **Não impede salvar.**
+- CO e FALTA não são folga semanal (contam como dia sem folga); FÉRIAS,
+  ATESTADO, LICENÇA, SUSPENSÃO e dias fora do vínculo zeram a contagem.
+- Lê o mês anterior (sequência na virada do mês); cobrada a partir de
+  21/12/2026; o alerta aparece no mês em que caem os dias excedentes.
+- Motivo: a 5x2 por semana calendário sozinha aceita até 10 dias seguidos
+  (folgas no início de uma semana e no fim da seguinte) — OJ 410 SDI-1/TST.
+- A geração automática pelo cadastro NÃO foi alterada: nas semanas com
+  domingo de folga a 2ª folga 5x2 não é lançada, o que pode gerar 6 dias
+  seguidos na virada de semana → ajuste manual na grade (o alerta aponta).
+
+Cobertura: `scripts/verify-folga-sexto-dia.mjs`.
+
 ### 2ª folga semanal (5x2) (REGRA FIXA)
 
 Vigente desde 2026-11-17, a pedido do usuário.

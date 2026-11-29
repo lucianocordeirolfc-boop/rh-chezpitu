@@ -589,7 +589,7 @@
           date,
           situation: situationLabel(code),
           coverageCode,
-          // false = só alerta (postos NM/NR, pedido de 2026-11-30): não impede salvar.
+          // false = só alerta (postos NM/NR, pedido de 2026-11-29): não impede salvar.
           blocking: !(AppData.isCoverageAlertOnly && AppData.isCoverageAlertOnly(coverageCode)),
           message: `${formatDateBR(date)} — ${name} está de ${situationLabel(code)} e ninguém está escalado com ${coverageCode} (cobertura do posto).`
         });
