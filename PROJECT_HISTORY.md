@@ -49,7 +49,9 @@ na escala**; vale para **qualquer dia sem trabalhar**; sucessão por
 
 **Publicação:** versão `20261129.02`, commit `7b3c5e5` + carimbo; commit e
 deploy autorizados pelo usuário em 2026-11-29 ("sim, pode fazer o commit e
-deploy"). Push pendente de autorização.
+deploy"); push autorizado em seguida ("sim, pode fazer o push").
+**Aprovação:** usuário aprovou a `20261129.02` em 2026-11-29 ("tudo certo,
+aprovado").
 
 ## 2026-11-29 (2) — Aprovação da 20261129.01 + dúvida sobre domingos e 5x2
 

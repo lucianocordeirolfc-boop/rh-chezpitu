@@ -10,13 +10,13 @@
 - **Projeto:** RH Chez Pitu — Sistema de Gestão de Pessoal (SPA web)
 - **Versão atual:** `20261129.02` (exibida como `v2026.11.29.02`) — fonte: `js/version.js`
 - **Branch atual:** `main` — sincronizado com `origin/main`
-- **Último commit de código:** `5499cec` — feat(cadastro): 2ª folga fixa
-  (2 folgas fixas por semana) (+ carimbo)
-- **Status geral:** 🟢 EM PRODUÇÃO — `20261129.01`, **aprovada pelo usuário
+- **Último commit de código:** `7b3c5e5` — feat(escala): domingos alternados,
+  cobertura obrigatória e domingos intercalados da Rosana (+ carimbo `831bfd4`)
+- **Status geral:** 🟢 EM PRODUÇÃO — `20261129.02`, **aprovada pelo usuário
   em 2026-11-29**. Pendente do usuário: configurar Jéssica (Folga fixa Sábado + 2ª
   folga fixa Domingo) na tela do Cadastro.
 
-## 🆕 2026-11-29 (3) — Domingos alternados + cobertura obrigatória (PUBLICADO `20261129.02`, commit `7b3c5e5`, aguardando aprovação)
+## 🆕 2026-11-29 (3) — Domingos alternados + cobertura obrigatória (APROVADO, `20261129.02`, commit `7b3c5e5`)
 
 - Domingos alternados: mês com 5 domingos → 1º, 3º e 5º (desde dez/2026,
   regime no histórico). Campo renomeado "Domingos alternados".
@@ -25,7 +25,7 @@
   cadastro) e Rosana com 2 domingos seguidos trabalhados.
 - Sucessão do posto no pop-up de inativação. Excel coluna AF.
 - Testes: verify-cobertura-domingos (60) e -ui (22); validate 40/40, test 47/47.
-- **Pendente:** autorização para push; aprovação do usuário; conferir em produção
+- Aprovado pelo usuário em 2026-11-29 ("tudo certo, aprovado"). Recomendado: conferir em produção
   (somente leitura) se Rosana/Fernando/Carlos/Catherina/André são reconhecidos
   e se dez/2026 já tem os códigos de cobertura lançados.
 

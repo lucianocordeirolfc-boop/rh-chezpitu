@@ -11,13 +11,13 @@ Cursor: OK
 
 **Versão:** 20261129.02 (Escala: domingos alternados, cobertura obrigatória e domingos intercalados da Rosana)
 **Data:** 2026-11-29
-**Status:** ✅ Publicado em Produção (Firebase Hosting) — aguardando aprovação do usuário. Versões até `20261129.01` aprovadas.
+**Status:** ✅ Publicado em Produção (Firebase Hosting) — **aprovado pelo usuário** em 2026-11-29.
 
 ## Último Deploy
 
 Data: 29/11/2026
 Versão: 20261129.02 (Firebase Hosting — chez-pitu-rh), commit `7b3c5e5` (+ carimbo),
-push pendente de autorização. Domingos alternados (3 em mês de 5), cobertura
+push em `origin/main`. Domingos alternados (3 em mês de 5), cobertura
 obrigatória por posto (bloqueia o Salvar escala), domingos intercalados da Rosana,
 sucessão do posto ao inativar; Exportar Excel com coluna AF.
 
