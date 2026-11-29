@@ -16,6 +16,17 @@
   em 2026-11-29**. Pendente do usuário: configurar Jéssica (Folga fixa Sábado + 2ª
   folga fixa Domingo) na tela do Cadastro.
 
+## 🏁 Sessão 2026-11-29 encerrada
+
+- Última tarefa concluída: `20261129.02` aprovada (commits `7b3c5e5`,
+  `831bfd4`, `775032b`); Git limpo e sincronizado.
+- Nenhuma tarefa de código em andamento.
+- Próximos passos (usuário, pela tela): posto dos 5 titulares no cadastro;
+  códigos de cobertura de dez/2026; folga da Rosana em 06/12 se preciso;
+  Jéssica (Sábado + 2ª folga fixa Domingo).
+- Sugestões futuras: aviso de cobertura também no Dashboard; relatório mensal
+  de coberturas por posto.
+
 ## 🆕 2026-11-29 (3) — Domingos alternados + cobertura obrigatória (APROVADO, `20261129.02`, commit `7b3c5e5`)
 
 - Domingos alternados: mês com 5 domingos → 1º, 3º e 5º (desde dez/2026,

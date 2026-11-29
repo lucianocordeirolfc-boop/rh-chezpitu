@@ -7,6 +7,16 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-11-29 (4) — Encerramento da sessão
+
+Sessão encerrada a pedido do usuário. Entregue e aprovado: `20261129.02`
+(domingos alternados com 3 domingos em mês de 5, cobertura obrigatória por
+posto, domingos intercalados da Rosana, sucessão do posto ao inativar).
+Pendências do usuário (pela tela): conferir o posto dos 5 titulares no
+cadastro e lançar os códigos de cobertura da escala de dez/2026 (e folga da
+Rosana em 06/12 se trabalhou em 29/11). Pendente desde a sessão anterior:
+configurar a Jéssica (Sábado + 2ª folga fixa Domingo). Só documentação; sem deploy.
+
 ## 2026-11-29 (3) — Domingos alternados (3 em mês de 5) + cobertura obrigatória + domingos intercalados da Rosana
 
 Pedido: (1) campo de domingos de folga — mês com 5 domingos = 3 domingos
