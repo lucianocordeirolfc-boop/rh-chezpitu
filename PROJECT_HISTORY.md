@@ -7,6 +7,17 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-11-29 (8) — Encerramento da sessão
+
+Sessão encerrada a pedido do usuário. Entregue e aprovado: `20261129.04`
+(alerta de folga no 6º dia — máx. 5 dias seguidos sem folga), commits
+`9c0743d`, `d52a440`, `200b8e5`. Pendências do usuário (pela tela): ajustar
+folga fixa/2ª folga da Rosana para 21–27/12 (dezembro não salva sem isso);
+configurar a Jéssica (Sábado + 2ª folga fixa Domingo); posto dos 5 titulares
+e coberturas TR/TM/MR de dez/2026. Sugestões: geração automática pôr a 2ª
+folga no 6º dia; domingos alternados para todas as funcionárias (CLT art.
+386); alerta do 6º dia no Dashboard.
+
 ## 2026-11-29 (7) — Rosana sem folga em 21–27/12 + folga no 6º dia (alerta)
 
 Pedido: a escala não salva porque a Rosana não tem folga de 21 a 27/12;

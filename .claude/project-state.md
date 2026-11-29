@@ -16,6 +16,15 @@
   2026-11-29**. Pendente do usuário: ajustar folga fixa/2ª folga da Rosana (21–27/12);
   configurar Jéssica (Folga fixa Sábado + 2ª folga fixa Domingo) no Cadastro.
 
+## 🏁 Sessão 2026-11-29 encerrada (3ª vez — após a `20261129.04`)
+
+- Última tarefa concluída: `20261129.04` aprovada (commits `9c0743d`,
+  `d52a440`, `200b8e5`). Nada de código em andamento.
+- Próximos passos (usuário, pela tela): folga fixa/2ª folga da Rosana em
+  21–27/12; Jéssica; posto dos 5 titulares; coberturas TR/TM/MR de dez/2026.
+- Sugestões: geração automática com 2ª folga no 6º dia; domingos alternados
+  para todas as funcionárias; alerta do 6º dia no Dashboard.
+
 ## 🆕 2026-11-29 (7) — Folga no 6º dia, só alerta (APROVADO, `20261129.04`, commit `9c0743d`)
 
 - Rosana 21–27/12: bloqueio correto da 5x2 (folga fixa não vigente na semana
