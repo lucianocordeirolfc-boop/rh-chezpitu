@@ -7,6 +7,29 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-11-29 (9) — Escala salva sempre: todas as regras viram só alerta
+
+Pedido: "o sistema continua não permitindo salvar a escala, mesmo com a Rosana
+tendo 1 folga entre 21 a 27-12. Corrija o erro. Depois quero que retire todas
+as regras de bloqueio para salvar a escala, manter apenas os alertas."
+
+- **Causa:** a semana 21–27/12/2026 é a 1ª cobrada pela 5x2, que exigia **2**
+  folgas (F ou D) na semana e bloqueava o Salvar; com 1 folga a Rosana ficava
+  "1 de 2". Também bloqueavam: cobertura dos postos TR/TM/MR e domingos
+  intercalados da Rosana.
+- **Correção (js/escala.js):** `saveScaleDraft` grava sempre o rascunho; 5x2,
+  domingos intercalados, cobertura (todos os postos) e folga no 6º dia viram
+  aviso na mensagem "Escala salva com avisos". Pop-ups de bloqueio
+  (`show5x2ViolationsPopup`, `showSafetyPopup`) removidos; faixas da tela
+  passam a dizer "só aviso — não impede salvar". Regras de cálculo
+  (`scale-5x2.js`, `scale-rules.js`) inalteradas.
+- **Testes:** verify-escala-editar-salvar (salva sem as 2 folgas, com aviso),
+  verify-cobertura-domingos-ui (TM salva com aviso), verify-escala-5x2 e
+  verify-folga-sexto-dia (sem `return false`/pop-ups no Salvar).
+  npm test 47/47; npm run validate 41/41.
+- Nenhum dado de produção lido ou alterado. Sem commit/deploy (aguardando
+  autorização).
+
 ## 2026-11-29 (8) — Encerramento da sessão
 
 Sessão encerrada a pedido do usuário. Entregue e aprovado: `20261129.04`

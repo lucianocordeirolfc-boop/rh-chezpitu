@@ -349,9 +349,13 @@ Vigente desde 2026-11-17, a pedido do usuário (EC 141/2026, art. 7º, XV).
   **"Salvar escala"** (`AppData.applyManualScaleBatch` — mesma regra de
   `setManualScale` por item, inclusive vínculo de CO; recalcula e salva uma
   vez). A grade **não chama `setManualScale` diretamente**.
-- **Salvar só grava se a 5x2 estiver cumprida por todos os funcionários da
-  empresa** (sem filtros de tela). Senão: pop-up "Funcionário X — falta N folga
-  semanal (semana de … a …)" e nada é gravado.
+- **Nenhuma regra bloqueia o Salvar (desde 2026-11-29, pedido do usuário:
+  "retire todas as regras de bloqueio para salvar a escala, manter apenas os
+  alertas").** A 5x2 é avaliada para todos os funcionários da empresa (sem
+  filtros de tela) e vira só aviso: faixa "Escala 5x2 … Só aviso — não impede
+  salvar", marca "falta folga" na grade e "N funcionário(s) sem as 2 folgas
+  semanais da 5x2 (só aviso)" na mensagem de salvo. (Até a 20261129.04 havia
+  pop-up de bloqueio e nada era gravado.)
 - Regra (`js/scale-5x2.js`, fonte única): semana segunda→domingo; cobrada a
   partir da 1ª semana completa após 16/12/2026 (21/12/2026); ≥ 2 dias F/DOM por
   semana; CO não conta; dispensa com FÉRIAS/ATESTADO/LICENÇA/SUSPENSÃO na
@@ -370,7 +374,7 @@ Cobertura: `scripts/verify-escala-5x2.mjs`, `scripts/verify-escala-editar-salvar
 
 Pedido do usuário: "trabalhar 5 dias e folgar no sexto", com uma das 2 folgas
 semanais caindo sempre no 6º dia. Decisão: **mantém as 2 folgas por semana
-(5x2, bloqueia)** e acrescenta o limite de 5 dias seguidos **só como alerta**.
+(5x2 — só alerta desde 2026-11-29)** e acrescenta o limite de 5 dias seguidos **só como alerta**.
 
 - `Scale5x2.consecutiveWorkAlerts` (js/scale-5x2.js): sequência com mais de 5
   dias seguidos sem FOLGA/DOM → faixa "Atenção — folga no 6º dia" na escala e
@@ -503,11 +507,12 @@ Pedido do usuário: "quando o mês tem 5 domingos serão 3 domingos alternados".
 - Sugestão 5x2: em mês de 5 domingos todo o regime alternado converge para
   1º/3º/5º — o domingo pode passar de 2 de folga no setor (só aviso).
 
-## Escala — regras de segurança que bloqueiam o salvamento (REGRA FIXA desde 2026-11-29)
+## Escala — regras de segurança (SÓ ALERTA desde 2026-11-29)
 
-Avaliadas no **Salvar escala** (depois da 5x2), sobre o rascunho e com todos os
-funcionários da empresa; pop-up "Escala não salva — regra de segurança não
-cumprida" e faixa de aviso na tela. Fonte: `ScaleRules.validateCoverageForMonth`
+Avaliadas no **Salvar escala**, sobre o rascunho e com todos os funcionários da
+empresa. **Não bloqueiam mais** (pedido do usuário em 2026-11-29): faixa
+"Atenção — cobertura / domingos intercalados (só aviso, não impede salvar)" na
+tela e aviso na mensagem de salvo. Os pop-ups de bloqueio foram removidos. Fonte: `ScaleRules.validateCoverageForMonth`
 e `ScaleRules.validateAlternatingSundaysForMonth` (js/scale-rules.js). Cobradas
 a partir de **01/12/2026**.
 
@@ -524,7 +529,7 @@ a partir de **01/12/2026**.
   pedido do usuário): faixa "Atenção — cobertura sem código (só aviso)" e a
   escala salva, com aviso na mensagem de salvo (`COVERAGE_ALERT_ONLY_CODES`,
   `isCoverageAlertOnly`; violação com `blocking: false`). A regra segue o
-  posto: quem assumir NM/NR herda o alerta. TR, TM e MR continuam bloqueando. Enquanto o funcionário não tiver o posto gravado
+  posto: quem assumir NM/NR herda o alerta. TR, TM e MR também passaram a só alertar (mesma data — nenhuma regra bloqueia). Enquanto o funcionário não tiver o posto gravado
   no cadastro, é reconhecido pelo nome (palavras inteiras), **só em memória —
   nada é gravado na base**.
 - Cadastro: campo **"Posto com cobertura obrigatória"** (`coverageHistory`
@@ -543,16 +548,16 @@ a partir de **01/12/2026**.
   anterior com o 1º do mês (`STRICT_ALTERNATING_SUNDAY_NAMES`). Domingo de
   férias/atestado não conta como trabalhado.
 - Na transição: se ela trabalhou 29/11/2026 (5º domingo de novembro) e o 1º
-  domingo de dezembro também for trabalhado, dezembro não salva até lançar
-  folga em 06/12.
+  domingo de dezembro também for trabalhado, aparece o alerta pedindo folga em
+  06/12 (não impede salvar).
 
 Cobertura: `scripts/verify-cobertura-domingos.mjs`,
 `scripts/verify-cobertura-domingos-ui.mjs`.
 
 ## Regras de cobertura (alertas antigos)
 
-2026-11-29: a cobertura voltou como **regra que bloqueia o salvamento** — ver
-"Escala — regras de segurança". O mecanismo antigo de alertas
+2026-11-29: a cobertura voltou como regra avaliada no salvamento (hoje só
+alerta) — ver "Escala — regras de segurança". O mecanismo antigo de alertas
 (`COVERAGE_PRINCIPALS`) continua vazio.
 
 2026-11-17 (pedido do usuário): retiradas as regras de cobertura de Catherina

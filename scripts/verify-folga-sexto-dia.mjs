@@ -200,6 +200,11 @@ const v5x2 = (yearMonth, employee, getCode) => Scale5x2.validateMonth({ yearMont
   assert(/validateConsecutive\(data\)/.test(save), "Salvar avalia o 6º dia");
   assert(!/consecutiveAlerts[^;]*return false/.test(save), "Salvar não retorna false por causa do 6º dia");
   assert(/renderConsecutiveBanner\(validateConsecutive\(data\)\)/.test(src), "Faixa de aviso na tela da escala");
+  // 2026-11-29: nenhuma regra bloqueia o salvamento (5x2, domingos, cobertura, 6º dia).
+  assert(!/return false/.test(save), "Salvar nunca retorna false por regra de escala");
+  assert(!/show5x2ViolationsPopup|showSafetyPopup/.test(src), "Sem pop-ups de bloqueio na escala");
+  assert(/sem as 2 folgas semanais da 5x2 \(só aviso\)/.test(save), "5x2 vira aviso no salvar");
+  assert(/domingos intercalados \(só aviso\)/.test(save), "Domingos intercalados viram aviso no salvar");
 }
 
 console.log(`\nResultado: ${passed} passou, ${failed} falhou\n`);

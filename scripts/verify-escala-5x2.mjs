@@ -224,7 +224,7 @@ const ativo = (id, name, extra = {}) => ({ id, name, status: "Ativo", admissionD
   const code = src.replace(/\/\/.*$/gm, "");
   assert(!/AppData\.setManualScale\(/.test(code), "Grade não grava direto: nenhuma chamada a setManualScale na Escala");
   assert(/id="editScale"/.test(src) && /id="saveScale"/.test(src), "Botões Editar escala e Salvar escala");
-  assert(/show5x2ViolationsPopup\(result\)/.test(src), "Salvar abre pop-up quando a 5x2 não é cumprida");
+  assert(!/show5x2ViolationsPopup/.test(src) && /sem as 2 folgas semanais da 5x2 \(só aviso\)/.test(src), "5x2 não cumprida só avisa no Salvar (não bloqueia)");
   assert(!/Catherina|André|Rosana/.test(src), "Tela da Escala sem menção a Catherina/André/Rosana");
   const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
   assert(

@@ -148,18 +148,19 @@ try {
   assert(!/Catherina/.test(s.text), "Nenhuma menção a Catherina na Escala");
   assert(!document_has_panel(s), "Painel 'Alertas de cobertura' oculto (sem regra ativa)");
 
-  console.log("[2] Editar → Salvar bloqueado com pop-up");
+  console.log("[2] Editar → 5x2 não cumprida NÃO bloqueia o Salvar (só aviso)");
   await click("#editScale");
   s = await state();
   assert(s.saveBtn && s.disabled === false, "Em edição: grade liberada e botão Salvar");
+  assert(/Só aviso — não impede salvar/.test(s.banner), "Faixa 5x2 diz que é só aviso");
+  await page.evaluate(() => { window.__toasts = []; });
   await click("#saveScale");
   s = await state();
-  assert(/Funcionário André Justo de Barros/.test(s.popup), "Pop-up nomeia 'Funcionário André Justo de Barros'");
-  assert(/falta 1 folga semanal/.test(s.popup), "Pop-up: 'falta 1 folga semanal'");
-  assert(/21\/12\/2026 a 27\/12\/2026/.test(s.popup), "Pop-up informa a semana (21/12/2026 a 27/12/2026)");
-  assert(!/Bia Fixture/.test(s.popup), "Quem cumpre a regra não aparece no pop-up");
-  assert(s.manual === before, "Salvar bloqueado: nada gravado");
-  await page.evaluate(() => document.querySelector("[data-close-5x2]").click());
+  assert(!s.popup, "Sem pop-up de bloqueio da 5x2");
+  assert(s.editBtn && !s.saveBtn, "Salvou e voltou ao modo leitura mesmo sem as 2 folgas");
+  assert(/sem as 2 folgas semanais da 5x2 \(só aviso\)/.test(JSON.stringify(await page.evaluate(() => window.__toasts))), "Mensagem de salvo avisa a 5x2");
+  assert(/falta folga/.test(s.flag), "Marcação 'falta folga' continua na grade");
+  await click("#editScale");
 
   console.log("[3] Ajuste vai para o rascunho e só grava no Salvar");
   await choose("emp-andre", "2026-12-23", "FOLGA");

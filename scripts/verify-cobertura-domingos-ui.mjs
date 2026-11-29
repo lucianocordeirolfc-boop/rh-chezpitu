@@ -113,24 +113,25 @@ try {
     }, employee, date, value);
   const click = (sel) => page.evaluate((s) => document.querySelector(s).click(), sel);
 
-  console.log("[1] Escala — André (TM) bloqueia; Fernando (NM) só alerta");
+  console.log("[1] Escala — André (TM) e Fernando (NM): só alerta, salva mesmo assim");
   const before = (await state()).manual;
   let s = await state();
-  const BLOCK = "Cobertura / domingos intercalados";
-  const ALERT = "só aviso, não impede salvar";
+  const BLOCK = "Atenção — cobertura / domingos intercalados";
+  const ALERT = "cobertura sem código (só aviso, não impede salvar)";
   assert(s.text.includes(BLOCK) && s.text.includes("André Justo de Barros está de FOLGA e ninguém está escalado com TM"),
-    "Faixa de bloqueio nomeia o André e o código TM");
+    "Faixa de alerta nomeia o André e o código TM");
+  assert(s.text.includes("27/12/2026 — André Justo de Barros está de D"), "Domingo de folga do titular TM também aparece no alerta");
   assert(s.text.includes(ALERT) && s.text.includes("07/12/2026 — Fernando Conceição está de FOLGA e ninguém está escalado com NM"),
     "Fernando (NM) aparece na faixa de alerta (só aviso)");
   await click("#editScale");
+  await page.evaluate(() => { window.__toasts = []; });
   await click("#saveScale");
   s = await state();
-  assert(!s.popup5x2, "5x2 cumprida (o bloqueio vem da cobertura)");
-  assert(/Escala não salva — regra de segurança/.test(s.popup) && /TM/.test(s.popup), "Salvar bloqueado pelo posto TM do André");
-  assert(s.popup.includes("27/12/2026 — André Justo de Barros está de D"), "Domingo de folga do titular TM também exige cobertura");
-  assert(!/Fernando|NM/.test(s.popup), "Fernando (NM) não aparece no pop-up de bloqueio");
-  assert(s.manual === before, "Bloqueado: nada gravado");
-  await page.evaluate(() => document.querySelector("[data-close-safety]").click());
+  assert(!s.popup5x2 && !s.popup, "Sem pop-up de bloqueio (cobertura TM é só aviso)");
+  const toasts1 = JSON.stringify(await page.evaluate(() => window.__toasts));
+  assert(toasts1.includes("Escala salva") && toasts1.includes("TM (só aviso)"), "Salvo com aviso dos dias sem cobertura TM");
+  assert(s.manual === before, "Sem alterações no rascunho: nada novo gravado");
+  await click("#editScale");
 
   console.log("[2] Escala — com TM coberto, salva mesmo sem NM (Fernando só alerta)");
   for (const d of ["2026-12-02", "2026-12-09", "2026-12-16", "2026-12-23", "2026-12-30", "2026-12-27"]) {

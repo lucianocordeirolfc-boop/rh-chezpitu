@@ -1019,7 +1019,7 @@
     const total = result.violations.length;
     const people = new Set(result.violations.map((item) => item.employeeId)).size;
     return total
-      ? `<div class="scale-5x2-banner scale-5x2-bad"><strong>Escala 5x2:</strong> ${people} funcionário(s) sem as 2 folgas semanais (${total} semana(s)). A escala só pode ser salva quando todos cumprirem a regra.</div>`
+      ? `<div class="scale-5x2-banner scale-5x2-bad"><strong>Escala 5x2:</strong> ${people} funcionário(s) sem as 2 folgas semanais (${total} semana(s)). Só aviso — não impede salvar.</div>`
       : `<div class="scale-5x2-banner scale-5x2-ok"><strong>Escala 5x2:</strong> todos os funcionários com 2 folgas semanais nas semanas cobradas deste mês.</div>`;
   }
 
@@ -1067,64 +1067,15 @@
     return `<div class="scale-5x2-banner scale-overload-warn"><strong>Atenção:</strong> mais de 2 funcionários do mesmo setor de folga no mesmo dia (só aviso — não impede salvar).<ul>${items}${more}</ul></div>`;
   }
 
-  function show5x2ViolationsPopup(result) {
-    document.getElementById("scale5x2Popup")?.remove();
-    const byEmployee = new Map();
-    result.violations.forEach((item) => {
-      if (!byEmployee.has(item.employeeId)) byEmployee.set(item.employeeId, { name: item.employeeName, items: [] });
-      byEmployee.get(item.employeeId).items.push(item);
-    });
-    const rows = [...byEmployee.values()]
-      .sort((a, b) => a.name.localeCompare(b.name, "pt-BR"))
-      .map(
-        (group) => `
-        <li>
-          <strong>Funcionário ${esc(displayName(group.name))}</strong>
-          <ul>
-            ${group.items
-              .map(
-                (item) =>
-                  `<li>${item.missing === 1 ? "falta 1 folga semanal" : `faltam ${item.missing} folgas semanais`} — semana de ${esc(AppData.formatDateBR(item.weekStart))} a ${esc(AppData.formatDateBR(item.weekEnd))} (tem ${item.restDays} de 2)</li>`
-              )
-              .join("")}
-          </ul>
-        </li>`
-      )
-      .join("");
-
-    const overlay = document.createElement("div");
-    overlay.className = "popup-overlay";
-    overlay.id = "scale5x2Popup";
-    overlay.innerHTML = `
-      <div class="popup-card scale-5x2-popup" role="alertdialog" aria-labelledby="scale5x2Title">
-        <div class="popup-header">
-          <h3 id="scale5x2Title">Escala não salva — regra 5x2 não cumprida</h3>
-          <button class="popup-close" type="button" data-close-5x2>✕</button>
-        </div>
-        <p class="help-text">Desde 16/12/2026 (EC 141/2026) cada funcionário precisa de <strong>2 folgas por semana</strong> (F ou D — CO não conta). Ajuste as folgas abaixo e clique em <strong>Salvar escala</strong> de novo. Nada foi gravado.</p>
-        <ul class="scale-5x2-list">${rows}</ul>
-        <div class="popup-actions">
-          <button class="primary btn-sm" type="button" data-close-5x2>Voltar e ajustar</button>
-        </div>
-      </div>
-    `;
-    document.body.appendChild(overlay);
-    overlay.querySelectorAll("[data-close-5x2]").forEach((button) =>
-      button.addEventListener("click", () => overlay.remove())
-    );
-    overlay.addEventListener("click", (event) => {
-      if (event.target === overlay) overlay.remove();
-    });
-  }
-
   /**
-   * Regras de segurança que bloqueiam o salvamento (2026-11-29): posto com
-   * cobertura obrigatória e domingos intercalados obrigatórios (ScaleRules). Avaliadas sobre o
-   * RASCUNHO, com todos os funcionários da empresa (sem filtros de tela).
+   * Regras de segurança (ScaleRules): posto com cobertura e domingos
+   * intercalados. Avaliadas sobre o RASCUNHO, com todos os funcionários da
+   * empresa (sem filtros de tela). Desde 2026-11-29 (pedido do usuário)
+   * NENHUMA regra bloqueia o salvamento — todas são só alerta.
    */
   function validateScaleSafety(data) {
     const rules = window.ScaleRules;
-    if (!rules?.validateCoverageForMonth) return { coverage: [], sundays: [] };
+    if (!rules?.validateCoverageForMonth) return { coverage: [], sundays: [], coverageAlerts: [] };
     const options = {
       yearMonth: scaleState.yearMonth,
       employees: employeesFor5x2(data),
@@ -1132,15 +1083,15 @@
     };
     const allCoverage = rules.validateCoverageForMonth(options);
     return {
-      // Bloqueiam o salvamento.
+      // Postos que antes bloqueavam (TR/TM/MR) — hoje só alerta.
       coverage: allCoverage.filter((item) => item.blocking !== false),
       sundays: rules.validateAlternatingSundaysForMonth(options),
-      // Só alerta (postos NM/NR — pedido de 2026-11-29): salva mesmo assim.
+      // Postos NM/NR (alerta desde a 20261129.03).
       coverageAlerts: allCoverage.filter((item) => item.blocking === false)
     };
   }
 
-  /** Mensagens que BLOQUEIAM o salvamento (os alertas não entram). */
+  /** Mensagens de domingos intercalados e cobertura dos postos TR/TM/MR (só alerta). */
   function safetyMessages(result) {
     return [...(result.sundays || []), ...(result.coverage || [])].map((item) => item.message);
   }
@@ -1156,7 +1107,7 @@
     const alerts = (result.coverageAlerts || []).map((item) => item.message);
     let html = "";
     if (messages.length) {
-      html += `<div class="scale-5x2-banner scale-5x2-bad"><strong>Cobertura / domingos intercalados:</strong> a escala só pode ser salva quando tudo abaixo estiver resolvido.${bannerList(messages)}</div>`;
+      html += `<div class="scale-5x2-banner scale-5x2-bad"><strong>Atenção — cobertura / domingos intercalados (só aviso, não impede salvar):</strong>${bannerList(messages)}</div>`;
     }
     if (alerts.length) {
       html += `<div class="scale-5x2-banner scale-overload-warn scale-coverage-alert"><strong>Atenção — cobertura sem código (só aviso, não impede salvar):</strong>${bannerList(alerts)}</div>`;
@@ -1164,53 +1115,17 @@
     return html;
   }
 
-  function showSafetyPopup(result) {
-    document.getElementById("scaleSafetyPopup")?.remove();
-    const section = (title, list) =>
-      list.length
-        ? `<h4>${esc(title)}</h4><ul class="scale-5x2-list">${list.map((item) => `<li>${esc(item.message)}</li>`).join("")}</ul>`
-        : "";
-    const overlay = document.createElement("div");
-    overlay.className = "popup-overlay";
-    overlay.id = "scaleSafetyPopup";
-    overlay.innerHTML = `
-      <div class="popup-card scale-5x2-popup" role="alertdialog" aria-labelledby="scaleSafetyTitle">
-        <div class="popup-header">
-          <h3 id="scaleSafetyTitle">Escala não salva — regra de segurança não cumprida</h3>
-          <button class="popup-close" type="button" data-close-safety>✕</button>
-        </div>
-        <p class="help-text">Ajuste os dias abaixo e clique em <strong>Salvar escala</strong> de novo. Nada foi gravado.</p>
-        ${section("Domingos intercalados", result.sundays || [])}
-        ${section("Cobertura do posto (alguém precisa estar com o código de cobertura no dia)", result.coverage || [])}
-        <div class="popup-actions">
-          <button class="primary btn-sm" type="button" data-close-safety>Voltar e ajustar</button>
-        </div>
-      </div>
-    `;
-    document.body.appendChild(overlay);
-    overlay.querySelectorAll("[data-close-safety]").forEach((button) =>
-      button.addEventListener("click", () => overlay.remove())
-    );
-    overlay.addEventListener("click", (event) => {
-      if (event.target === overlay) overlay.remove();
-    });
-  }
-
-  /** Salvar: valida a 5x2 e as regras de segurança sobre o rascunho; só grava se tudo for cumprido. */
+  /**
+   * Salvar: grava SEMPRE o rascunho. Desde 2026-11-29 (pedido do usuário)
+   * nenhuma regra bloqueia — 5x2, domingos intercalados, cobertura de posto e
+   * folga no 6º dia são avaliadas sobre o rascunho e viram aviso na mensagem
+   * de salvo (e nas faixas da tela).
+   */
   function saveScaleDraft(container) {
     const company = getViewCompany();
     const data = AppData.getCompanyData(company);
     const result = validate5x2(data);
-    if (result.violations.length) {
-      show5x2ViolationsPopup(result);
-      return false;
-    }
     const safety = validateScaleSafety(data);
-    if (safetyMessages(safety).length) {
-      showSafetyPopup(safety);
-      return false;
-    }
-    // Só aviso: sequências acima de 5 dias sem folga (avaliadas antes de gravar).
     const consecutiveAlerts = validateConsecutive(data);
 
     // Só o que realmente difere do que está gravado.
@@ -1237,6 +1152,16 @@
 
     discardDraft();
     renderCurrent(container);
+    if (result.violations.length) {
+      const people = new Set(result.violations.map((item) => item.employeeId)).size;
+      warnings.push(`${people} funcionário(s) sem as 2 folgas semanais da 5x2 (só aviso)`);
+    }
+    if ((safety.sundays || []).length) {
+      warnings.push(`${safety.sundays.length} pendência(s) de domingos intercalados (só aviso)`);
+    }
+    if ((safety.coverage || []).length) {
+      warnings.push(`${safety.coverage.length} dia(s) sem cobertura nos postos ${[...new Set(safety.coverage.map((item) => item.coverageCode))].join("/")} (só aviso)`);
+    }
     if ((safety.coverageAlerts || []).length) {
       const days = safety.coverageAlerts.length;
       warnings.push(`${days} dia(s) sem cobertura nos postos ${[...new Set(safety.coverageAlerts.map((item) => item.coverageCode))].join("/")} (só aviso)`);
