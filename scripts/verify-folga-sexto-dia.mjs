@@ -169,7 +169,8 @@ const v5x2 = (yearMonth, employee, getCode) => Scale5x2.validateMonth({ yearMont
 }
 {
   // Cadastro completo (folga fixa Quarta, 2ª folga Terça, domingos 1º+3º): 5x2 OK,
-  // mas 24/12 a 29/12 = 6 dias seguidos (a 2ª folga não cai na semana com DOM) → só alerta.
+  // e desde 2026-11-29 a 2ª folga entra também na semana com DOM quando sem
+  // ela seriam 6 dias seguidos (terça 29/12 vira FOLGA) → sem alerta 24–29/12.
   const emp = ativo("q", "Quitéria", {
     doubleSundayOff: true,
     sundayOffWeeks: "1,3",
@@ -179,7 +180,8 @@ const v5x2 = (yearMonth, employee, getCode) => Scale5x2.validateMonth({ yearMont
   const getCode = fromCadastro(emp);
   assert(v5x2("2026-12", emp, getCode).length === 0 && v5x2("2027-01", emp, getCode).length === 0, "5x2 cumprida em dez e jan");
   const dez = alertsFor("2026-12", emp, getCode);
-  assert(dez.some((item) => item.start === "2026-12-24" && item.end === "2026-12-29"), "Alerta do 6º dia em dezembro: 24/12 a 29/12 (virada de semana)");
+  assert(getCode(emp, "2026-12-29") === "FOLGA", "29/12 (terça, semana com DOM 03/01): 2ª folga entra para não passar de 5 dias");
+  assert(!dez.some((item) => item.start === "2026-12-24" && item.end === "2026-12-29"), "Sem alerta do 6º dia em 24–29/12 (virada de semana corrigida)");
   assert(!alertsFor("2027-01", emp, getCode).some((item) => item.start === "2026-12-24"), "Mesma sequência não se repete em janeiro (excesso todo em dezembro)");
 }
 

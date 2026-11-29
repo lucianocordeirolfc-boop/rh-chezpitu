@@ -7,6 +7,28 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-11-29 (10) — 2ª folga 5x2 entra quando passaria de 5 dias seguidos
+
+Pedido: "no dia 28-12, segunda-feira, a Rosana está de folga como segunda
+folga 5x2 porém não aparece na escala."
+
+- **Causa:** a 2ª folga 5x2 só entrava nas semanas sem domingo de folga. A
+  semana de 28/12/2026 fecha em 03/01/2027 (1º domingo de janeiro, folga da
+  Rosana), então a segunda-feira não era lançada e ela ficava 24–29/12 (6 dias
+  seguidos) sem folga. Diagnóstico por fixture; base de produção não lida.
+- **Decisão do usuário (pergunta na sessão):** lançar a 2ª folga também
+  quando, sem ela, passaria de 5 dias seguidos sem folga. Vale para todos.
+- **Correção (js/data.js):** `getScaleCode` + `secondFolgaNeededForSixthDay`
+  (janela de 5 dias para trás/frente; só F/D quebram; férias/atestado/
+  licença/suspensão zeram; manual no dia prevalece). Não retroativo: a 2ª
+  folga só existe a partir de 21/12/2026. Nenhum dado gravado é alterado — o
+  código é calculado.
+- **Testes:** verify-segunda-folga 56 (+11, seção 7 caso Rosana);
+  verify-folga-sexto-dia e verify-cobertura-domingos ajustados ao novo
+  comportamento. npm test 47/47; npm run validate 41/41.
+
+**Publicação:** pendente de autorização.
+
 ## 2026-11-29 (9) — Escala salva sempre: todas as regras viram só alerta
 
 Pedido: "o sistema continua não permitindo salvar a escala, mesmo com a Rosana

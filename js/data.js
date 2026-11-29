@@ -248,6 +248,12 @@
   // cadastro não tem histórico, por isso não é alterado pela sugestão.
   // Nunca antes da primeira semana cobrada pela 5x2.
   const SECOND_FOLGA_START = "2026-12-21";
+  // Sequência máx. sem folga (mesma regra do alerta Scale5x2.consecutiveWorkAlerts):
+  // só FOLGA/DOM são folga; FÉRIAS/ATESTADO/LICENÇA/SUSPENSÃO zeram a contagem.
+  const MAX_CONSECUTIVE_WORK_DAYS = 5;
+  const RUN_REST_CODES = new Set(["FOLGA", "DOM"]);
+  const RUN_RESET_CODES = new Set(["FÉRIAS", "ATESTADO", "LICENÇA", "SUSPENSÃO"]);
+
 
   function normalizeSecondFixedDayHistory(employee) {
     if (!employee || !Array.isArray(employee.secondFixedDayHistory)) return [];
@@ -5863,10 +5869,35 @@
       return fixedDay2ForDate === "Domingo" ? "DOM" : "FOLGA";
     }
 
-    // 2ª folga semanal (5x2): só nas semanas sem domingo de folga no cadastro.
+    // 2ª folga semanal (5x2): nas semanas sem domingo de folga no cadastro e,
+    // desde 2026-11-29 (pedido do usuário), também quando sem ela o
+    // funcionário passaria de 5 dias seguidos sem folga (ex.: Rosana em
+    // 28/12/2026 — semana fecha no domingo de folga 03/01, mas 24–29/12 dariam
+    // 6 dias seguidos).
     const secondDay = resolveSecondFixedDayForDate(employee, date);
-    if (secondDay && secondDay === weekdayName(date) && !weekHasCadastroSundayOff(employee, date)) return "FOLGA";
+    if (secondDay && secondDay === weekdayName(date)) {
+      if (!weekHasCadastroSundayOff(employee, date)) return "FOLGA";
+      if (secondFolgaNeededForSixthDay(employee, date, data)) return "FOLGA";
+    }
     return "";
+  }
+
+  /**
+   * Sem folga em `date`, o funcionário passaria de 5 dias seguidos sem folga?
+   * Olha no máximo 5 dias para trás e 5 para frente (nunca alcança outro dia
+   * da mesma semana-dia da 2ª folga, então não há recursão em cadeia).
+   */
+  function secondFolgaNeededForSixthDay(employee, date, data) {
+    const breaksRun = (iso) => {
+      const admission = String(employee?.admissionDate || "").slice(0, 10);
+      if (admission && iso < admission) return true;
+      const code = String(getScaleCode(employee, iso, data) ?? "").trim();
+      return RUN_REST_CODES.has(code) || RUN_RESET_CODES.has(code);
+    };
+    let run = 1;
+    for (let i = 1; i <= MAX_CONSECUTIVE_WORK_DAYS && !breaksRun(addDaysISO(date, -i)); i += 1) run += 1;
+    for (let i = 1; i <= MAX_CONSECUTIVE_WORK_DAYS && !breaksRun(addDaysISO(date, i)); i += 1) run += 1;
+    return run > MAX_CONSECUTIVE_WORK_DAYS;
   }
 
   function getEmployeeName(employeeId, data = getCompanyData()) {

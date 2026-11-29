@@ -116,7 +116,9 @@ assert(consecutiveWorked(ana).length === 0, `Ana (2º+4º): nenhum par de doming
 assert(consecutiveWorked(bia).length === 0, `Bia (1º+3º): nenhum par de domingos trabalhados seguidos em 13 meses (${consecutiveWorked(bia).join(" ")})`);
 
 // 5x2: semana do domingo trabalhado (2º/4º em mês de 5) recebe a 2ª folga semanal.
-let ana2 = AppData.upsertEmployee({ ...ana, secondFixedDay: "Quarta-feira" }, CO);
+// Folga fixa segunda: sequências ≤ 5 dias, então a 2ª folga extra do 6º dia
+// (regra de 2026-11-29) não entra e o teste isola a regra da semana do domingo.
+let ana2 = AppData.upsertEmployee({ ...ana, fixedDay: "Segunda-feira", secondFixedDay: "Quarta-feira" }, CO);
 // Semana seg→dom: quarta 06/01 fecha no domingo 10/01 (2º, trabalhado); 13/01 fecha no 17/01 (3º, DOM).
 assert(code(ana2, "2027-01-06") === "FOLGA" && code(ana2, "2027-01-13") === "" && code(ana2, "2027-01-20") === "FOLGA" && code(ana2, "2027-01-27") === "",
   "5x2 em jan/2027 (5 domingos): 2ª folga só nas semanas dos domingos trabalhados (10/01 e 24/01)");

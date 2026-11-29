@@ -199,5 +199,44 @@ assert(ruleDec.violations.length === 0, "Dez/2026 cumpre a 5x2 só com o cadastr
   assert(!/sectorDayOverload[\s\S]{0,400}show5x2ViolationsPopup\(/.test(esc.slice(esc.indexOf("function saveScaleDraft"))), "Alerta de setor não bloqueia o Salvar");
 }
 
+// ── 7. 2ª folga entra quando passaria de 5 dias seguidos (2026-11-29) ───────
+// Caso Rosana: 2ª folga segunda-feira, domingos alternados 1º+3º. A semana de
+// 28/12/2026 fecha no domingo de folga 03/01/2027, mas sem a 2ª folga em 28/12
+// ela trabalharia 24–29/12 (6 dias seguidos).
+{
+  console.log("[7] 2ª folga no 6º dia (virada de semana)");
+  const sb7 = load("2026-11-29");
+  const A = sb7.AppData;
+  const d7 = A.getCompanyData(CO);
+  const base = { id: "ros", name: "Rosana Fixture", status: "Ativo", admissionDate: "2020-01-01", fixedDay: "Quarta-feira",
+    doubleSundayOff: "true", sundayOffWeeks: "1,3", secondFixedDayHistory: [{ day: "Segunda-feira", from: "2026-12-21", extraSundays: [] }] };
+  d7.employees = [base]; d7.manualScale = {}; d7.holidays = []; d7.vacations = []; d7.absences = [];
+  const code = (d) => A.getScaleCode(base, d, d7);
+  assert(code("2026-12-21") === "FOLGA", "21/12 (semana sem domingo de folga): 2ª folga como antes");
+  assert(code("2026-12-28") === "FOLGA", "28/12: 2ª folga entra — sem ela seriam 6 dias seguidos (24–29/12)");
+  assert(code("2027-01-03") === "DOM", "03/01/2027 segue domingo de folga");
+  assert(code("2027-01-11") === "FOLGA", "11/01/2027: semana fecha no domingo de folga 17/01, mas 07–12/01 seriam 6 dias → 2ª folga entra");
+  assert(code("2027-01-04") === "FOLGA" && code("2027-01-10") === "", "04/01 (semana sem domingo de folga) folga; 10/01 (2º domingo) trabalhado");
+  // Lançamento manual no dia vizinho muda a conta (folga em 26/12 quebra a sequência).
+  d7.manualScale["ros|2026-12-26"] = "FOLGA";
+  assert(code("2026-12-28") === "", "Com folga manual em 26/12 a sequência fica ≤ 5 → sem 2ª folga extra");
+  delete d7.manualScale["ros|2026-12-26"];
+  // Lançamento manual no próprio dia prevalece.
+  d7.manualScale["ros|2026-12-28"] = "MR";
+  assert(code("2026-12-28") === "MR", "Lançamento manual em 28/12 prevalece");
+  delete d7.manualScale["ros|2026-12-28"];
+  // Férias no meio zeram a contagem.
+  d7.vacations = [{ id: "v1", employeeId: "ros", startDate: "2026-12-24", endDate: "2026-12-26" }];
+  assert(code("2026-12-28") === "", "Férias 24–26/12 zeram a contagem → sem 2ª folga extra");
+  d7.vacations = [];
+  // Antes da 5x2 nada muda.
+  assert(code("2026-12-14") === "", "Antes de 21/12/2026: sem 2ª folga (não retroativo)");
+  // 5x2 e alerta do 6º dia com a nova folga.
+  const v = sb7.Scale5x2.validateMonth({ yearMonth: "2026-12", employees: [base], getCode: (e, d) => A.getScaleCode(e, d, d7) });
+  assert(v.violations.length === 0, "5x2 de dez/2026 cumprida");
+  const alerts = sb7.Scale5x2.consecutiveWorkAlerts({ yearMonth: "2026-12", employees: [base], getCode: (e, d) => A.getScaleCode(e, d, d7) });
+  assert(alerts.length === 0, "Sem alerta de 6º dia em dez/2026");
+}
+
 console.log(`\nResultado: ${passed} passou, ${failed} falhou\n`);
 if (failed) process.exit(1);

@@ -397,7 +397,14 @@ Vigente desde 2026-11-17, a pedido do usuário.
 
 - Cadastro: campo **"2ª folga semanal (5x2)"** (seg a dom). A escala lança
   FOLGA nesse dia **só nas semanas (seg→dom) sem domingo de folga** — nas
-  semanas com domingo de folga, o domingo já é a 2ª folga. **2ª folga
+  semanas com domingo de folga, o domingo já é a 2ª folga. **Exceção (desde
+  2026-11-29, pedido do usuário):** na semana com domingo de folga a 2ª folga
+  também entra quando, sem ela, o funcionário passaria de **5 dias seguidos
+  sem folga** (`secondFolgaNeededForSixthDay` em js/data.js: olha 5 dias para
+  trás e 5 para frente; só F/D quebram a sequência; férias/atestado/licença/
+  suspensão zeram). Caso Rosana: 28/12/2026 (semana fecha no domingo de folga
+  03/01/2027, mas 24–29/12 dariam 6 dias). Lançamento manual no dia prevalece.
+  **2ª folga
   "Domingo" = todos os domingos (DOM)**; com folga fixa no sábado forma o fim
   de semana (caso Jéssica) e é a preferida pela sugestão; para os demais o
   domingo é candidato comum (sem a penalidade de sexta/sábado), sempre ≤ 2 por
