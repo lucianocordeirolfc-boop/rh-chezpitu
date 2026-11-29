@@ -478,6 +478,36 @@
     `;
   }
 
+  /**
+   * Alerta (só aviso): o feriado registra a compensação no dia, mas a escala
+   * não mostra CO (ex.: FOLGA lançada à mão). Todos os funcionários da
+   * empresa, sobre o rascunho. Pedido do usuário em 2026-11-29.
+   */
+  function collectCompensationConflicts(data, days) {
+    if (!AppData.getCompensationScaleConflicts) return [];
+    return AppData.getCompensationScaleConflicts(employeesFor5x2(data), days, data, (employee, date) =>
+      effectiveScaleCode(employee, date, data)
+    );
+  }
+
+  function renderCompensationConflictAlerts(conflicts) {
+    const list = Array.isArray(conflicts) ? conflicts : [];
+    if (!list.length) return "";
+    const items = list
+      .map((item) => {
+        const shown = item.scaleCode ? `<strong>${esc(displayCode(item.scaleCode))}</strong>` : "<strong>em branco</strong>";
+        return `<li>${esc(displayName(item.employeeName))} — ${esc(AppData.formatDateBR(item.date))}: o feriado <strong>${esc(item.holidayName)}</strong> (${esc(AppData.formatDateBR(item.holidayDate))}) está compensado neste dia, mas a escala mostra ${shown} em vez de <strong>CO</strong>.</li>`;
+      })
+      .join("");
+    return `
+      <section id="scaleCompensationConflictPanel" class="scale-coverage-alerts scale-absence-conflicts scale-coverage-has-alerts" role="region" aria-label="Compensação de feriado sem CO na escala">
+        <h3>Compensação de feriado sem CO na escala <span class="coverage-alert-count">${list.length} alerta${list.length === 1 ? "" : "s"}</span></h3>
+        <p class="help-text compact-help">Só aviso. Lance <strong>CO</strong> ligado ao feriado no dia (Editar escala) ou corrija a data da compensação no Controle de Feriados.</p>
+        <ul class="scale-coverage-list">${items}</ul>
+      </section>
+    `;
+  }
+
   function coverageRulesActive() {
     return window.ScaleRules?.hasCoverageRules ? window.ScaleRules.hasCoverageRules() : true;
   }
@@ -1909,6 +1939,7 @@
       container.innerHTML = `
         ${renderCoverageAlerts(coverageAlerts)}
         ${renderAbsenceConflictAlerts(absenceConflicts)}
+        ${renderCompensationConflictAlerts(collectCompensationConflicts(data, days))}
         <article class="card scale-card card-compact ${companyClass()}">
           <div class="card-header card-header-compact scale-card-header">
             <div>

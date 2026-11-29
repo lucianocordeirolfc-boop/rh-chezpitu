@@ -514,6 +514,16 @@ Pedido do usuário: "quando o mês tem 5 domingos serão 3 domingos alternados".
 - Sugestão 5x2: em mês de 5 domingos todo o regime alternado converge para
   1º/3º/5º — o domingo pode passar de 2 de folga no setor (só aviso).
 
+## Escala — alerta "Compensação de feriado sem CO" (desde 2026-11-29)
+
+- Painel na Escala quando o feriado registra a compensação do funcionário num
+  dia em que a escala NÃO mostra CO (FOLGA lançada por cima, código de
+  trabalho, dia em branco ou férias). `AppData.getCompensationScaleConflicts`
+  — só leitura, avalia o rascunho, só aviso.
+- Correção pela tela: Editar escala → CO no dia → o seletor oferece o feriado
+  já compensado naquele dia → Salvar (liga o CO ao vínculo).
+- Cobertura: `scripts/verify-compensacao-sem-co.mjs`.
+
 ## Escala — regras de segurança (SÓ ALERTA desde 2026-11-29)
 
 Avaliadas no **Salvar escala**, sobre o rascunho e com todos os funcionários da

@@ -43,6 +43,7 @@ const SUITES = [
   { name: "Cadastro — 2ª folga fixa (2 folgas por semana)", script: "scripts/verify-segunda-folga-fixa.mjs" },
   { name: "Escala — cobertura obrigatória e domingos alternados", script: "scripts/verify-cobertura-domingos.mjs" },
   { name: "Escala/Cadastro — cobertura e domingos (navegador)", script: "scripts/verify-cobertura-domingos-ui.mjs" },
+  { name: "Escala — compensação de feriado sem CO (alerta)", script: "scripts/verify-compensacao-sem-co.mjs" },
   { name: "Feriados — exclusão definitiva", script: "scripts/verify-exclusao-feriado-definitiva.mjs" },
   { name: "Feriados — vínculos retroativos", script: "scripts/verify-feriados-retroativos.mjs" },
   { name: "Feriados — auto-vínculo não nasce Vencido", script: "scripts/verify-auto-vinculo-vencido-guard.mjs" },

@@ -5240,9 +5240,13 @@
       const status = resolveWorkedHolidayStatus(item, holiday.date, today);
 
       // O feriado já vinculado a ESTE CO (em edição) permanece disponível.
+      // 2026-11-29: também o feriado cuja compensação JÁ está neste dia mas sem
+      // CO na escala (ex.: FOLGA lançada por cima) — o alerta "Compensação de
+      // feriado sem CO" orienta religar por aqui.
       const isEditingThisCo =
         holiday.id === currentLinkedId ||
-        (item.linkedFromScale && (item.scaleCoDate === coDate || item.compensationDate === coDate));
+        (item.linkedFromScale && (item.scaleCoDate === coDate || item.compensationDate === coDate)) ||
+        (item.compensationDate === coDate && (!item.scaleCoDate || item.scaleCoDate === coDate));
 
       // Este registro torna a chave indisponível? (regras 1,2,3,4,5)
       const hasScaleCo = scaleCoIndex.has(holiday.id) || (item.linkedFromScale && Boolean(item.scaleCoDate));
@@ -5786,6 +5790,50 @@
   }
 
   /**
+   * Alerta (2026-11-29, pedido do usuário): dia em que o feriado registra a
+   * COMPENSAÇÃO do funcionário, mas a escala não mostra CO (ex.: FOLGA lançada
+   * à mão por cima — caso Edna 16/11 e Tatiane 19/11). Só leitura: não altera
+   * nada. `getCode(employee, date)` opcional (a Escala passa o rascunho).
+   * Retorna [{ employeeId, employeeName, date, holidayId, holidayName,
+   *   holidayDate, scaleCode }].
+   */
+  function getCompensationScaleConflicts(employees, days, data = getCompanyData(), getCode) {
+    const daySet = new Set(days || []);
+    const byKey = new Map();
+    (data.holidays || []).forEach((holiday) => {
+      if (!holiday || holiday.isDeleted) return;
+      (holiday.workedEmployees || []).forEach((item) => {
+        const date = String(item?.compensationDate || "").trim();
+        if (!item?.employeeId || !daySet.has(date)) return;
+        const key = `${item.employeeId}|${date}`;
+        if (!byKey.has(key)) byKey.set(key, []);
+        byKey.get(key).push(holiday);
+      });
+    });
+    const conflicts = [];
+    (employees || []).forEach((employee) => {
+      byKey.forEach((holidays, key) => {
+        const [employeeId, date] = key.split("|");
+        if (employeeId !== employee.id) return;
+        const code = String((getCode ? getCode(employee, date) : getScaleCode(employee, date, data)) ?? "").trim();
+        if (code === "CO") return;
+        holidays.forEach((holiday) =>
+          conflicts.push({
+            employeeId,
+            employeeName: employee.name || getEmployeeName(employeeId, data),
+            date,
+            holidayId: holiday.id,
+            holidayName: holiday.name,
+            holidayDate: holiday.date,
+            scaleCode: code
+          })
+        );
+      });
+    });
+    return conflicts.sort((a, b) => a.date.localeCompare(b.date) || a.employeeName.localeCompare(b.employeeName, "pt-BR"));
+  }
+
+  /**
    * Fonte única de verdade: um código de escala conta como dia trabalhado?
    * Respeita state.scaleCodeConfig (override do usuário) e os defaults canônicos.
    * Usado por VT, Escala, Controle de Feriados e Dashboard para eliminar divergências.
@@ -6238,6 +6286,7 @@
     migratePadroeiraBuziosHoliday,
     findAbsenceForDate,
     getScaleAbsenceConflict,
+    getCompensationScaleConflicts,
     getPendingCoHolidaysForEmployee,
     getAvailableHolidaysForCo,
     getAvailableCoHolidayOptions,

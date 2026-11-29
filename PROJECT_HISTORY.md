@@ -7,6 +7,56 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-11-29 (12) — Alerta "Compensação de feriado sem CO" + correção dos demais casos
+
+Pedido: "corrija os outros e crie o alerta".
+
+- **Correção de dado (autorizada pelo usuário, "sim"):** mesmo procedimento da
+  entrada (11) — CO na escala ligado ao feriado + vínculo com
+  scaleCoDate/linkedFromScale. Catherina 09/06 (FOLGA→CO, Sexta-Feira Santa),
+  Cristiane 10/06 (FOLGA→CO, Tiradentes), Jefferson 10/06 (TR→CO,
+  Independência) — Chez Pitu; André Elias 10/06 (branco→CO, Sexta-Feira
+  Santa), Hyorram 21/06 (branco→CO, Padroeira de Búzios) — Pengold. Backup
+  antes; conferido após `FirebaseSync.loadFromFirebase()`. Status seguem
+  Compensado.
+- **Não alterado:** Cinthia (Pengold) — compensações de 01/07 e 03/07 (esta
+  usada por 2 feriados) caem em FÉRIAS; aguarda decisão do usuário.
+- **Alerta novo (js/data.js, js/escala.js):**
+  `AppData.getCompensationScaleConflicts` (só leitura) + painel "Compensação
+  de feriado sem CO na escala" na Escala: dia em que o feriado registra a
+  compensação mas a escala mostra outro código (F, trabalho, branco, férias).
+  Avalia o rascunho; só aviso.
+- **Seletor do CO:** passa a oferecer o feriado cuja compensação já está
+  naquele dia (sem CO na escala), para religar pela tela
+  (`getAvailableCoHolidayOptions`).
+- **Testes:** nova suíte `verify-compensacao-sem-co` (23) no validate.
+  npm test 47/47; npm run validate 42/42.
+
+**Publicação:** pendente de autorização.
+
+## 2026-11-29 (11) — Correção de dado: CO da Edna (16/11) e da Tatiane (19/11)
+
+Pedido: "na escala de novembro, em 16-11 Edna está como folga, mas foi CO,
+Tatiane em 19-11 também, faça o ajuste para não haver confusão futura."
+Correção de dado em produção **autorizada pelo usuário** ("sim") após descrição.
+
+- **Causa:** os feriados já registravam a compensação nesses dias (Edna: Natal
+  25/12 compensado em 16/11; Tatiane: Aniversário de Búzios 12/11 compensado
+  em 19/11), mas a escala tinha "FOLGA" lançado à mão, que prevalece sobre o
+  CO automático e não estava ligado ao feriado.
+- **Alterado (Chez Pitu):** `manualScale` dos 2 dias → `{code:"CO",
+  linkedHolidayId}` + `manualScaleMeta`; nos 2 vínculos: compensationDate/
+  scheduledCoDate/scaleCoDate = dia, linkedFromScale=true, linkedHolidayId;
+  status recalculado (segue Compensado). Sem `runScaleIntegrations`.
+- **Backup** do estado anterior (FOLGA, vínculos sem ligação à escala) guardado
+  fora do repositório antes da alteração.
+- **Conferido** após `FirebaseSync.loadFromFirebase()`: 16/11 e 19/11 = CO.
+- **Não alterados (achados, aguardam decisão do usuário):** Catherina 09/06
+  (FOLGA), Cristiane 10/06 (FOLGA), Jefferson 10/06 (TR) — Chez Pitu; André
+  Elias 10/06 e Hyorram 21/06 (em branco) — Pengold: dia da compensação sem CO
+  na escala.
+- Sem alteração de código.
+
 ## 2026-11-29 (10) — 2ª folga 5x2 entra quando passaria de 5 dias seguidos
 
 Pedido: "no dia 28-12, segunda-feira, a Rosana está de folga como segunda
