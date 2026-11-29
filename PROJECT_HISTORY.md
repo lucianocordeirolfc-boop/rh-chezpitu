@@ -33,6 +33,8 @@ analisar o erro e revisar as regras pela legislação, com o critério "trabalha
 - **Testes:** npm test 47/47; npm run validate 41/41.
 - **Publicação:** versão `20261129.04`, commit `9c0743d` + carimbo; commit,
   deploy e push autorizados pelo usuário em 2026-11-29.
+- **Aprovação:** usuário aprovou a `20261129.04` em 2026-11-29 ("tudo certo,
+  aprovado").
 
 ## 2026-11-29 (6) — Encerramento da sessão
 
