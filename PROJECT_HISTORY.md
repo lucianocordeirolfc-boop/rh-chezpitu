@@ -7,6 +7,24 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-11-30 (16) — Encerramento da sessão (3ª)
+
+Sessão encerrada a pedido do usuário. Entregue e aprovado: `20261130.06`
+(feriados futuros com auto-vínculo pelo padrão do cadastro), `.07` (hotfix:
+abertura lenta), `.08` (operador e data da compensação de feriado) e `.09`
+(data única de compensação também na sincronização + aviso de repetidas).
+Dado alterado com autorização: Evania (Pengold) — 07/09 compensado em 10/09
+(CO religado), 12/11 sem data. Diagnóstico sem alteração: aviso 5x2 da
+Claudiana (21–27/12).
+
+Pendências do usuário: CO de 03/12 da Evania (feriado 12/11); 17 datas de
+compensação repetidas (aviso no Controle de Feriados); folga da Claudiana na
+semana 21–27/12; Dia do Trabalhador 2027 da Chez Pitu sem vínculos
+(tombstones do duplicado "01 de Maio - Trabalho - 2027"); anteriores (Raquel,
+Cinthia, Jéssica, coberturas dez/2026). Sugestões: ação na tela para resolver
+cada data repetida; anular auto-vínculo futuro quando o cadastro mudar a
+folga. Só documentação; sem deploy.
+
 ## 2026-11-30 (15) — Aprovação das versões .08 e .09
 
 Usuário aprovou ("tudo certo") a `20261130.08` (operador e data da compensação

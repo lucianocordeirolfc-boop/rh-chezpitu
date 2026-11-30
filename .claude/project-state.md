@@ -32,6 +32,19 @@
   Anteriores `.05`–`.07` aprovadas em 2026-11-29. Pendente: decidir
   compensações da Cinthia (Pengold) em dias de férias (01/07 e 03/07). Pendente do usuário: configurar Jéssica (Folga fixa Sábado + 2ª folga fixa Domingo) no Cadastro.
 
+## 🏁 Sessão 2026-11-30 (3ª) encerrada (após a `20261130.09`)
+
+- Concluído e aprovado: `.06` (feriados futuros: auto-vínculo pelo padrão do
+  cadastro; quem folga fica fora), `.07` (hotfix: rotina só nos dias de
+  feriado, 8 s após abrir, 1x/dia), `.08` (operador e data da compensação —
+  `stampWorkedCompensation`), `.09` (merge: data informada por último vence;
+  aviso de datas repetidas). Git limpo e sincronizado com `origin/main`.
+- Dado corrigido (autorizado): Evania 07/09 → 10/09 (CO); 12/11 sem data.
+- Pendências do usuário: CO 03/12 Evania; 17 datas repetidas; folga
+  Claudiana 21–27/12; Trabalhador 2027 Chez Pitu; Raquel, Cinthia, Jéssica,
+  coberturas dez/2026.
+- Lição: rotina no boot deve ter tempo medido na cópia da base antes do deploy.
+
 ## 🏁 Sessão 2026-11-30 (2ª) encerrada (após a `20261130.05`)
 
 - Concluído e aprovado: `20261130.04` (observações da escala impressa pelo
