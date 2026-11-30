@@ -37,7 +37,11 @@ versão impressa."
   folha gerada pelo Imprimir real, nas duas empresas, + PDF em 1 página).
   `verify-print-escala` (8 a 48 funcionários, 1 página) segue aprovada.
   npm test 47/47; npm run validate 47/47.
-- **Publicação:** pendente de autorização.
+- **Publicação:** autorizada ("sim, pode fazer commit, push e deploy").
+  Versão `20261130.05`, commit `fe5de91` + carimbo; deploy em 2026-11-30,
+  produção conferida (`version.js` = `20261130.05` nos dois domínios;
+  `escala-print.css`/`escala.js` `?v=20261130.05` com o código novo). Push
+  feito em 2026-11-30. Aguardando aprovação do usuário.
 
 ## 2026-11-30 (8) — Escala: observações da escala impressa escritas pelo sistema
 

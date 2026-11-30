@@ -9,16 +9,18 @@ Cursor: OK
 
 ## Status Geral
 
-**Versão:** 20261130.04 (Escala — observações da escala impressa pelo sistema)
+**Versão:** 20261130.05 (Escala — folha impressa com as cores e o formato de célula da tela)
 **Data:** 2026-11-30
-**Status:** ✅ Publicado em Produção (Firebase Hosting) — **aprovado pelo usuário** em 2026-11-30.
+**Status:** ✅ Publicado em Produção (Firebase Hosting) — aguardando aprovação do usuário.
 
 ## Último Deploy
 
 Data: 30/11/2026
-Versão: 20261130.04 (Firebase Hosting — chez-pitu-rh), commit `048534c` (+ carimbo),
+Versão: 20261130.05 (Firebase Hosting — chez-pitu-rh), commit `fe5de91` (+ carimbo),
 push em `origin/main`.
-Campo "Observações da escala impressa" (abaixo da grade e na Prévia), salvo por
+Folha impressa da escala com as cores e o formato de célula da grade da tela
+(as duas empresas). Anterior: 20261130.04 (`048534c`, aprovada):
+campo "Observações da escala impressa" (abaixo da grade e na Prévia), salvo por
 empresa + mês e impresso no quadro OBSERVAÇÕES. Anterior: 20261130.03 (`abf80a6`,
 botão Backup). Anterior: 20261130.02 (`d29c4c5`). Feriado já compensado é imutável (não se exclui nem
 muda). Anterior: 20261130.01 (`574c474`).

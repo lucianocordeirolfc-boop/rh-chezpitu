@@ -1,4 +1,4 @@
-2026-11-30 (9) - Escala: folha impressa com as cores e o formato de celula da tela (nao publicado)
+2026-11-30 (9) - Escala: folha impressa com as cores e o formato de celula da tela (20261130.05)
 - [MELHORIA] Folha impressa igual a grade da web: cabecalho navy + borda pessego, domingo vermelho-escuro, feriado ambar, setor pessego, cores nitidas dos codigos (F, D, FER, CO, AT, FALTA, MM..NR)
 - [CORRECAO] Domingo/feriado apagavam a cor do codigo na folha (FER/F/MR num domingo saiam rosa); agora faixa no topo da celula, como na tela
 - [MELHORIA] Legenda impressa com amostra de cor de cada codigo; Pengold com o mesmo visual (navy + pessego)

@@ -8,12 +8,13 @@
 ## Identificação
 
 - **Projeto:** RH Chez Pitu — Sistema de Gestão de Pessoal (SPA web)
-- **Versão atual:** `20261130.04` (exibida como `v2026.11.30.04`) — fonte: `js/version.js`
-- **Branch atual:** `main` — sincronizado com `origin/main` (até a `.04`)
-- **Último commit de código:** `048534c` — feat(escala): observações da escala
-  impressa escritas pelo sistema (+ carimbo)
-- **Status geral:** 🟢 EM PRODUÇÃO — `20261130.04` publicada e **aprovada** em 2026-11-30;
-  em andamento: folha impressa com as cores da tela (testada, publicação pendente).
+- **Versão atual:** `20261130.05` (exibida como `v2026.11.30.05`) — fonte: `js/version.js`
+- **Branch atual:** `main` — sincronizado com `origin/main`
+- **Último commit de código:** `fe5de91` — style(escala): folha impressa com as
+  cores e o formato de célula da tela (+ carimbo)
+- **Status geral:** 🟢 EM PRODUÇÃO — `20261130.05` publicada em 2026-11-30,
+  aguardando aprovação do usuário. `20261130.04` (observações da escala
+  impressa) **aprovada** em 2026-11-30.
   `20261130.03` **aprovada pelo usuário em
   2026-11-30** (`.01` e `.02` também aprovadas). Backup automático do Firebase NÃO será
   ativado (decisão do usuário) — só o botão.
