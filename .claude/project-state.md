@@ -23,6 +23,22 @@
   Anteriores `.05`–`.07` aprovadas em 2026-11-29. Pendente: decidir
   compensações da Cinthia (Pengold) em dias de férias (01/07 e 03/07). Pendente do usuário: configurar Jéssica (Folga fixa Sábado + 2ª folga fixa Domingo) no Cadastro.
 
+## 🏁 Sessão 2026-11-30 (2ª) encerrada (após a `20261130.05`)
+
+- Concluído e aprovado: `20261130.04` (observações da escala impressa pelo
+  sistema — `companies[x].scaleNotes`, sync em `ferias/{empresa}/__scaleNotes`,
+  até 400 caracteres, fonte ajustada na folha) e `20261130.05` (folha impressa
+  com as cores e o formato de célula da tela, nas duas empresas). Commits
+  `048534c`, `fe5de91` + carimbos `19fc9b1`, `f403880`; aprovação `547e200`.
+  Nada em andamento; git limpo e sincronizado com `origin/main`.
+- Regra nova (PROJECT_RULES → Padrão visual): cor de código mudou na tela,
+  muda na folha (`escala-print.css` "VISUAL DA WEB NA FOLHA" +
+  `verify-print-escala-cores.mjs`).
+- Pendências do usuário (inalteradas): datas da Raquel; Cinthia (Pengold);
+  Jéssica; coberturas dez/2026.
+- Sugestões: "Copiar observação do mês anterior"; mostrar no Dashboard os
+  meses com observação; alerta "CO na escala sem feriado válido".
+
 ## 🏁 Sessão 2026-11-30 encerrada (após a `20261130.03`)
 
 - Concluído e aprovado: `20261130.01` (domingo adicional só com "Domingos

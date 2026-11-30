@@ -7,6 +7,15 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-11-30 (10) — Encerramento da sessão
+
+Sessão encerrada a pedido do usuário. Entregue e aprovado: `20261130.04`
+(observações da escala impressa) e `20261130.05` (folha impressa com as cores
+e o formato de célula da tela) — ver entradas 8 e 9. Nenhum dado de produção
+alterado. Pendências do usuário inalteradas (Raquel, Cinthia, Jéssica,
+coberturas de dez/2026). Sugestões: copiar observação do mês anterior;
+observações no Dashboard. Só documentação; sem deploy.
+
 ## 2026-11-30 (9) — Escala: folha impressa com as cores e o formato de célula da tela
 
 **Aprovação:** usuário aprovou a `20261130.04` (observações da escala impressa)
