@@ -7,6 +7,27 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-11-30 (6) — Botão "Backup" (backup manual da base)
+
+Pedido: "tem como criar um backup automático ou como posso fazer se for
+manualmente?" → "implemente apenas a opção 3 por enquanto. Hoje já temos o
+plano Blaze pago, vale a pena ver a implementação do backup pelo Firebase".
+
+- **Novo `js/backup.js`** + botão **Backup** no cabeçalho (index.html, ao lado
+  de Manual): baixa `/sistemaRH` inteiro do Firebase em
+  `backup-rh-chezpitu-AAAA-MM-DD-HHhMM.json` (formato `rh-chezpitu-backup/1`,
+  com quem/quando/versão/resumo por empresa). Offline ou erro → cópia local do
+  navegador, marcada `origem: "local"` com aviso. Somente leitura.
+- Manual do Usuário: seção 10.1 "Backup da base".
+- **Backup automático do Firebase** (Blaze): orientação passada ao usuário —
+  ativação pelo Console (Realtime Database → Backups), não feita pelo agente.
+  Regra registrada: nunca restaurar por "Import JSON"/PUT na raiz.
+  **Decisão do usuário:** "vamos usar somente a opção de backup no botão
+  mesmo" — backup automático do Firebase não será ativado.
+- **Testes:** nova suíte `verify-backup` (20, lógica + Chrome headless).
+  npm test 47/47; npm run validate 45/45.
+- Publicação: pendente de autorização.
+
 ## 2026-11-30 (5) — Aprovação das versões 20261130.01 e .02
 
 Usuário aprovou ("tudo certo aprovado") a `20261130.01` (domingo adicional 5x2

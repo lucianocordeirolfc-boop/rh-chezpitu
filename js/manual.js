@@ -163,6 +163,13 @@
        <strong>PRODUÇÃO</strong> = site oficial; <strong>LOCAL</strong> = arquivo aberto no computador.
        Clique na versão para ver detalhes. Se algo parecer desatualizado, atualize com <strong>Ctrl + F5</strong>.</p>
 
+    <h3>10.1 Backup da base</h3>
+    <p>O botão <strong>Backup</strong>, no topo da tela, baixa um arquivo <code>backup-rh-chezpitu-AAAA-MM-DD-HHhMM.json</code>
+    com a base completa das duas empresas, lida direto do servidor. Faça um backup antes de limpezas grandes
+    (exclusões em lote, correções de feriados) e guarde o arquivo em local seguro, pois ele contém dados pessoais.
+    Sem internet, o arquivo é feito com a cópia deste navegador e o aviso fica amarelo. O backup não altera nada
+    no sistema; a restauração é feita pelo suporte, com autorização.</p>
+
     <h3>11. Boas práticas</h3>
     <ul>
       <li>Confirme sempre a <strong>aba da empresa</strong> antes de lançar dados.</li>

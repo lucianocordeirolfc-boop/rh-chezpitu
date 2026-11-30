@@ -118,6 +118,23 @@ Correção de dado em produção num vínculo compensado só com autorização
 explícita do usuário, com backup, fora do fluxo normal da tela.
 Cobertura: `scripts/verify-feriado-compensado-imutavel.mjs`.
 
+## Backup da base (desde 2026-11-30)
+
+- **Manual:** botão **Backup** no cabeçalho (`js/backup.js`) baixa
+  `backup-rh-chezpitu-AAAA-MM-DD-HHhMM.json` com `/sistemaRH` inteiro, lido do
+  Firebase (`origem: "firebase"`); offline usa a cópia local do navegador
+  (`origem: "local"`, aviso amarelo). Somente leitura. Cobertura:
+  `scripts/verify-backup.mjs`.
+- **Automático (Firebase, plano Blaze):** Console → Databases & Storage →
+  Realtime Database → aba **Backups** (diário, JSON gzip, bucket do Cloud
+  Storage). **Não ativado** — decisão do usuário em 2026-11-30: usar só o
+  botão Backup. Não ativar sem pedido do usuário.
+- **Restauração NUNCA por "Import JSON" nem PUT na raiz** (o caminho oficial do
+  Firebase): isso SOBRESCREVE a base inteira e apagaria tudo o que foi lançado
+  depois do backup. Restaurar só o que se perdeu, comparando o backup com a base
+  atual, por caminhos específicos, com autorização e backup antes (como na
+  correção do Fernando, PROJECT_HISTORY.md 2026-11-30 (3)).
+
 ## Lixeira — nada some do sistema (REGRA FIXA)
 
 Vigente desde 2026-10-30. Origem: vínculos de feriado do Carlos Andrey (e
