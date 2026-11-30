@@ -9,16 +9,18 @@ Cursor: OK
 
 ## Status Geral
 
-**Versão:** 20261130.03 (Botão Backup — base completa em .json)
+**Versão:** 20261130.04 (Escala — observações da escala impressa pelo sistema)
 **Data:** 2026-11-30
-**Status:** ✅ Publicado em Produção (Firebase Hosting) — **aprovado pelo usuário** em 2026-11-30.
+**Status:** ✅ Publicado em Produção (Firebase Hosting) — aguardando aprovação do usuário.
 
 ## Último Deploy
 
 Data: 30/11/2026
-Versão: 20261130.03 (Firebase Hosting — chez-pitu-rh), commit `abf80a6` (+ carimbo),
-push em `origin/main`.
-Botão Backup no cabeçalho. Anterior: 20261130.02 (`d29c4c5`). Feriado já compensado é imutável (não se exclui nem
+Versão: 20261130.04 (Firebase Hosting — chez-pitu-rh), commit `048534c` (+ carimbo),
+push pendente de autorização.
+Campo "Observações da escala impressa" (abaixo da grade e na Prévia), salvo por
+empresa + mês e impresso no quadro OBSERVAÇÕES. Anterior: 20261130.03 (`abf80a6`,
+botão Backup). Anterior: 20261130.02 (`d29c4c5`). Feriado já compensado é imutável (não se exclui nem
 muda). Anterior: 20261130.01 (`574c474`).
 Domingo adicional da 5x2 só vale com "Domingos alternados" marcado (caso
 Claudiana, 4º domingo de dez/2026). Nenhuma regra bloqueia o salvamento da escala: 5x2,

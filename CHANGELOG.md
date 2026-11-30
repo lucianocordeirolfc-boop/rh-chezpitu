@@ -1,4 +1,4 @@
-2026-11-30 (8) - Escala: observacoes da escala impressa pelo sistema (nao publicado)
+2026-11-30 (8) - Escala: observacoes da escala impressa pelo sistema (20261130.04)
 - [NOVO] Campo "Observacoes da escala impressa" abaixo da grade (e na Previa): salvo automaticamente por empresa + mes, sai no quadro OBSERVACOES da folha
 - [AJUSTE] Ate 400 caracteres com contador; na impressao a fonte da caixa diminui ate o texto caber inteiro (folha segue em 1 pagina)
 - [SYNC] companies[x].scaleNotes { "aaaa-mm": { text, updatedAt } }, no Firebase aninhado em ferias/{empresa}/__scaleNotes (sem no novo de topo, mesmo padrao do __rh); merge newer-wins por mes; base antiga carrega sem o campo

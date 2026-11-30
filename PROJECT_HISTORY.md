@@ -33,7 +33,10 @@ escrever a mão alguma observação."
 - **Testes:** nova suíte `verify-escala-observacoes` (46: dados, isolamento,
   persistência, payload/round-trip/merge, base antiga + Chrome headless com a
   tela real). npm test 47/47; npm run validate 46/46.
-- **Publicação:** aguardando autorização (sem commit/deploy).
+- **Publicação:** autorizada ("sim" para commit e deploy). Versão
+  `20261130.04`, commit `048534c` + carimbo; deploy em 2026-11-30, produção
+  conferida (`version.js` = `20261130.04`, `escala.js`/`firebase-sync.js`
+  `?v=20261130.04` com o código novo). Push: pendente de autorização.
 
 ## 2026-11-30 (7) — Encerramento da sessão
 
