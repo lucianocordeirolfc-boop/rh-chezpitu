@@ -9,15 +9,16 @@ Cursor: OK
 
 ## Status Geral
 
-**Versão:** 20261129.07 (Escala: alerta de compensação de feriado sem CO)
-**Data:** 2026-11-29
-**Status:** ✅ Publicado em Produção (Firebase Hosting) — **aprovado pelo usuário** em 2026-11-29.
+**Versão:** 20261130.01 (Escala: domingo adicional 5x2 só com "Domingos alternados")
+**Data:** 2026-11-30
+**Status:** ✅ Publicado em Produção (Firebase Hosting) — aguardando aprovação do usuário.
 
 ## Último Deploy
 
-Data: 29/11/2026
-Versão: 20261129.07 (Firebase Hosting — chez-pitu-rh), commit `d8b682d` (+ carimbo),
-push em `origin/main`. Nenhuma regra bloqueia o salvamento da escala: 5x2,
+Data: 30/11/2026
+Versão: 20261130.01 (Firebase Hosting — chez-pitu-rh), commit `574c474` (+ carimbo).
+Domingo adicional da 5x2 só vale com "Domingos alternados" marcado (caso
+Claudiana, 4º domingo de dez/2026). Nenhuma regra bloqueia o salvamento da escala: 5x2,
 domingos intercalados, cobertura de posto e folga no 6º dia são só alerta;
 2ª folga 5x2 entra também quando passaria de 5 dias seguidos (caso Rosana 28/12);
 alerta "Compensação de feriado sem CO" na escala.

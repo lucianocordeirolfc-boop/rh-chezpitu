@@ -27,7 +27,9 @@ para trazer 2 domingos na escala apenas quando essa marcação estiver ativada".
   no código anterior). npm test 47/47; npm run validate 43/43.
 - **Não verificado em produção:** dado real da Claudiana não lido (Chrome
   indisponível na sessão); causa deduzida do código.
-- Sem commit/deploy (aguarda autorização).
+- **Publicação:** autorizada pelo usuário ("sim"). Versão `20261130.01`,
+  commit `574c474` + carimbo; deploy Firebase Hosting em 2026-11-30, conferido
+  em produção (index com `?v=20261130.01`, `data.js` com a correção).
 
 ## 2026-11-29 (13) — Encerramento da sessão
 

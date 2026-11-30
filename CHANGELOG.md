@@ -1,3 +1,9 @@
+2026-11-30 (1) - Escala: domingo adicional 5x2 so com "Domingos alternados" (20261130.01)
+- [CORRECAO] Caso Claudiana: cadastro com 3o domingo e regime alternado desmarcado trazia tambem o 4o domingo (27/12) na escala
+- [REGRA] 2 domingos no mes so com "Domingos alternados" marcado; sem ele, adicional so para quem nao tem domingo no cadastro (max. 1); historico gravado intacto
+- Arquivos: js/data.js, scripts/verify-domingo-extra-sem-alternado.mjs, scripts/run-validate.mjs
+- verify-domingo-extra-sem-alternado 11/11; npm test 47/47; npm run validate 43/43
+
 2026-11-29 (12) - Escala: alerta de compensacao de feriado sem CO + correcoes de CO (20261129.07)
 - [NOVO] Painel "Compensacao de feriado sem CO na escala": dia em que o feriado registra a compensacao mas a escala mostra outro codigo (so aviso)
 - [AJUSTE] Seletor do CO oferece o feriado ja compensado naquele dia, para religar pela tela
