@@ -7,6 +7,14 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-11-30 (5) — Aprovação das versões 20261130.01 e .02
+
+Usuário aprovou ("tudo certo aprovado") a `20261130.01` (domingo adicional 5x2
+só com "Domingos alternados" — Claudiana) e a `20261130.02` (REGRA IMUTÁVEL:
+feriado já compensado não se apaga; Fernando CO 23/08 → Trabalhador). Cópia
+local da base de produção apagada a pedido do usuário. Pendente do usuário:
+datas de compensação da Raquel (perdidas em 07/08/2026), se forem obtidas.
+
 ## 2026-11-30 (4) — Varredura da cópia da base por compensações perdidas (só leitura)
 
 Pedido: "veja a cópia da base com os feriados compensados atualizados e

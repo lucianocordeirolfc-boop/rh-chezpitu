@@ -11,7 +11,7 @@ Cursor: OK
 
 **Versão:** 20261130.02 (Feriados: REGRA IMUTÁVEL — feriado já compensado não se apaga)
 **Data:** 2026-11-30
-**Status:** ✅ Publicado em Produção (Firebase Hosting) — aguardando aprovação do usuário.
+**Status:** ✅ Publicado em Produção (Firebase Hosting) — **aprovado pelo usuário** em 2026-11-30.
 
 ## Último Deploy
 
