@@ -50,6 +50,7 @@ const SUITES = [
   { name: "Feriados — exclusão definitiva", script: "scripts/verify-exclusao-feriado-definitiva.mjs" },
   { name: "Feriados — vínculos retroativos", script: "scripts/verify-feriados-retroativos.mjs" },
   { name: "Feriados — auto-vínculo não nasce Vencido", script: "scripts/verify-auto-vinculo-vencido-guard.mjs" },
+  { name: "Feriados — auto-vínculo dos feriados futuros", script: "scripts/verify-feriados-futuros-autovinculo.mjs" },
   { name: "Vínculo manual de funcionário", script: "scripts/verify-vinculo-manual.mjs" },
   { name: "Feriados — data de compensação única", script: "scripts/verify-compensacao-unica.mjs" },
   { name: "Vínculo — tombstone de exclusão", script: "scripts/verify-vinculo-tombstone.mjs" },

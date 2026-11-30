@@ -2700,6 +2700,37 @@
     return result;
   }
 
+  /**
+   * Auto-vínculo dos FERIADOS FUTUROS (2026-11-30). Os meses futuros só eram
+   * processados quando abertos na Escala, e sem escala lançada ficavam
+   * travados — feriados de 2027 da Pengold sem nenhum vínculo. Roda o mesmo
+   * auto-vínculo da escala (só CRIA; respeita tombstones, férias, folgas e o
+   * padrão do cadastro) nos meses que têm feriado de hoje em diante, por
+   * empresa. Não recalcula cobertura nem mexe em vínculo existente.
+   */
+  function syncFutureHolidayAutoLinks(options = {}) {
+    const syncMonth = window.ScaleRules?.syncAutoHolidaysWorkedForMonth;
+    if (typeof syncMonth !== "function") return 0;
+    const today = todayISO();
+    let created = 0;
+    COMPANIES.forEach((company) => {
+      const months = new Set();
+      const add = (holiday) => {
+        const date = String(holiday?.date || "");
+        if (holiday && !holiday.isDeleted && date >= today) months.add(date.slice(0, 7));
+      };
+      (getCompanyData(company).holidays || []).forEach(add);
+      (state.calendarHolidays || [])
+        .filter((holiday) => calendarHolidayTargetsCompany(holiday, company))
+        .forEach(add);
+      [...months].sort().forEach((yearMonth) => {
+        created += syncMonth(yearMonth, state, { companies: [company] }) || 0;
+      });
+    });
+    if (created > 0 && options.save !== false) saveState();
+    return created;
+  }
+
   function enumerateDates(startDate, endDate) {
     if (!startDate || !endDate || endDate < startDate) return [];
     const dates = [];
@@ -5260,6 +5291,20 @@
   }
 
   /**
+   * O padrão da escala vale para o auto-vínculo de feriado neste mês?
+   * (2026-11-30) Mês com escala lançada → sim. Mês ATUAL ou FUTURO sem escala
+   * lançada → sim também: ali o padrão do cadastro (folga fixa, domingos,
+   * 2ª folga, férias) É a escala planejada — sem isso feriados futuros não
+   * ganhavam vínculo (caso Pengold 2027). Mês PASSADO sem escala continua
+   * travado (não auto-vincular todo mundo em jan/fev/mar retroativos).
+   */
+  function monthUsesScaleForHolidays(yearMonth, data) {
+    const ym = String(yearMonth || "");
+    if (!ym || !data) return false;
+    return monthHasScaleData(ym, data) || ym >= monthKey();
+  }
+
+  /**
    * Vínculo AUTOMÁTICO anulado pela escala (REGRA FIXA 2026-10-30): o vínculo
    * nasceu porque a escala dizia "trabalhado", mas hoje a escala daquele dia
    * marca folga (FOLGA, DOM, FÉRIAS, atestado...) — troca de folga feita depois.
@@ -6433,6 +6478,7 @@
     isWorkedEntryVisibleInHistory,
     isAutoLinkVoidedByScale,
     monthHasScaleData,
+    monthUsesScaleForHolidays,
     resolveWorkedEmployeeEntry,
     isWorkedHolidayPendingInFeriadosControl,
     reconcileCoCompensationLinks,
@@ -6444,6 +6490,7 @@
     SCALE_CODES,
     VT_WORKED_CODES,
     runScaleIntegrations,
+    syncFutureHolidayAutoLinks,
     addDays,
     getNextMonthFirstDay,
     resolveFixedDayForDate,

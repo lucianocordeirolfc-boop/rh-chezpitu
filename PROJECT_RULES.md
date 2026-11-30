@@ -835,6 +835,21 @@ como trabalhado). Regra fixa:
 Função: `getHolidayCompensationDueDate` em `js/scale-rules.js`. Teste:
 `scripts/verify-auto-vinculo-vencido-guard.mjs`. Ver PROJECT_HISTORY.md → 2026-08-06 (3).
 
+### Feriados futuros (2026-11-30)
+
+- Mês **passado** sem escala lançada: não auto-vincula (trava `monthHasScaleData`).
+- Mês **atual ou futuro** sem escala lançada: o padrão do cadastro é a escala
+  planejada — auto-vincula quem trabalha no dia (`AppData.monthUsesScaleForHolidays`).
+- Quem está de **folga** (fixa, 2ª folga, domingo, férias, ausência) no dia do
+  feriado **não** é vinculado — decisão do usuário.
+- `AppData.syncFutureHolidayAutoLinks` roda no boot (app.js) nos meses com
+  feriado de hoje em diante, nas 2 empresas. Só CRIA; respeita tombstones e
+  feriado excluído; nunca altera vínculo existente.
+- A anulação pela escala (`isAutoLinkVoidedByScale`) continua só em mês com
+  escala lançada.
+
+Teste: `scripts/verify-feriados-futuros-autovinculo.mjs`.
+
 ## Salvaguarda ao validar em produção (processo do agente)
 
 > Regra-mãe: **"Imutabilidade dos dados já registrados"** (topo deste arquivo).

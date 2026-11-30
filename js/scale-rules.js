@@ -269,6 +269,7 @@
     const data = AppData.getCompanyData(company);
     (data.holidays || []).forEach((holiday) => {
       if (holiday.date !== date) return;
+      if (holiday.isDeleted) return; // feriado excluído não recebe auto-vínculo
       if (list.some((item) => item.id === holiday.id)) return;
       list.push({
         id: holiday.id,
@@ -315,8 +316,9 @@
       const data = AppData.getCompanyData(company);
       const days = AppData.getDaysInMonth(yearMonth);
 
-      // Trava: não auto-vincular feriado em meses sem escala preenchida.
-      if (!monthHasScaleData(yearMonth, data)) return;
+      // Trava: mês PASSADO sem escala preenchida não auto-vincula. Mês atual
+      // ou futuro usa o padrão do cadastro (escala planejada) — 2026-11-30.
+      if (!AppData.monthUsesScaleForHolidays(yearMonth, data)) return;
 
       (data.employees || [])
         .filter((employee) => isEmployeeActive(employee))
@@ -359,11 +361,16 @@
               }
 
               // Procurar feriado existente por data + nome
-              let holidayRecord = data.holidays.find(
-                (item) =>
-                  item.date === date &&
-                  normalizeName(item.name) === normalizeName(calendarHoliday.name)
-              );
+              // (prefere o registro ativo quando há um excluído com a mesma chave)
+              const sameHoliday = (item) =>
+                item.date === date &&
+                normalizeName(item.name) === normalizeName(calendarHoliday.name);
+              let holidayRecord =
+                data.holidays.find((item) => sameHoliday(item) && !item.isDeleted) ||
+                data.holidays.find(sameHoliday);
+
+              // Só existe o registro excluído: não vincular nem recriar por cima.
+              if (holidayRecord?.isDeleted) return;
 
               // Se não existe, criar novo registro
               if (!holidayRecord) {
@@ -643,6 +650,7 @@
     getCoveragePrincipalStatus,
     computeCoverageAlertsForMonth,
     monthHasScaleData,
+    syncAutoHolidaysWorkedForMonth,
     recomputeScaleIntegrations,
     getCoverageAlertsForMonth,
     getCoverageAlertCount,

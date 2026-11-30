@@ -362,6 +362,9 @@
       // (carregado após data.js). Aqui é o primeiro ponto seguro pós-boot onde
       // ScaleRules já existe. É idempotente: meses passados convergem na 1ª exec.
       AppData.runScaleIntegrations(["2026-04"]);
+      // Feriados futuros (meses ainda não abertos na Escala) ganham o auto-vínculo
+      // pelo padrão do cadastro — idempotente, só cria o que falta.
+      AppData.syncFutureHolidayAutoLinks();
       updateCompanyTabsUI();
       // Mantém o módulo que o usuário já abriu enquanto o Firebase carregava
       // (antes era render("dashboard") fixo, que o puxava de volta ao Dashboard).

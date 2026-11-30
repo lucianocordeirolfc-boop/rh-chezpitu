@@ -7,6 +7,54 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-11-30 (11) — Feriados futuros: auto-vínculo pelo padrão do cadastro
+
+Pedidos do usuário:
+1. "folga da Claudiana do dia 12-10 alterada para trabalhada [...] aparece
+   observação que falta folga escala 5x2". **Diagnóstico (somente leitura):** o
+   aviso é da semana 21–27/12/2026 — 21/12 (folga fixa, segunda) foi lançado à
+   mão como trabalho em 30/11 10:54; a semana ficou só com a folga de 22/12 e
+   28/12 já é da semana seguinte. O 12/10 → CO 01/12 está correto. **Nada
+   alterado**: o usuário vai lançar uma folga na semana e o alerta 5x2 fica
+   como está (regra mantida).
+2. "Corrija os feriados futuros da Pengold, pois não mostram todos e também não
+   vinculam todos os funcionários". Base lida: feriados de 26/03/2027 a
+   01/01/2028 da Pengold com **0 vínculos** (Histórico mostrava "Nenhum
+   funcionário marcado"); Carnaval 2027 só com os 5 manuais.
+
+- **Causa:** `syncAutoHolidaysWorkedForMonth` só rodava em mês com escala
+  lançada (`monthHasScaleData`, trava criada para não auto-vincular meses
+  retroativos sem escala) e só quando o mês era aberto na Escala. Meses de 2027
+  nunca abertos e sem escala → nenhum vínculo. Os de 2027 da Chez Pitu vinham
+  de antes da trava.
+- **Correção:**
+  - `AppData.monthUsesScaleForHolidays` (data.js): mês com escala lançada OU
+    mês atual/futuro (o padrão do cadastro é a escala planejada). Mês passado
+    sem escala continua travado. Usado na trava do auto-vínculo (scale-rules.js).
+  - `AppData.syncFutureHolidayAutoLinks` (data.js), chamado no boot (app.js):
+    roda o mesmo auto-vínculo nos meses com feriado de hoje em diante, por
+    empresa. Só CRIA; respeita tombstones de vínculo/feriado, férias, folgas,
+    inativos, admissão; não mexe em vínculo existente nem em cobertura.
+  - Feriado com `isDeleted` não recebe auto-vínculo (prefere o registro ativo
+    de mesma data+nome).
+- **Decisão do usuário (opção a):** quem está de FOLGA no dia do feriado NÃO é
+  vinculado (sem trabalho, sem compensação). Ex.: Carnaval 2027 Pengold = 14
+  de 19 (Aliciane, Daniele, Evania folga fixa terça; Fernanda, Luciano 2ª
+  folga terça).
+- **Mantido:** `isAutoLinkVoidedByScale` segue "mês sem escala lançada não
+  anula" (mudar esconderia 31 vínculos hoje visíveis da Chez Pitu).
+- **Simulação na cópia da base (vm, sem gravar):** 240 vínculos criados
+  (Pengold 12–16 por feriado de 2027; Chez Pitu +1 a +5); 2ª rodada cria 0.
+- **Pendente (decisão do usuário):** Dia do Trabalhador 2027 da Chez Pitu fica
+  sem vínculo para 13 funcionários — tombstones da exclusão do duplicado
+  "01 de Maio - Trabalho - 2027".
+- **Testes:** `scripts/verify-feriados-futuros-autovinculo.mjs` 25/25 (novo,
+  no validate); npm test 47/47; npm run validate aprovada.
+- **Arquivos:** js/data.js, js/scale-rules.js, js/app.js,
+  scripts/verify-feriados-futuros-autovinculo.mjs, scripts/run-validate.mjs,
+  PROJECT_RULES.md, CHANGELOG.md.
+- **Publicação:** autorizada pelo usuário ("sim com a opção a").
+
 ## 2026-11-30 (10) — Encerramento da sessão
 
 Sessão encerrada a pedido do usuário. Entregue e aprovado: `20261130.04`

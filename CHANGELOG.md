@@ -1,3 +1,12 @@
+2026-11-30 (11) - Feriados futuros: auto-vinculo pelo padrao do cadastro
+- [CORRECAO] Feriados de 2027 da Pengold sem nenhum funcionario vinculado: mes futuro sem escala lancada usa o padrao do cadastro (folga fixa, domingos, 2a folga, ferias); mes passado sem escala continua travado
+- [NOVO] Ao abrir o sistema, cria os vinculos que faltam nos meses com feriado de hoje em diante (as 2 empresas); so cria, respeita exclusoes e nao mexe em vinculo existente
+- [REGRA] Quem esta de folga no dia do feriado nao e vinculado (decisao do usuario)
+- [PROTECAO] Feriado excluido (isDeleted) nao recebe auto-vinculo
+- [DIAGNOSTICO] Claudiana: aviso 5x2 da semana 21-27/12 vem do 21/12 lancado como trabalho; nada alterado
+- Arquivos: js/data.js, js/scale-rules.js, js/app.js, scripts/verify-feriados-futuros-autovinculo.mjs, scripts/run-validate.mjs, PROJECT_RULES.md
+- verify-feriados-futuros-autovinculo 25/25; npm test 47/47; npm run validate aprovada
+
 2026-11-30 (9) - Escala: folha impressa com as cores e o formato de celula da tela (20261130.05)
 - [MELHORIA] Folha impressa igual a grade da web: cabecalho navy + borda pessego, domingo vermelho-escuro, feriado ambar, setor pessego, cores nitidas dos codigos (F, D, FER, CO, AT, FALTA, MM..NR)
 - [CORRECAO] Domingo/feriado apagavam a cor do codigo na folha (FER/F/MR num domingo saiam rosa); agora faixa no topo da celula, como na tela
