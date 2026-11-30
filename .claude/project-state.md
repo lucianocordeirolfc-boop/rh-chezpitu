@@ -8,10 +8,10 @@
 ## Identificação
 
 - **Projeto:** RH Chez Pitu — Sistema de Gestão de Pessoal (SPA web)
-- **Versão atual:** `20261130.06` (exibida como `v2026.11.30.06`) — fonte: `js/version.js`
+- **Versão atual:** `20261130.07` (exibida como `v2026.11.30.07`) — fonte: `js/version.js`
 - **Branch atual:** `main` — sincronizado com `origin/main`
-- **Último commit de código:** `31ef4de` — feat(feriados): auto-vínculo dos
-  feriados futuros pelo padrão do cadastro (+ carimbo)
+- **Último commit de código:** `c7f19a2` — fix(feriados): auto-vínculo de
+  feriados futuros não trava a abertura (+ carimbo; antes `31ef4de`, `.06`)
 - **Status geral:** 🟢 EM PRODUÇÃO — `20261130.06` (feriados futuros: vínculos
   pelo padrão do cadastro; quem folga no dia fica fora — opção a do usuário)
   publicada em 2026-11-30, **aguardando aprovação**. `20261130.05` e `.04`

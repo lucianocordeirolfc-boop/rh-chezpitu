@@ -23,7 +23,8 @@ Usuário: "sistema muito lento, impossível abrir" após a `20261130.06`.
 - **Testes:** verify-feriados-futuros-autovinculo 25/25; npm test 47/47;
   npm run validate aprovada.
 - **Arquivos:** js/scale-rules.js, js/app.js.
-- **Publicação:** autorizada ("sim").
+- **Publicação:** autorizada ("sim"). Versão **`20261130.07`**, commit `c7f19a2`
+  (+ carimbo), Firebase Hosting, push em `origin/main`.
 
 ## 2026-11-30 (11) — Feriados futuros: auto-vínculo pelo padrão do cadastro
 

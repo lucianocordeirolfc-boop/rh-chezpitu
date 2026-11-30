@@ -1,4 +1,4 @@
-2026-11-30 (12) - Hotfix: sistema lento ao abrir
+2026-11-30 (12) - Hotfix: sistema lento ao abrir (20261130.07)
 - [CORRECAO] Auto-vinculo de feriados futuros travava a abertura (~22 s): agora le a escala so nos dias de feriado (1,9 s, mesmo resultado) e roda 8 s depois da tela aberta, 1x por dia por computador
 - Arquivos: js/scale-rules.js, js/app.js
 - verify-feriados-futuros-autovinculo 25/25; npm test 47/47; npm run validate aprovada
