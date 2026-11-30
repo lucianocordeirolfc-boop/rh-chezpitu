@@ -73,6 +73,7 @@ const SUITES = [
   { name: "Auditoria de status", script: "scripts/verify-auditoria-status.mjs" },
   { name: "Impressão da escala", script: "scripts/verify-print-escala.mjs" },
   { name: "Escala — observações da impressão", script: "scripts/verify-escala-observacoes.mjs" },
+  { name: "Impressão da escala — cores da tela", script: "scripts/verify-print-escala-cores.mjs" },
   { name: "Feriados — relatório Imprimir / PDF", script: "scripts/verify-feriados-pdf.mjs" }
 ];
 

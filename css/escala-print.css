@@ -1030,3 +1030,115 @@
     z-index: auto !important;
   }
 }
+
+/* ══════════════════════════════════════════════════════════════════════
+   VISUAL DA WEB NA FOLHA (2026-11-30, pedido do usuário)
+   A folha impressa usa as MESMAS cores e o mesmo formato de célula da grade
+   da tela (style.css → "ESCALA DE FOLGA — visual v2"): cabeçalho navy com
+   borda pêssego, domingo vermelho-escuro, feriado âmbar, faixa de setor
+   pêssego e células com as cores nítidas dos códigos.
+   Domingo/feriado viram FAIXA no topo da célula — não apagam mais a cor do
+   código (antes, FÉR/F/MR num domingo saíam rosa).
+   SÓ CORES: nenhuma medida (altura, largura, fonte, padding) muda aqui — a
+   geometria e o auto-fit de 1 página ficam intactos. Vale para as duas
+   empresas (padrão navy + pêssego; layout idêntico).
+   `:is(#scalePrintContainer, .scale-print-area)` dá peso de id às regras
+   (vence os !important anteriores por estar depois) e cobre prévia e folha;
+   `:not(#_)` soma mais um peso de id para vencer também o tema Pengold antigo
+   (`#scalePrintContainer .scale-company-pengold ...`).
+   ══════════════════════════════════════════════════════════════════════ */
+:is(#scalePrintContainer, .scale-print-area) .scale-print-table:not(#_),
+:is(#scalePrintContainer, .scale-print-area) .scale-print-table:not(#_) th,
+:is(#scalePrintContainer, .scale-print-area) .scale-print-table:not(#_) td,
+:is(#scalePrintContainer, .scale-print-area) .print-swatch {
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+
+:is(#scalePrintContainer, .scale-print-area) .scale-print-table:not(#_) th,
+:is(#scalePrintContainer, .scale-print-area) .scale-print-table:not(#_) td {
+  border-color: #c9d6ea !important;
+}
+
+/* Cabeçalho dos dias */
+:is(#scalePrintContainer, .scale-print-area) .scale-print-table:not(#_) thead th {
+  background: #133169 !important;
+  color: #ffffff !important;
+  border-bottom: 0.6mm solid #ffbc7d !important;
+}
+:is(#scalePrintContainer, .scale-print-area) .scale-print-table:not(#_) thead th small {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+:is(#scalePrintContainer, .scale-print-area) .scale-print-table:not(#_) thead th.print-day-sunday {
+  background: #9b1c1c !important;
+  color: #ffffff !important;
+}
+:is(#scalePrintContainer, .scale-print-area) .scale-print-table:not(#_) thead th.print-day-holiday {
+  background: #b45309 !important;
+  color: #ffffff !important;
+}
+
+/* Faixa de setor */
+:is(#scalePrintContainer, .scale-print-area) .scale-print-table:not(#_) .sector-divider-print {
+  background: linear-gradient(90deg, #ffbc7d 0%, #ffe3c7 55%, #fff7ef 100%) !important;
+  color: #0e2148 !important;
+}
+
+/* Coluna de nomes */
+:is(#scalePrintContainer, .scale-print-area) .scale-print-table:not(#_) tbody th.print-employee-name {
+  background: #ffffff !important;
+  color: #0e2148 !important;
+}
+:is(#scalePrintContainer, .scale-print-area) .scale-print-table:not(#_) .print-emp-shift {
+  color: #3b4a66 !important;
+}
+
+/* Células: cor do código (mesma paleta da tela) */
+:is(#scalePrintContainer, .scale-print-area) .scale-print-table:not(#_) td { color: #0e2148 !important; }
+:is(#scalePrintContainer, .scale-print-area) .scale-print-table:not(#_) td.code-work { background: #ffffff !important; color: transparent !important; }
+:is(#scalePrintContainer, .scale-print-area) :is(.scale-print-table:not(#_) td, .print-swatch).code-folga { background: #133169 !important; color: #ffffff !important; }
+:is(#scalePrintContainer, .scale-print-area) :is(.scale-print-table:not(#_) td, .print-swatch).code-dom { background: #ea580c !important; color: #ffffff !important; }
+:is(#scalePrintContainer, .scale-print-area) :is(.scale-print-table:not(#_) td, .print-swatch).code-ferias { background: #15803d !important; color: #ffffff !important; }
+:is(#scalePrintContainer, .scale-print-area) :is(.scale-print-table:not(#_) td, .print-swatch).code-co { background: #facc15 !important; color: #422006 !important; }
+:is(#scalePrintContainer, .scale-print-area) :is(.scale-print-table:not(#_) td, .print-swatch).code-atestado { background: #7c3aed !important; color: #ffffff !important; }
+:is(#scalePrintContainer, .scale-print-area) :is(.scale-print-table:not(#_) td, .print-swatch).code-licenca { background: #a78bfa !important; color: #2e1065 !important; }
+:is(#scalePrintContainer, .scale-print-area) :is(.scale-print-table:not(#_) td, .print-swatch).code-falta { background: #dc2626 !important; color: #ffffff !important; }
+:is(#scalePrintContainer, .scale-print-area) :is(.scale-print-table:not(#_) td, .print-swatch).code-suspensao { background: #7f1d1d !important; color: #ffffff !important; }
+:is(#scalePrintContainer, .scale-print-area) :is(.scale-print-table:not(#_) td, .print-swatch).code-mm { background: #dbe4ff !important; color: #1e1b4b !important; }
+:is(#scalePrintContainer, .scale-print-area) :is(.scale-print-table:not(#_) td, .print-swatch).code-tm { background: #b7c8fb !important; color: #1e1b4b !important; }
+:is(#scalePrintContainer, .scale-print-area) :is(.scale-print-table:not(#_) td, .print-swatch).code-nm { background: #8fa8f3 !important; color: #1e1b4b !important; }
+:is(#scalePrintContainer, .scale-print-area) :is(.scale-print-table:not(#_) td, .print-swatch).code-mr { background: #ccfbf1 !important; color: #053b33 !important; }
+:is(#scalePrintContainer, .scale-print-area) :is(.scale-print-table:not(#_) td, .print-swatch).code-tr { background: #8eeedc !important; color: #053b33 !important; }
+:is(#scalePrintContainer, .scale-print-area) :is(.scale-print-table:not(#_) td, .print-swatch).code-nr { background: #45d6bd !important; color: #053b33 !important; }
+:is(#scalePrintContainer, .scale-print-area) :is(.scale-print-table:not(#_) td, .print-swatch).code-mn { background: #f1f5f9 !important; color: #0f172a !important; }
+:is(#scalePrintContainer, .scale-print-area) :is(.scale-print-table:not(#_) td, .print-swatch).code-tn { background: #e2e8f0 !important; color: #0f172a !important; }
+:is(#scalePrintContainer, .scale-print-area) :is(.scale-print-table:not(#_) td, .print-swatch).code-no { background: #cbd5e1 !important; color: #0f172a !important; }
+
+/* Domingo / feriado: faixa no topo da célula; dia trabalhado ganha o tom claro. */
+:is(#scalePrintContainer, .scale-print-area) .scale-print-table:not(#_) td.print-day-sunday {
+  box-shadow: inset 0 0.6mm 0 #c81e1e !important;
+}
+:is(#scalePrintContainer, .scale-print-area) .scale-print-table:not(#_) td.print-day-holiday {
+  box-shadow: inset 0 0.6mm 0 #d97706 !important;
+}
+:is(#scalePrintContainer, .scale-print-area) .scale-print-table:not(#_) td.code-work.print-day-sunday {
+  background: #fde8e8 !important;
+}
+:is(#scalePrintContainer, .scale-print-area) .scale-print-table:not(#_) td.code-work.print-day-holiday {
+  background: #fdecc8 !important;
+}
+
+/* Legenda: amostra da cor de cada código (igual à célula). */
+.scale-print-legend .print-swatch {
+  display: inline-block;
+  min-width: 6mm;
+  margin-right: 0.8mm;
+  padding: 0.3mm 0.8mm;
+  border-radius: 0.6mm;
+  font-style: normal;
+  font-weight: 900;
+  font-size: 6pt;
+  line-height: 1.3;
+  text-align: center;
+  vertical-align: middle;
+}

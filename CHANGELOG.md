@@ -1,3 +1,12 @@
+2026-11-30 (9) - Escala: folha impressa com as cores e o formato de celula da tela (nao publicado)
+- [MELHORIA] Folha impressa igual a grade da web: cabecalho navy + borda pessego, domingo vermelho-escuro, feriado ambar, setor pessego, cores nitidas dos codigos (F, D, FER, CO, AT, FALTA, MM..NR)
+- [CORRECAO] Domingo/feriado apagavam a cor do codigo na folha (FER/F/MR num domingo saiam rosa); agora faixa no topo da celula, como na tela
+- [MELHORIA] Legenda impressa com amostra de cor de cada codigo; Pengold com o mesmo visual (navy + pessego)
+- [APROVACAO] 20261130.04 (observacoes da escala impressa) aprovada pelo usuario
+- So cores: geometria/auto-fit de 1 pagina intactos (8 a 48 funcionarios testados)
+- Arquivos: css/escala-print.css, css/style.css (comentario), js/escala.js (legenda), js/manual.js, MANUAL_USUARIO.md, PROJECT_RULES.md, scripts/verify-print-escala-cores.mjs, scripts/run-validate.mjs
+- verify-print-escala-cores 52/52; npm test 47/47; npm run validate 47/47
+
 2026-11-30 (8) - Escala: observacoes da escala impressa pelo sistema (20261130.04)
 - [NOVO] Campo "Observacoes da escala impressa" abaixo da grade (e na Previa): salvo automaticamente por empresa + mes, sai no quadro OBSERVACOES da folha
 - [AJUSTE] Ate 400 caracteres com contador; na impressao a fonte da caixa diminui ate o texto caber inteiro (folha segue em 1 pagina)

@@ -3955,7 +3955,9 @@ body {
 /* ══════════════════════════════════════════════════════════════════════
    ESCALA DE FOLGA — visual v2 (2026-11-17)
    Grade maior e cores nítidas, SOMENTE NA TELA (@media screen). A folha
-   impressa (css/escala-print.css, classes .scale-print-*) não é afetada.
+   impressa (css/escala-print.css, classes .scale-print-*) tem medidas
+   próprias, mas REPETE estas cores (bloco "VISUAL DA WEB NA FOLHA" em
+   escala-print.css): mudou uma cor de código aqui, mude lá também.
    Paleta da marca: navy + pêssego (PROJECT_RULES → Padrão visual).
    ══════════════════════════════════════════════════════════════════════ */
 @media screen {

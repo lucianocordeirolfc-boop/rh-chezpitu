@@ -7,6 +7,38 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-11-30 (9) — Escala: folha impressa com as cores e o formato de célula da tela
+
+**Aprovação:** usuário aprovou a `20261130.04` (observações da escala impressa)
+em 2026-11-30 ("tudo aprovado"). Push da `.04` feito com autorização.
+
+Pedido: "veja se é possível aplicar o layout da versão do sistema online, na
+versão impressa da escala, com as cores e formato de células da versão web na
+versão impressa."
+
+- **Diagnóstico (capturas lado a lado, fixtures):** a folha usava tons pastel
+  quase iguais entre códigos, cabeçalho azul-claro (Chez Pitu) / verde
+  (Pengold), e domingo/feriado com `!important` **apagavam a cor do código**
+  (FÉR/F/MR num domingo saíam rosa; F no feriado saía âmbar). A grade da tela
+  (visual v2) usa cores nítidas e marca domingo/feriado como faixa no topo.
+- **Solução:** bloco "VISUAL DA WEB NA FOLHA" no fim de `css/escala-print.css`
+  (vale para prévia e folha): cabeçalho navy + borda pêssego, domingo
+  `#9b1c1c`, feriado `#b45309`, setor pêssego, mesma paleta de códigos da tela,
+  domingo/feriado como faixa (`box-shadow inset`), dia trabalhado no
+  domingo/feriado com o tom claro da tela, `print-color-adjust: exact`.
+  Especificidade `:is(#scalePrintContainer, .scale-print-area)` + `:not(#_)`
+  para vencer os `!important` antigos e o tema Pengold verde (as duas empresas
+  ficam idênticas, padrão navy + pêssego). **Só cores** — nenhuma medida muda.
+- Legenda impressa com amostra colorida de cada código (`js/escala.js`);
+  instrução "feriados em âmbar (cabeçalho e faixa no topo do dia)".
+- Regra registrada em PROJECT_RULES → Padrão visual: cor de código mudou na
+  tela, muda na folha.
+- **Testes:** nova suíte `verify-print-escala-cores` (52: cores computadas da
+  folha gerada pelo Imprimir real, nas duas empresas, + PDF em 1 página).
+  `verify-print-escala` (8 a 48 funcionários, 1 página) segue aprovada.
+  npm test 47/47; npm run validate 47/47.
+- **Publicação:** pendente de autorização.
+
 ## 2026-11-30 (8) — Escala: observações da escala impressa escritas pelo sistema
 
 Pedido: "na escala de folga, versão impressa tem campo observações. Crie como
@@ -36,7 +68,8 @@ escrever a mão alguma observação."
 - **Publicação:** autorizada ("sim" para commit e deploy). Versão
   `20261130.04`, commit `048534c` + carimbo; deploy em 2026-11-30, produção
   conferida (`version.js` = `20261130.04`, `escala.js`/`firebase-sync.js`
-  `?v=20261130.04` com o código novo). Push: pendente de autorização.
+  `?v=20261130.04` com o código novo). Push autorizado e feito em 2026-11-30.
+  **Aprovada** pelo usuário em 2026-11-30 ("tudo aprovado").
 
 ## 2026-11-30 (7) — Encerramento da sessão
 

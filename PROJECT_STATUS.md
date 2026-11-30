@@ -11,13 +11,13 @@ Cursor: OK
 
 **Versão:** 20261130.04 (Escala — observações da escala impressa pelo sistema)
 **Data:** 2026-11-30
-**Status:** ✅ Publicado em Produção (Firebase Hosting) — aguardando aprovação do usuário.
+**Status:** ✅ Publicado em Produção (Firebase Hosting) — **aprovado pelo usuário** em 2026-11-30.
 
 ## Último Deploy
 
 Data: 30/11/2026
 Versão: 20261130.04 (Firebase Hosting — chez-pitu-rh), commit `048534c` (+ carimbo),
-push pendente de autorização.
+push em `origin/main`.
 Campo "Observações da escala impressa" (abaixo da grade e na Prévia), salvo por
 empresa + mês e impresso no quadro OBSERVAÇÕES. Anterior: 20261130.03 (`abf80a6`,
 botão Backup). Anterior: 20261130.02 (`d29c4c5`). Feriado já compensado é imutável (não se exclui nem

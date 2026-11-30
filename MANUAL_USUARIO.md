@@ -133,6 +133,15 @@ Também pode ser editado na **Prévia**. Não mexe em nenhuma marcação da esca
 não depende de **Editar/Salvar escala**. Textos longos saem com letra menor
 para caber inteiros na folha (que continua em 1 página).
 
+### Folha impressa com as cores da tela
+
+A folha impressa sai com as **mesmas cores da grade da tela** (F azul-marinho,
+D laranja, Férias verde, CO amarelo, Atestado roxo, Falta vermelho, turnos em
+azul/verde-água). Domingo e feriado aparecem no cabeçalho (vermelho / âmbar) e
+como faixa no topo do dia, sem esconder o código. A legenda mostra a amostra de
+cada cor. Se sair sem cores, marque **Gráficos de fundo** nas opções de
+impressão do navegador.
+
 ### Regra da escala 5x2 (EC 141/2026)
 - A partir da semana de **21/12/2026** (primeira semana completa depois de
   16/12/2026), cada funcionário precisa de **2 folgas por semana**

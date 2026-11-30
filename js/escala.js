@@ -993,25 +993,25 @@
             <section class="scale-print-bottom">
               <div class="scale-print-legend">
                 <strong>Legenda</strong>
-                <span>F = Folga Semanal</span>
-                <span>D = Folga de Domingo</span>
-                <span>FÉRIAS = Férias</span>
-                <span>CO = Compensação de Feriado</span>
-                <span>MM = Manhã Manutenção</span>
-                <span>TM = Tarde Manutenção</span>
-                <span>NM = Noite Manutenção</span>
-                <span>MR = Manhã Recepção</span>
-                <span>TR = Tarde Recepção</span>
-                <span>NR = Noite Recepção</span>
-                <span>ATESTADO = Atestado</span>
-                <span>FALTA = Falta</span>
+                <span><i class="print-swatch code-folga">F</i> Folga Semanal</span>
+                <span><i class="print-swatch code-dom">D</i> Folga de Domingo</span>
+                <span><i class="print-swatch code-ferias">FÉR</i> Férias</span>
+                <span><i class="print-swatch code-co">CO</i> Compensação de Feriado</span>
+                <span><i class="print-swatch code-mm">MM</i> Manhã Manutenção</span>
+                <span><i class="print-swatch code-tm">TM</i> Tarde Manutenção</span>
+                <span><i class="print-swatch code-nm">NM</i> Noite Manutenção</span>
+                <span><i class="print-swatch code-mr">MR</i> Manhã Recepção</span>
+                <span><i class="print-swatch code-tr">TR</i> Tarde Recepção</span>
+                <span><i class="print-swatch code-nr">NR</i> Noite Recepção</span>
+                <span><i class="print-swatch code-atestado">AT</i> Atestado</span>
+                <span><i class="print-swatch code-falta">FALTA</i> Falta</span>
               </div>
 
               <div class="scale-print-instructions">
                 <strong>Instruções</strong>
                 <span>Dias em branco = dia trabalhado normal.</span>
                 <span>Preencher a escala utilizando os códigos da legenda.</span>
-                <span>Domingos em vermelho e feriados em amarelo.</span>
+                <span>Domingos em vermelho e feriados em âmbar (cabeçalho e faixa no topo do dia).</span>
                 <span>Imprimir em A4 horizontal para melhor leitura.</span>
               </div>
             </section>

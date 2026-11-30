@@ -190,6 +190,16 @@ Chrome institucional (sempre escuro navy + destaque pêssego): `.topbar`, `.comp
 `.module-ribbon`, `.ribbon-item` usam navy `#102346`/`#15294F` com realce `#FFBC7D`.
 Conteúdo dos módulos e folhas de impressão permanecem claros.
 
+**Escala de Folga — folha impressa = grade da tela (desde 2026-11-30, pedido do
+usuário):** a folha impressa usa as mesmas cores e o mesmo formato de célula da
+grade da tela (cabeçalho navy com borda pêssego, domingo `#9b1c1c`, feriado
+`#b45309`, setor pêssego, cor de cada código; domingo/feriado como faixa no
+topo da célula, sem apagar a cor do código), igual nas duas empresas. Fonte:
+`css/style.css` → "ESCALA DE FOLGA — visual v2" e `css/escala-print.css` →
+"VISUAL DA WEB NA FOLHA". **Mudou a cor de um código na tela, mude também na
+folha** (e em `scripts/verify-print-escala-cores.mjs`). O bloco da folha mexe
+só em cores — medidas ficam com a geometria do auto-fit de 1 página.
+
 Proibido:
 - Substituir esses tokens por outras cores sem autorização.
 - Deixar `css/style.css` divergir do padrão de `chezpitu-firebase/hosting/rh`

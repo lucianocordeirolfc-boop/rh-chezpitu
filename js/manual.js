@@ -81,6 +81,10 @@
        O texto digitado é salvo sozinho para aquela <strong>empresa e mês</strong> (até 400 caracteres) e sai no quadro
        <strong>OBSERVAÇÕES</strong> da folha ao clicar em <strong>Imprimir</strong>. Também pode ser editado na <strong>Prévia</strong>.
        Não altera nenhuma marcação da escala e não precisa clicar em Editar/Salvar escala.</p>
+    <p><strong>Folha impressa:</strong> sai com as mesmas cores da grade da tela (F azul-marinho, D laranja, Férias verde,
+       CO amarelo, Atestado roxo, Falta vermelho, turnos em azul/verde-água); domingo e feriado aparecem no cabeçalho e
+       como faixa no topo do dia. A legenda traz a amostra de cada cor. Se a impressora sair sem cores, marque
+       <strong>Gráficos de fundo</strong> nas opções de impressão.</p>
     <p><strong>Escala 5x2 (EC 141/2026):</strong> a partir da semana de 21/12/2026 cada funcionário precisa de
        <strong>2 folgas por semana</strong> (segunda a domingo; F e D contam, CO não). A escala só é salva se todos
        cumprirem — senão abre um aviso com o nome do funcionário e a semana em que falta folga. Semanas com férias,
