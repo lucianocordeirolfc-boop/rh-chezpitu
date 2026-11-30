@@ -9,15 +9,18 @@ Cursor: OK
 
 ## Status Geral
 
-**Versão:** 20261130.05 (Escala — folha impressa com as cores e o formato de célula da tela)
+**Versão:** 20261130.06 (Feriados futuros — auto-vínculo pelo padrão do cadastro)
 **Data:** 2026-11-30
-**Status:** ✅ Publicado em Produção (Firebase Hosting) — **aprovado pelo usuário** em 2026-11-30.
+**Status:** ✅ Publicado em Produção (Firebase Hosting) — aguardando aprovação do usuário.
 
 ## Último Deploy
 
 Data: 30/11/2026
-Versão: 20261130.05 (Firebase Hosting — chez-pitu-rh), commit `fe5de91` (+ carimbo),
+Versão: 20261130.06 (Firebase Hosting — chez-pitu-rh), commit `31ef4de` (+ carimbo),
 push em `origin/main`.
+Feriados futuros (2027 da Pengold sem vínculos): mês atual/futuro sem escala
+lançada usa o padrão do cadastro; o boot cria os vínculos que faltam (quem folga
+no dia não é vinculado). Anterior: 20261130.05 (`fe5de91`, aprovada):
 Folha impressa da escala com as cores e o formato de célula da grade da tela
 (as duas empresas). Anterior: 20261130.04 (`048534c`, aprovada):
 campo "Observações da escala impressa" (abaixo da grade e na Prévia), salvo por

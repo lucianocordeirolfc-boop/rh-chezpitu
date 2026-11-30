@@ -1,4 +1,4 @@
-2026-11-30 (11) - Feriados futuros: auto-vinculo pelo padrao do cadastro
+2026-11-30 (11) - Feriados futuros: auto-vinculo pelo padrao do cadastro (20261130.06)
 - [CORRECAO] Feriados de 2027 da Pengold sem nenhum funcionario vinculado: mes futuro sem escala lancada usa o padrao do cadastro (folga fixa, domingos, 2a folga, ferias); mes passado sem escala continua travado
 - [NOVO] Ao abrir o sistema, cria os vinculos que faltam nos meses com feriado de hoje em diante (as 2 empresas); so cria, respeita exclusoes e nao mexe em vinculo existente
 - [REGRA] Quem esta de folga no dia do feriado nao e vinculado (decisao do usuario)

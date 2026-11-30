@@ -53,7 +53,10 @@ Pedidos do usuário:
 - **Arquivos:** js/data.js, js/scale-rules.js, js/app.js,
   scripts/verify-feriados-futuros-autovinculo.mjs, scripts/run-validate.mjs,
   PROJECT_RULES.md, CHANGELOG.md.
-- **Publicação:** autorizada pelo usuário ("sim com a opção a").
+- **Publicação:** autorizada pelo usuário ("sim com a opção a"). Versão
+  **`20261130.06`**, commit `31ef4de` (+ carimbo), Firebase Hosting, push em
+  `origin/main`. Os vínculos são criados no primeiro acesso ao sistema com a
+  versão nova (recarregar a página).
 
 ## 2026-11-30 (10) — Encerramento da sessão
 

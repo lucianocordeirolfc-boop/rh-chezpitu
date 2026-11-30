@@ -8,13 +8,16 @@
 ## Identificação
 
 - **Projeto:** RH Chez Pitu — Sistema de Gestão de Pessoal (SPA web)
-- **Versão atual:** `20261130.05` (exibida como `v2026.11.30.05`) — fonte: `js/version.js`
+- **Versão atual:** `20261130.06` (exibida como `v2026.11.30.06`) — fonte: `js/version.js`
 - **Branch atual:** `main` — sincronizado com `origin/main`
-- **Último commit de código:** `fe5de91` — style(escala): folha impressa com as
-  cores e o formato de célula da tela (+ carimbo)
-- **Status geral:** 🟢 EM PRODUÇÃO — `20261130.05` (folha impressa com as cores
-  da tela) e `20261130.04` (observações da escala impressa), ambas **aprovadas
-  pelo usuário em 2026-11-30**. Nada em andamento.
+- **Último commit de código:** `31ef4de` — feat(feriados): auto-vínculo dos
+  feriados futuros pelo padrão do cadastro (+ carimbo)
+- **Status geral:** 🟢 EM PRODUÇÃO — `20261130.06` (feriados futuros: vínculos
+  pelo padrão do cadastro; quem folga no dia fica fora — opção a do usuário)
+  publicada em 2026-11-30, **aguardando aprovação**. `20261130.05` e `.04`
+  aprovadas em 2026-11-30. Claudiana 21–27/12: usuário vai lançar folga; alerta
+  5x2 mantido. Pendente de decisão: Trabalhador 2027 da Chez Pitu sem vínculo
+  (tombstones do duplicado "01 de Maio - Trabalho - 2027").
   `20261130.03` **aprovada pelo usuário em
   2026-11-30** (`.01` e `.02` também aprovadas). Backup automático do Firebase NÃO será
   ativado (decisão do usuário) — só o botão.
