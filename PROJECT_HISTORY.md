@@ -7,6 +7,24 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-11-30 (12) — Hotfix: sistema lento ao abrir (auto-vínculo de feriados futuros)
+
+Usuário: "sistema muito lento, impossível abrir" após a `20261130.06`.
+
+- **Causa:** `syncFutureHolidayAutoLinks` rodava no boot e
+  `syncAutoHolidaysWorkedForMonth` lia `getScaleCode` (~3 ms) para TODOS os
+  dias de cada mês futuro × funcionários: ~22 s travando a abertura, a cada
+  acesso (medido na cópia da base).
+- **Correção:** (1) scale-rules.js calcula antes os dias com feriado do mês e
+  só neles lê a escala — mesmo resultado (240 vínculos), 22 s → 1,9 s; também
+  acelera o recálculo ao trocar de mês na Escala. (2) app.js agenda a rotina 8 s
+  depois da abertura, no máximo 1x por dia por computador
+  (`localStorage rh.futureHolidayLinks.lastRun`), com try/catch.
+- **Testes:** verify-feriados-futuros-autovinculo 25/25; npm test 47/47;
+  npm run validate aprovada.
+- **Arquivos:** js/scale-rules.js, js/app.js.
+- **Publicação:** autorizada ("sim").
+
 ## 2026-11-30 (11) — Feriados futuros: auto-vínculo pelo padrão do cadastro
 
 Pedidos do usuário:

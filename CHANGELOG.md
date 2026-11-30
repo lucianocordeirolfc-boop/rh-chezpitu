@@ -1,3 +1,8 @@
+2026-11-30 (12) - Hotfix: sistema lento ao abrir
+- [CORRECAO] Auto-vinculo de feriados futuros travava a abertura (~22 s): agora le a escala so nos dias de feriado (1,9 s, mesmo resultado) e roda 8 s depois da tela aberta, 1x por dia por computador
+- Arquivos: js/scale-rules.js, js/app.js
+- verify-feriados-futuros-autovinculo 25/25; npm test 47/47; npm run validate aprovada
+
 2026-11-30 (11) - Feriados futuros: auto-vinculo pelo padrao do cadastro (20261130.06)
 - [CORRECAO] Feriados de 2027 da Pengold sem nenhum funcionario vinculado: mes futuro sem escala lancada usa o padrao do cadastro (folga fixa, domingos, 2a folga, ferias); mes passado sem escala continua travado
 - [NOVO] Ao abrir o sistema, cria os vinculos que faltam nos meses com feriado de hoje em diante (as 2 empresas); so cria, respeita exclusoes e nao mexe em vinculo existente

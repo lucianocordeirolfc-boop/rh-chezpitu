@@ -320,15 +320,20 @@
       // ou futuro usa o padrão do cadastro (escala planejada) — 2026-11-30.
       if (!AppData.monthUsesScaleForHolidays(yearMonth, data)) return;
 
+      // Desempenho (2026-11-30): só os dias com feriado importam. Calcula os
+      // feriados do dia UMA vez e só então lê a escala (getScaleCode é caro) —
+      // antes lia todos os dias do mês para cada funcionário.
+      const holidayDays = days
+        .map((date) => ({ date, holidaysOnDay: getCalendarHolidaysOnDate(date, company, state) }))
+        .filter((entry) => entry.holidaysOnDay.length);
+      if (!holidayDays.length) return;
+
       (data.employees || [])
         .filter((employee) => isEmployeeActive(employee))
         .forEach((employee) => {
-          days.forEach((date) => {
+          holidayDays.forEach(({ date, holidaysOnDay }) => {
             const code = AppData.getScaleCode(employee, date, data);
             if (!isScaleCodeWorked(code, state)) return;
-
-            const holidaysOnDay = getCalendarHolidaysOnDate(date, company, state);
-            if (!holidaysOnDay.length) return;
 
             // GUARDA ANTI-REGRESSÃO: nunca CRIAR um auto-vínculo que já nasceria
             // "Vencido" (feriado cujo prazo de compensação de 120 dias já passou).
