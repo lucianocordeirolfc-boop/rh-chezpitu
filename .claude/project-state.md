@@ -8,13 +8,15 @@
 ## Identificação
 
 - **Projeto:** RH Chez Pitu — Sistema de Gestão de Pessoal (SPA web)
-- **Versão atual:** `20261130.07` (exibida como `v2026.11.30.07`) — fonte: `js/version.js`
+- **Versão atual:** `20261130.08` (exibida como `v2026.11.30.08`) — fonte: `js/version.js`
 - **Branch atual:** `main` — sincronizado com `origin/main`
-- **Último commit de código:** `c7f19a2` — fix(feriados): auto-vínculo de
-  feriados futuros não trava a abertura (+ carimbo; antes `31ef4de`, `.06`)
+- **Último commit de código:** `c268174` — feat(feriados): operador e data da
+  compensação no Controle de Feriados (+ carimbo). `.07` (`c7f19a2`, hotfix
+  abertura lenta) e `.06` (`31ef4de`, feriados futuros) **aprovadas** em 2026-11-30.
 - **Status geral:** 🟢 EM PRODUÇÃO — `20261130.06` (feriados futuros: vínculos
   pelo padrão do cadastro; quem folga no dia fica fora — opção a do usuário)
-  publicada em 2026-11-30, **aguardando aprovação**. `20261130.05` e `.04`
+  publicada em 2026-11-30 e aprovada. Em produção: `20261130.08` (operador e data da
+  compensação de feriado), **aguardando aprovação**. `20261130.05` e `.04`
   aprovadas em 2026-11-30. Claudiana 21–27/12: usuário vai lançar folga; alerta
   5x2 mantido. Pendente de decisão: Trabalhador 2027 da Chez Pitu sem vínculo
   (tombstones do duplicado "01 de Maio - Trabalho - 2027").

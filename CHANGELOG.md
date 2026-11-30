@@ -1,4 +1,4 @@
-2026-11-30 (13) - Feriados: operador e data da compensacao (regra de seguranca)
+2026-11-30 (13) - Feriados: operador e data da compensacao (regra de seguranca) (20261130.08)
 - [NOVO] Controle de Feriados mostra, na linha do funcionario, quem informou a data de compensacao (lancou/alterou/removeu), quando e por onde (Escala (CO), Controle de Feriados, Importacao)
 - [REGRA] Regra de seguranca fixa (CLAUDE.md / PROJECT_RULES.md); criar vinculo e rotinas automaticas nao registram operador; compensacao antiga fica "Operador nao registrado" (nada inventado)
 - [SYNC] Registro preservado no merge entre computadores e no Firebase

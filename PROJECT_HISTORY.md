@@ -38,7 +38,8 @@ automático) foi descartada antes da publicação.
 - **Arquivos:** js/data.js, js/feriados.js, css/style.css,
   scripts/verify-feriados-operador.mjs, scripts/run-validate.mjs, CLAUDE.md,
   PROJECT_RULES.md, CHANGELOG.md.
-- **Publicação:** pendente de autorização.
+- **Publicação:** autorizada ("sim"). Versão **`20261130.08`**, commit `c268174`
+  (+ carimbo), Firebase Hosting, push em `origin/main`.
 
 ## 2026-11-30 (12) — Hotfix: sistema lento ao abrir (auto-vínculo de feriados futuros)
 

@@ -9,15 +9,17 @@ Cursor: OK
 
 ## Status Geral
 
-**Versão:** 20261130.07 (Hotfix — abertura lenta; feriados futuros com auto-vínculo)
+**Versão:** 20261130.08 (Feriados — operador e data da compensação)
 **Data:** 2026-11-30
-**Status:** ✅ Publicado em Produção (Firebase Hosting) — aguardando aprovação do usuário.
+**Status:** ✅ Publicado em Produção (Firebase Hosting) — aguardando aprovação do usuário. `20261130.07` aprovada.
 
 ## Último Deploy
 
 Data: 30/11/2026
-Versão: 20261130.07 (Firebase Hosting — chez-pitu-rh), commit `c7f19a2` (+ carimbo),
-push em `origin/main`. Hotfix: a `.06` travava a abertura (~22 s) com o
+Versão: 20261130.08 (Firebase Hosting — chez-pitu-rh), commit `c268174` (+ carimbo),
+push em `origin/main`. Regra de segurança: Controle de Feriados mostra quem
+informou a data de compensação, quando e por onde (Escala (CO), Controle de
+Feriados, Importação). Anterior: 20261130.07 (`c7f19a2`, aprovada): Hotfix: a `.06` travava a abertura (~22 s) com o
 auto-vínculo de feriados futuros; agora só dias de feriado, 8 s após abrir, 1x/dia.
 Anterior: 20261130.06 (`31ef4de`):
 Feriados futuros (2027 da Pengold sem vínculos): mês atual/futuro sem escala
