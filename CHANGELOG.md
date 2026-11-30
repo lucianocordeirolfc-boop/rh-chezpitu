@@ -1,3 +1,10 @@
+2026-11-30 (3) - Feriados: REGRA IMUTAVEL - feriado ja compensado nao se apaga (20261130.02)
+- [REGRA] Vinculo compensado nao se exclui, nao perde/troca data nem CO da escala, nao sai por tombstone/merge; bloqueia excluir funcionario
+- [TELA] Controle de Feriados mostra "Compensado" (cadeado) no lugar de "Excluir vinculo" e do campo de data
+- [DADO] Fernando: CO 23/08 religado ao Trabalhador 01/05 (autorizado)
+- Arquivos: js/data.js, js/feriados.js, scripts/verify-feriado-compensado-imutavel.mjs, verify-lixeira.mjs, verify-compensacao-unica.mjs
+- verify-feriado-compensado-imutavel 28/28; npm test 47/47; npm run validate 44/44
+
 2026-11-30 (1) - Escala: domingo adicional 5x2 so com "Domingos alternados" (20261130.01)
 - [CORRECAO] Caso Claudiana: cadastro com 3o domingo e regime alternado desmarcado trazia tambem o 4o domingo (27/12) na escala
 - [REGRA] 2 domingos no mes so com "Domingos alternados" marcado; sem ele, adicional so para quem nao tem domingo no cadastro (max. 1); historico gravado intacto

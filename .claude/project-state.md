@@ -8,12 +8,14 @@
 ## Identificação
 
 - **Projeto:** RH Chez Pitu — Sistema de Gestão de Pessoal (SPA web)
-- **Versão atual:** `20261130.01` (exibida como `v2026.11.30.01`) — fonte: `js/version.js`
+- **Versão atual:** `20261130.02` (exibida como `v2026.11.30.02`) — fonte: `js/version.js`
 - **Branch atual:** `main` — sincronizado com `origin/main`
-- **Último commit de código:** `574c474` — fix(escala): domingo adicional 5x2 só
-  com "Domingos alternados" (caso Claudiana) (+ carimbo)
-- **Status geral:** 🟢 EM PRODUÇÃO — `20261130.01` (deploy 2026-11-30), aguardando
-  aprovação do usuário; conferir escala de dez/2026 da Claudiana (27/12 sem DOM).
+- **Último commit de código:** `d29c4c5` — feat(feriados): REGRA IMUTÁVEL —
+  feriado já compensado não se apaga (+ carimbo)
+- **Status geral:** 🟢 EM PRODUÇÃO — `20261130.02` (deploy 2026-11-30), aguardando
+  aprovação do usuário (`.01` domingo adicional/Claudiana e `.02` regra imutável).
+  Dado corrigido com autorização: Fernando CO 23/08 → Trabalhador. Pendente:
+  datas de compensação da Raquel (perdidas em 07/08), se o usuário as obtiver.
   Anteriores `.05`–`.07` aprovadas em 2026-11-29. Pendente: decidir
   compensações da Cinthia (Pengold) em dias de férias (01/07 e 03/07). Pendente do usuário: configurar Jéssica (Folga fixa Sábado + 2ª folga fixa Domingo) no Cadastro.
 

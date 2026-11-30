@@ -9,14 +9,16 @@ Cursor: OK
 
 ## Status Geral
 
-**Versão:** 20261130.01 (Escala: domingo adicional 5x2 só com "Domingos alternados")
+**Versão:** 20261130.02 (Feriados: REGRA IMUTÁVEL — feriado já compensado não se apaga)
 **Data:** 2026-11-30
 **Status:** ✅ Publicado em Produção (Firebase Hosting) — aguardando aprovação do usuário.
 
 ## Último Deploy
 
 Data: 30/11/2026
-Versão: 20261130.01 (Firebase Hosting — chez-pitu-rh), commit `574c474` (+ carimbo).
+Versão: 20261130.02 (Firebase Hosting — chez-pitu-rh), commit `d29c4c5` (+ carimbo),
+push em `origin/main`. Feriado já compensado é imutável (não se exclui nem
+muda). Anterior: 20261130.01 (`574c474`).
 Domingo adicional da 5x2 só vale com "Domingos alternados" marcado (caso
 Claudiana, 4º domingo de dez/2026). Nenhuma regra bloqueia o salvamento da escala: 5x2,
 domingos intercalados, cobertura de posto e folga no 6º dia são só alerta;

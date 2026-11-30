@@ -52,7 +52,9 @@ nunca apagar um feriado já compensado, regra imutável."
   exclusão/troca passou a usar vínculo agendado (futuro), e cada uma ganhou a
   checagem do bloqueio do compensado. npm test 47/47; npm run validate 44/44.
   Lógica nova sobre cópia da base de produção (memória): mesmos 11 vencidos.
-- Publicação: pendente de autorização.
+- **Publicação:** autorizada ("sim"). Versão `20261130.02`, commit `d29c4c5`
+  + carimbo; deploy e push em 2026-11-30; produção conferida (`?v=20261130.02`,
+  `isWorkedLinkCompensated` em data.js).
 
 ## 2026-11-30 (2) — Verificação dos feriados vencidos (Raquel, Fernando) — só leitura
 
