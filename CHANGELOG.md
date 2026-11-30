@@ -6,6 +6,7 @@
 - So cores: geometria/auto-fit de 1 pagina intactos (8 a 48 funcionarios testados)
 - Arquivos: css/escala-print.css, css/style.css (comentario), js/escala.js (legenda), js/manual.js, MANUAL_USUARIO.md, PROJECT_RULES.md, scripts/verify-print-escala-cores.mjs, scripts/run-validate.mjs
 - verify-print-escala-cores 52/52; npm test 47/47; npm run validate 47/47
+- [APROVACAO] 20261130.05 aprovada pelo usuario em 2026-11-30
 
 2026-11-30 (8) - Escala: observacoes da escala impressa pelo sistema (20261130.04)
 - [NOVO] Campo "Observacoes da escala impressa" abaixo da grade (e na Previa): salvo automaticamente por empresa + mes, sai no quadro OBSERVACOES da folha

@@ -11,7 +11,7 @@ Cursor: OK
 
 **Versão:** 20261130.05 (Escala — folha impressa com as cores e o formato de célula da tela)
 **Data:** 2026-11-30
-**Status:** ✅ Publicado em Produção (Firebase Hosting) — aguardando aprovação do usuário.
+**Status:** ✅ Publicado em Produção (Firebase Hosting) — **aprovado pelo usuário** em 2026-11-30.
 
 ## Último Deploy
 

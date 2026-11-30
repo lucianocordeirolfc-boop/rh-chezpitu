@@ -12,9 +12,9 @@
 - **Branch atual:** `main` — sincronizado com `origin/main`
 - **Último commit de código:** `fe5de91` — style(escala): folha impressa com as
   cores e o formato de célula da tela (+ carimbo)
-- **Status geral:** 🟢 EM PRODUÇÃO — `20261130.05` publicada em 2026-11-30,
-  aguardando aprovação do usuário. `20261130.04` (observações da escala
-  impressa) **aprovada** em 2026-11-30.
+- **Status geral:** 🟢 EM PRODUÇÃO — `20261130.05` (folha impressa com as cores
+  da tela) e `20261130.04` (observações da escala impressa), ambas **aprovadas
+  pelo usuário em 2026-11-30**. Nada em andamento.
   `20261130.03` **aprovada pelo usuário em
   2026-11-30** (`.01` e `.02` também aprovadas). Backup automático do Firebase NÃO será
   ativado (decisão do usuário) — só o botão.

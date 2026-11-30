@@ -41,7 +41,8 @@ versão impressa."
   Versão `20261130.05`, commit `fe5de91` + carimbo; deploy em 2026-11-30,
   produção conferida (`version.js` = `20261130.05` nos dois domínios;
   `escala-print.css`/`escala.js` `?v=20261130.05` com o código novo). Push
-  feito em 2026-11-30. Aguardando aprovação do usuário.
+  feito em 2026-11-30. **Aprovada** pelo usuário em 2026-11-30 ("tudo
+  aprovado").
 
 ## 2026-11-30 (8) — Escala: observações da escala impressa escritas pelo sistema
 
