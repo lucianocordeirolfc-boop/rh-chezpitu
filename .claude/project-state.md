@@ -20,6 +20,21 @@
   Anteriores `.05`–`.07` aprovadas em 2026-11-29. Pendente: decidir
   compensações da Cinthia (Pengold) em dias de férias (01/07 e 03/07). Pendente do usuário: configurar Jéssica (Folga fixa Sábado + 2ª folga fixa Domingo) no Cadastro.
 
+## 🏁 Sessão 2026-11-30 encerrada (após a `20261130.03`)
+
+- Concluído e aprovado: `20261130.01` (domingo adicional só com "Domingos
+  alternados" — Claudiana), `20261130.02` (REGRA IMUTÁVEL: feriado compensado
+  não se apaga), `20261130.03` (botão Backup). Commits `574c474`, `d29c4c5`,
+  `abf80a6` + carimbos; aprovações `bf745f4`, `b81eb35`. Nada em andamento.
+- Dado corrigido (autorizado): Fernando — CO 23/08 → Trabalhador 01/05.
+- Decisões do usuário: Edna (Proclamação/CO 26/09) — não mexer; backup só pelo
+  botão (Firebase automático NÃO será ativado).
+- Pendências do usuário: datas da Raquel (e possivelmente Verônica, Winicius,
+  Jefferson, Carlos Roberto) perdidas na exclusão de 07/08; Cinthia (Pengold);
+  Jéssica; coberturas dez/2026.
+- Sugestões: alerta "CO na escala sem feriado válido" (casos Carlos Roberto,
+  Pengold); alertas da escala no Dashboard.
+
 ## 🏁 Sessão 2026-11-29 encerrada (4ª vez — após a `20261129.07`)
 
 - Última tarefa concluída: `20261129.05`, `.06` e `.07` aprovadas (commits

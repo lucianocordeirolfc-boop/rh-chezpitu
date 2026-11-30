@@ -7,6 +7,15 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-11-30 (7) — Encerramento da sessão
+
+Sessão encerrada a pedido do usuário. Entregue e aprovado: `20261130.01`,
+`.02` e `.03` (ver entradas 1, 3 e 6). Dado corrigido com autorização:
+Fernando (CO 23/08 → Trabalhador). Pendências do usuário: datas de compensação
+da Raquel e demais vencidos da exclusão de 07/08/2026; Cinthia (Pengold);
+Jéssica; coberturas de dez/2026. Sugestão aberta: alerta de CO na escala sem
+feriado válido. Só documentação; sem deploy.
+
 ## 2026-11-30 (6) — Botão "Backup" (backup manual da base)
 
 Pedido: "tem como criar um backup automático ou como posso fazer se for
