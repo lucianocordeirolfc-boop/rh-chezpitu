@@ -1,3 +1,10 @@
+2026-11-30 (6) - Botao Backup: base completa em .json (20261130.03)
+- [NOVO] Botao "Backup" no cabecalho baixa /sistemaRH inteiro do Firebase (somente leitura); offline usa a copia local com aviso
+- [MANUAL] Secao 10.1 "Backup da base"
+- [REGRA] Restaurar nunca por Import JSON/PUT na raiz; backup automatico do Firebase nao sera ativado (decisao do usuario)
+- Arquivos: js/backup.js, index.html, js/manual.js, scripts/verify-backup.mjs, scripts/run-validate.mjs
+- verify-backup 20/20; npm test 47/47; npm run validate 45/45
+
 2026-11-30 (3) - Feriados: REGRA IMUTAVEL - feriado ja compensado nao se apaga (20261130.02)
 - [REGRA] Vinculo compensado nao se exclui, nao perde/troca data nem CO da escala, nao sai por tombstone/merge; bloqueia excluir funcionario
 - [TELA] Controle de Feriados mostra "Compensado" (cadeado) no lugar de "Excluir vinculo" e do campo de data

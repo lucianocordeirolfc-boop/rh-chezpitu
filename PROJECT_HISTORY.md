@@ -26,7 +26,9 @@ plano Blaze pago, vale a pena ver a implementação do backup pelo Firebase".
   mesmo" — backup automático do Firebase não será ativado.
 - **Testes:** nova suíte `verify-backup` (20, lógica + Chrome headless).
   npm test 47/47; npm run validate 45/45.
-- Publicação: pendente de autorização.
+- **Publicação:** autorizada ("sim"). Versão `20261130.03`, commit `abf80a6`
+  + carimbo; deploy em 2026-11-30, produção conferida (botão e
+  `backup.js?v=20261130.03`). Push: pendente de autorização.
 
 ## 2026-11-30 (5) — Aprovação das versões 20261130.01 e .02
 
