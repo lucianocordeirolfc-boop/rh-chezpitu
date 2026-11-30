@@ -3451,6 +3451,22 @@
       merged.compensationBy = compSrc.compensationBy || "";
       merged.compensationVia = compSrc.compensationVia || "";
       merged.compensationAction = compSrc.compensationAction || "";
+      // DATA ÚNICA (2026-11-30): a data de compensação informada por último
+      // (carimbo mais novo) vence por inteiro. Antes o merge "preservava" a data
+      // do lado que ainda a tinha — um PC com cópia antiga ressuscitava a data
+      // apagada/trocada e o mesmo dia ficava compensando 2 feriados (caso
+      // Evania 10/09). Sem carimbo nos dois lados, segue a regra antiga.
+      const prevAt = Number(prev.compensationAt) || 0;
+      const nextAt = Number(next.compensationAt) || 0;
+      if (prevAt !== nextAt) {
+        const winner = compSrc;
+        merged.compensationDate = winner.compensationDate || "";
+        merged.scheduledCoDate = winner.scheduledCoDate || "";
+        merged.scaleCoDate = winner.scaleCoDate || "";
+        merged.linkedFromScale = Boolean(winner.linkedFromScale);
+        merged.linkedHolidayId = winner.linkedHolidayId || "";
+        if (winner.status) merged.status = winner.status;
+      }
     }
     // Restauração pela Lixeira precisa sobreviver ao merge (vence o tombstone).
     const restoredAt = Math.max(Number(prev.restoredAt) || 0, Number(next.restoredAt) || 0);
@@ -5637,6 +5653,44 @@
     return null;
   }
 
+  /**
+   * Datas de compensação repetidas já gravadas (mesmo funcionário, mesma data,
+   * 2+ feriados). Só LÊ — a correção é decisão do usuário, caso a caso.
+   * Retorna [{ employeeId, employeeName, date, holidays: [{ id, name, date, status, fromScale }] }].
+   */
+  function findDuplicateCompensationDates(data) {
+    const byKey = new Map();
+    (data?.holidays || []).forEach((holiday) => {
+      if (!holiday || holiday.isDeleted) return;
+      (holiday.workedEmployees || []).forEach((item) => {
+        const date = workedLinkCompensationDate(item);
+        if (!item?.employeeId || !date) return;
+        const key = `${item.employeeId}|${date}`;
+        if (!byKey.has(key)) byKey.set(key, []);
+        byKey.get(key).push({
+          id: holiday.id,
+          name: holiday.name,
+          date: holiday.date,
+          status: item.status || "",
+          fromScale: Boolean(item.linkedFromScale)
+        });
+      });
+    });
+    const names = new Map((data?.employees || []).map((employee) => [employee.id, employee.name]));
+    return [...byKey.entries()]
+      .filter(([, list]) => list.length > 1)
+      .map(([key, list]) => {
+        const [employeeId, date] = key.split("|");
+        return {
+          employeeId,
+          employeeName: names.get(employeeId) || employeeId,
+          date,
+          holidays: list.sort((a, b) => a.date.localeCompare(b.date))
+        };
+      })
+      .sort((a, b) => a.employeeName.localeCompare(b.employeeName, "pt-BR") || a.date.localeCompare(b.date));
+  }
+
   function compensationDateConflictMessage(date, conflict) {
     const holiday = conflict?.holiday || {};
     return (
@@ -6540,6 +6594,7 @@
     syncFutureHolidayAutoLinks,
     WORKED_VIA,
     stampWorkedCompensation,
+    findDuplicateCompensationDates,
     addDays,
     getNextMonthFirstDay,
     resolveFixedDayForDate,

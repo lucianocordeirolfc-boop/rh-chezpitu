@@ -54,6 +54,7 @@ const SUITES = [
   { name: "Feriados — operador e data de cada lançamento", script: "scripts/verify-feriados-operador.mjs" },
   { name: "Vínculo manual de funcionário", script: "scripts/verify-vinculo-manual.mjs" },
   { name: "Feriados — data de compensação única", script: "scripts/verify-compensacao-unica.mjs" },
+  { name: "Feriados — data única também na sincronização", script: "scripts/verify-compensacao-merge.mjs" },
   { name: "Vínculo — tombstone de exclusão", script: "scripts/verify-vinculo-tombstone.mjs" },
   { name: "Lixeira — nada some do sistema", script: "scripts/verify-lixeira.mjs" },
   { name: "Feriados — alerta 'Escala indica folga'", script: "scripts/verify-feriados-escala-folga.mjs" },

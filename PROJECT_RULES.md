@@ -804,6 +804,24 @@ está cadastrada com o vínculo do feriado X (dd/mm/aaaa)."*
 - Dados antigos com data repetida não são corrigidos automaticamente — só com
   autorização do usuário (regra de imutabilidade).
 
+#### Também na sincronização entre computadores (2026-11-30)
+
+Caso Evania (Pengold): 10/09 compensava Independência (07/09) e Aniversário de
+Búzios (12/11). Causa: `mergeWorkedEmployeeItems` "preservava" a data do lado
+que ainda a tinha — um PC com cópia antiga ressuscitava a data apagada ou
+trocada (ex.: CO passado de um feriado para outro). Leitura da produção em
+30/11: 18 casos (11 Chez Pitu, 7 Pengold).
+
+- Com carimbo de compensação (`compensationAt`, regra "Operador e data da
+  compensação"), **a data informada por último vence por inteiro** no merge:
+  compensationDate, scheduledCoDate, scaleCoDate, linkedFromScale,
+  linkedHolidayId e status vêm do lado com carimbo mais novo. Sem carimbo nos
+  dois lados, segue a regra antiga (Compensado não é rebaixado).
+- **Aviso** no Controle de Feriados: "Mesma data de compensação em 2 feriados"
+  (`AppData.findDuplicateCompensationDates`, só lê) lista funcionário, data e
+  feriados. Correção caso a caso, decidida pelo usuário.
+- Cobertura: `scripts/verify-compensacao-merge.mjs`.
+
 Cobertura: `scripts/verify-compensacao-unica.mjs`.
 
 ### Exclusão de vínculo (definitiva)

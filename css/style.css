@@ -4252,3 +4252,16 @@ body {
 .worked-audit.muted {
   opacity: 0.7;
 }
+/* Controle de Feriados — aviso de data de compensação repetida (2026-11-30) */
+.duplicate-comp-alert {
+  border-left: 4px solid #b45309;
+  background: #fff7ed;
+}
+.duplicate-comp-alert summary {
+  cursor: pointer;
+  color: #7c2d12;
+}
+.duplicate-comp-alert ul {
+  margin: 8px 0 0 18px;
+  font-size: 0.85rem;
+}

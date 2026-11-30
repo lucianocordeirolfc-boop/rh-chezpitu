@@ -1,3 +1,11 @@
+2026-11-30 (14) - Feriados: data unica de compensacao tambem na sincronizacao
+- [CORRECAO] Computador com copia antiga ressuscitava data de compensacao apagada/trocada e o mesmo dia ficava compensando 2 feriados (caso Evania 10/09): agora a data informada por ultimo vence
+- [NOVO] Aviso no Controle de Feriados: "Mesma data de compensacao em 2 feriados" com funcionario, data e feriados (so aviso; correcao caso a caso)
+- [REGRA] Entrada continua recusando data ja usada por outro feriado (Escala, Controle de Feriados, importacao)
+- [DADO] Evania: 07/09 compensado em 10/09 (CO da escala religado); 12/11 sem data (Pendente) - autorizado
+- Arquivos: js/data.js, js/feriados.js, css/style.css, scripts/verify-compensacao-merge.mjs, scripts/run-validate.mjs, PROJECT_RULES.md
+- verify-compensacao-merge 24/24; npm test 47/47; npm run validate aprovada
+
 2026-11-30 (13) - Feriados: operador e data da compensacao (regra de seguranca) (20261130.08)
 - [NOVO] Controle de Feriados mostra, na linha do funcionario, quem informou a data de compensacao (lancou/alterou/removeu), quando e por onde (Escala (CO), Controle de Feriados, Importacao)
 - [REGRA] Regra de seguranca fixa (CLAUDE.md / PROJECT_RULES.md); criar vinculo e rotinas automaticas nao registram operador; compensacao antiga fica "Operador nao registrado" (nada inventado)

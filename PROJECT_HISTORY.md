@@ -7,6 +7,42 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-11-30 (14) — Data única de compensação na sincronização + correção Evania
+
+Pedido: "o feriado da Evania ref 12-11 consta como já tirado em 10-09, porém no
+dia 10-09 também consta como tirado o feriado do dia 07-09. Corrija mantendo o
+feriado 07-09 tirado em 10-09 e do dia 12-11 será tirado em 03-12 (deixar campo
+em branco da data a ser tirada). Verifique a regra imutável para nunca permitir
+que uma mesma data compensação sirva para 2 feriados [...] deve emitir um aviso
+e não permitir."
+
+- **Leitura (somente leitura):** Evania (Pengold) — CO da escala 10/09 ligado ao
+  Aniversário de Búzios (12/11, lançado em 09/09/2026); Independência (07/09)
+  com compensação manual 10/09. Na base inteira: 18 datas repetidas (11 Chez
+  Pitu, 7 Pengold).
+- **Regra de entrada já existia e funciona** (desde 2026-11-23): Escala,
+  Controle de Feriados e importação recusam com aviso. Confirmado em teste.
+- **Causa das repetições:** merge entre PCs ressuscitava a data apagada/trocada
+  (`mergeWorkedEmployeeItems` mantinha a data do lado que a tinha).
+- **Correção (js/data.js):** no merge, com carimbo `compensationAt`, a data
+  informada por último vence por inteiro (6 campos). Sem carimbo, regra antiga.
+  Novo `findDuplicateCompensationDates` (só lê) + aviso no Controle de
+  Feriados (js/feriados.js, css/style.css) listando os casos.
+- **Correção de dado Evania (autorizada pelo usuário):** CO 10/09 da escala
+  religado à Independência (+ `escalasMeta`); Independência compensado em
+  10/09 ligado ao CO; Aniversário de Búzios 12/11 com data em branco, Pendente,
+  carimbo "removida" (Correção autorizada). Data 03/12 a ser lançada pelo
+  usuário. Simulado antes na cópia da base (reconcile e merge com cópia antiga
+  não revertem). Feita depois do deploy (código antigo ainda ressuscitaria).
+- **Pendente (decisão do usuário):** os outros 17 casos, listados no aviso.
+- **Testes:** `scripts/verify-compensacao-merge.mjs` 24/24 (novo, no
+  validate); npm test 47/47; npm run validate aprovada; aviso conferido na tela
+  (Chrome, cópia da base).
+- **Arquivos:** js/data.js, js/feriados.js, css/style.css,
+  scripts/verify-compensacao-merge.mjs, scripts/run-validate.mjs,
+  PROJECT_RULES.md, CHANGELOG.md.
+- **Publicação:** pendente de autorização.
+
 ## 2026-11-30 (13) — Regra de segurança: operador e data da compensação de feriado
 
 **Aprovação:** usuário confirmou a `20261130.07` ("TUDO CERTO"). Conferido

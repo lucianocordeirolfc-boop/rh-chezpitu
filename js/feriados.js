@@ -433,6 +433,29 @@
     return { compensation };
   }
 
+  // DATA ÚNICA (2026-11-30): aviso das datas de compensação repetidas já
+  // gravadas (mesmo dia compensando 2 feriados). Só aviso — corrigir caso a caso.
+  function renderDuplicateCompensationAlert(data) {
+    const duplicates = AppData.findDuplicateCompensationDates?.(data) || [];
+    if (!duplicates.length) return "";
+    const items = duplicates
+      .map((dup) => {
+        const holidays = dup.holidays
+          .map((h) => `${esc(h.name)} (${formatDateBR(h.date)}${h.fromScale ? ", CO da escala" : ""})`)
+          .join(" e ");
+        return `<li><strong>${esc(dup.employeeName)}</strong> — ${formatDateBR(dup.date)}: ${holidays}</li>`;
+      })
+      .join("");
+    return `
+      <article class="card card-compact duplicate-comp-alert" data-duplicate-comp-alert>
+        <details>
+          <summary><strong>⚠ Mesma data de compensação em 2 feriados: ${duplicates.length} caso(s)</strong> — cada dia compensa um só feriado; informe a data certa do outro.</summary>
+          <ul>${items}</ul>
+        </details>
+      </article>
+    `;
+  }
+
   function rows(lines, context = {}) {
     if (!lines.length) {
       if (context.totalHolidays === 0) {
@@ -2158,6 +2181,8 @@
           <button type="button" class="primary" id="openHolidayRegister">+ Cadastrar feriado</button>
         </div>
       </div>
+
+      ${renderDuplicateCompensationAlert(data)}
 
       <article class="card card-compact">
         <div class="card-header card-header-compact">
