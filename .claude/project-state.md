@@ -18,7 +18,7 @@
   pelo padrão do cadastro; quem folga no dia fica fora — opção a do usuário)
   publicada em 2026-11-30 e aprovada. Em produção: `20261130.09` (data única de
   compensação na sincronização + aviso de repetidas) e `.08` (operador e data
-  da compensação), **aguardando aprovação**. Evania corrigida (autorizado).
+  da compensação), **aprovadas pelo usuário em 2026-11-30**. Evania corrigida (autorizado).
   Pendente de decisão do usuário: 17 datas de compensação repetidas (aviso no
   Controle de Feriados; lista em PROJECT_HISTORY 2026-11-30 (14)). `20261130.05` e `.04`
   aprovadas em 2026-11-30. Claudiana 21–27/12: usuário vai lançar folga; alerta

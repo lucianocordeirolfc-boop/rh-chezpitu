@@ -7,6 +7,15 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-11-30 (15) — Aprovação das versões .08 e .09
+
+Usuário aprovou ("tudo certo") a `20261130.08` (operador e data da compensação
+de feriado) e a `20261130.09` (data única de compensação também na
+sincronização + aviso de datas repetidas + correção da Evania). Só
+documentação; sem deploy. Pendências do usuário: CO de 03/12 da Evania
+(feriado 12/11) e decisão dos 17 casos de data repetida (aviso no Controle de
+Feriados).
+
 ## 2026-11-30 (14) — Data única de compensação na sincronização + correção Evania
 
 Pedido: "o feriado da Evania ref 12-11 consta como já tirado em 10-09, porém no

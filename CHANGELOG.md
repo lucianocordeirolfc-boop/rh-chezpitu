@@ -1,3 +1,5 @@
+2026-11-30 (15) - Aprovacao: 20261130.08 e 20261130.09 aprovadas pelo usuario ("tudo certo")
+
 2026-11-30 (14) - Feriados: data unica de compensacao tambem na sincronizacao (20261130.09)
 - [CORRECAO] Computador com copia antiga ressuscitava data de compensacao apagada/trocada e o mesmo dia ficava compensando 2 feriados (caso Evania 10/09): agora a data informada por ultimo vence
 - [NOVO] Aviso no Controle de Feriados: "Mesma data de compensacao em 2 feriados" com funcionario, data e feriados (so aviso; correcao caso a caso)

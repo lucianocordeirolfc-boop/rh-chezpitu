@@ -11,7 +11,7 @@ Cursor: OK
 
 **Versão:** 20261130.09 (Feriados — data única de compensação também na sincronização)
 **Data:** 2026-11-30
-**Status:** ✅ Publicado em Produção (Firebase Hosting) — aguardando aprovação do usuário. `20261130.07` aprovada.
+**Status:** ✅ Publicado em Produção (Firebase Hosting) — **aprovado pelo usuário** em 2026-11-30 (`.07`, `.08` e `.09`).
 
 ## Último Deploy
 
