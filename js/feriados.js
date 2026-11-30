@@ -413,6 +413,26 @@
       .join("");
   }
 
+  // REGRA DE SEGURANÇA (2026-11-30): operador e data/hora em que a data de
+  // compensação foi informada (só aparece onde há compensação informada).
+  function formatStamp(ms) {
+    const value = Number(ms);
+    if (!Number.isFinite(value) || value <= 0) return "";
+    return new Date(value).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" });
+  }
+
+  function workedAuditNotes(item) {
+    if (!item) return { compensation: "" };
+    let compensation = "";
+    if (item.compensationAt) {
+      const verb = item.compensationAction === "removida" ? "Removida" : item.compensationAction === "alterada" ? "Alterada" : "Lançada";
+      compensation = `<small class="help-text worked-audit">${verb} por ${esc(item.compensationBy || "—")} em ${esc(formatStamp(item.compensationAt))}${item.compensationVia ? ` · ${esc(item.compensationVia)}` : ""}</small>`;
+    } else if (AppData.workedLinkCompensationDate(item)) {
+      compensation = `<small class="help-text worked-audit muted">Operador não registrado (lançamento anterior a 30/11/2026)</small>`;
+    }
+    return { compensation };
+  }
+
   function rows(lines, context = {}) {
     if (!lines.length) {
       if (context.totalHolidays === 0) {
@@ -431,6 +451,7 @@
         const progress = progressBarWidth(line);
         const progressTone = progressBarTone(line);
         const compensationDisplay = line.compensationDate ? formatDateBR(line.compensationDate) : "—";
+        const auditNotes = workedAuditNotes(line.workedItem);
         const originNote = line.workedItem?.origin
           ? `<small class="help-text">${esc(line.workedItem.origin)}</small>`
           : "";
@@ -453,7 +474,7 @@
             </div>
             <small class="progress-hint ${progressTone}">${esc(progressBarHint(line))}</small>
           </td>
-          <td>${compensationDisplay}</td>
+          <td>${compensationDisplay}${auditNotes.compensation}</td>
           <td><span class="pill ${badgeClass}">${status}</span></td>
           <td class="actions holiday-actions">
             ${line.employeeId && statusKey(line) === "compensado"
@@ -687,11 +708,13 @@
       );
     }
 
+    const previousCompensation = AppData.workedLinkCompensationDate(workedEmployee);
     workedEmployee.compensationDate = compensationDate;
     workedEmployee.scheduledCoDate = compensationDate;
     workedEmployee.linkedFromScale = false;
     workedEmployee.scaleCoDate = "";
     AppData.syncWorkedEmployeeStatus(workedEmployee, holiday.date);
+    AppData.stampWorkedCompensation(workedEmployee, previousCompensation, AppData.WORKED_VIA.feriados);
     AppData.saveState();
     return { ok: true };
   }
@@ -1329,13 +1352,19 @@
       workedEmployees.forEach((item) => {
         const prev = (existing.workedEmployees || []).find((row) => row.employeeId === item.employeeId);
         if (prev) {
+          const previousCompensation = AppData.workedLinkCompensationDate(prev);
           Object.assign(prev, item);
+          AppData.stampWorkedCompensation(prev, previousCompensation, AppData.WORKED_VIA.feriados);
         } else {
+          AppData.stampWorkedCompensation(item, "", AppData.WORKED_VIA.feriados);
           existing.workedEmployees.push(item);
         }
       });
       AppData.saveState();
     } else {
+      workedEmployees.forEach((item) => {
+        AppData.stampWorkedCompensation(item, "", AppData.WORKED_VIA.feriados);
+      });
       AppData.addHoliday({ name, date, workedEmployees });
       // 2026-11-17: feriado NOVO vale para as duas empresas (lei/CCT). A outra
       // empresa recebe só o registro do feriado, sem vínculos; os funcionários

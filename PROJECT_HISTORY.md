@@ -7,6 +7,39 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-11-30 (13) — Regra de segurança: operador e data da compensação de feriado
+
+**Aprovação:** usuário confirmou a `20261130.07` ("TUDO CERTO"). Conferido
+na produção (somente leitura): vínculos de 2027 criados — Pengold Carnaval 14,
+Sexta-feira Santa 16, Tiradentes 13 ... Ano Novo 2028 15; Chez Pitu completada.
+
+Pedido: "crie mais uma regra de segurança: todos os feriados compensados, seja
+via escala ou direto na aba Controle de Feriados, devem mostrar em Controle de
+Feriados o operador e data que foi lançada a compensação [...] objetivo
+melhorar o controle." Esclarecimento: "a regra é para quando efetivamente for
+informada uma data onde o feriado foi ou será compensado, hoje não fiz 240
+vínculos" — a 1ª versão (que registrava também a criação do vínculo, inclusive
+automático) foi descartada antes da publicação.
+
+- **Novo (data.js):** `stampWorkedCompensation` + `WORKED_VIA`; campos
+  compensationAt/By/Via/Action no vínculo, só quando o operador muda a data:
+  CO na escala (ligar/desligar via setManualScale), Controle de Feriados (data
+  na linha e modal de cadastro/vínculo, feriados.js), importação. Criar
+  vínculo e `reconcileCoCompensationLinks` não carimbam. Merge entre PCs: vale
+  o carimbo mais recente (4 campos juntos). `WORKED_VIA` no topo do arquivo
+  (loadState roda antes — TDZ). `mergeHolidayLists` e
+  `workedLinkCompensationDate` exportados.
+- **Tela:** "Lançada/Alterada/Removida por ... em ... · via" na coluna de
+  compensação; antigas: "Operador não registrado".
+- **Limite:** compensações anteriores a esta versão não têm registro — não se
+  inventa autor.
+- **Testes:** `scripts/verify-feriados-operador.mjs` 19/19 (novo, com tela no
+  Chrome; no validate); npm test 47/47; npm run validate aprovada.
+- **Arquivos:** js/data.js, js/feriados.js, css/style.css,
+  scripts/verify-feriados-operador.mjs, scripts/run-validate.mjs, CLAUDE.md,
+  PROJECT_RULES.md, CHANGELOG.md.
+- **Publicação:** pendente de autorização.
+
 ## 2026-11-30 (12) — Hotfix: sistema lento ao abrir (auto-vínculo de feriados futuros)
 
 Usuário: "sistema muito lento, impossível abrir" após a `20261130.06`.

@@ -51,6 +51,7 @@ const SUITES = [
   { name: "Feriados — vínculos retroativos", script: "scripts/verify-feriados-retroativos.mjs" },
   { name: "Feriados — auto-vínculo não nasce Vencido", script: "scripts/verify-auto-vinculo-vencido-guard.mjs" },
   { name: "Feriados — auto-vínculo dos feriados futuros", script: "scripts/verify-feriados-futuros-autovinculo.mjs" },
+  { name: "Feriados — operador e data de cada lançamento", script: "scripts/verify-feriados-operador.mjs" },
   { name: "Vínculo manual de funcionário", script: "scripts/verify-vinculo-manual.mjs" },
   { name: "Feriados — data de compensação única", script: "scripts/verify-compensacao-unica.mjs" },
   { name: "Vínculo — tombstone de exclusão", script: "scripts/verify-vinculo-tombstone.mjs" },

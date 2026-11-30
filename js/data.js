@@ -158,6 +158,14 @@
     restauracao: "Restaurou"
   };
 
+  // Por onde a data de compensação foi informada (ver stampWorkedCompensation).
+  // Declarado no topo: loadState() roda antes do meio do arquivo (TDZ).
+  const WORKED_VIA = {
+    feriados: "Controle de Feriados",
+    escala: "Escala (CO)",
+    importacao: "Importação"
+  };
+
   function currentUserEmail() {
     try {
       const g = typeof window !== "undefined" ? window : {};
@@ -3433,6 +3441,17 @@
     ) {
       merged.status = prev.status;
     }
+    // Rastreio (2026-11-30): vale o carimbo de compensação mais recente, com
+    // os 4 campos juntos (nunca mistura autores).
+    const compSrc = [prev, next]
+      .filter((side) => Number(side.compensationAt) > 0)
+      .sort((a, b) => Number(b.compensationAt) - Number(a.compensationAt))[0];
+    if (compSrc) {
+      merged.compensationAt = compSrc.compensationAt;
+      merged.compensationBy = compSrc.compensationBy || "";
+      merged.compensationVia = compSrc.compensationVia || "";
+      merged.compensationAction = compSrc.compensationAction || "";
+    }
     // Restauração pela Lixeira precisa sobreviver ao merge (vence o tombstone).
     const restoredAt = Math.max(Number(prev.restoredAt) || 0, Number(next.restoredAt) || 0);
     if (restoredAt) merged.restoredAt = restoredAt;
@@ -5626,13 +5645,35 @@
     );
   }
 
+  /**
+   * REGRA DE SEGURANÇA (2026-11-30): quem INFORMOU a data de compensação do
+   * feriado e quando. Carimba só quando um operador muda a data (lançada,
+   * trocada ou removida) — pela Escala (CO), pelo Controle de Feriados ou pela
+   * importação. Rotinas automáticas (auto-vínculo, reconciliação do CO) NÃO
+   * carimbam: não foram informadas por ninguém. Operador = e-mail logado.
+   * Compensações anteriores a esta regra ficam sem carimbo (não se inventa autor).
+   */
+  function stampWorkedCompensation(item, previousDate, via) {
+    if (!item) return false;
+    const before = String(previousDate || "").trim();
+    const after = workedLinkCompensationDate(item);
+    if (before === after) return false;
+    item.compensationAt = now();
+    item.compensationBy = currentUserEmail();
+    item.compensationVia = via || "";
+    item.compensationAction = !after ? "removida" : before ? "alterada" : "lançada";
+    return true;
+  }
+
   function applyCoLinkToWorkedItem(holiday, item, coDate) {
+    const previousCompensation = workedLinkCompensationDate(item);
     item.compensationDate = coDate;
     item.scheduledCoDate = coDate;
     item.scaleCoDate = coDate;
     item.linkedFromScale = true;
     item.linkedHolidayId = holiday.id;
     syncWorkedEmployeeStatus(item, holiday.date);
+    stampWorkedCompensation(item, previousCompensation, WORKED_VIA.escala);
     const warning = isCompensationWithinDeadline(holiday.date, coDate)
       ? ""
       : `Compensação agendada fora do prazo de ${HOLIDAY_COMPENSATION_DAYS} dias.`;
@@ -5713,12 +5754,14 @@
         // REGRA IMUTÁVEL: compensação já tirada nunca é desfeita.
         if (isWorkedLinkCompensated(item, holiday.date)) return;
 
+        const previousCompensation = workedLinkCompensationDate(item);
         item.compensationDate = "";
         item.scheduledCoDate = "";
         item.scaleCoDate = "";
         item.linkedFromScale = false;
         item.linkedHolidayId = "";
         syncWorkedEmployeeStatus(item, holiday.date);
+        stampWorkedCompensation(item, previousCompensation, WORKED_VIA.escala);
         changed = true;
       });
     });
@@ -6314,9 +6357,11 @@
       const existing = holiday.workedEmployees.find((item) => item.employeeId === employee.id);
 
       if (existing) {
+        const previousCompensation = workedLinkCompensationDate(existing);
         if (compensationDate) existing.compensationDate = compensationDate;
         if (mapped.notes) existing.note = mapped.notes;
         syncWorkedEmployeeStatus(existing, holiday.date);
+        stampWorkedCompensation(existing, previousCompensation, WORKED_VIA.importacao);
       } else {
         const item = {
           employeeId: employee.id,
@@ -6324,6 +6369,7 @@
           note: mapped.notes || ""
         };
         syncWorkedEmployeeStatus(item, holiday.date);
+        stampWorkedCompensation(item, "", WORKED_VIA.importacao);
         holiday.workedEmployees.push(item);
       }
 
@@ -6482,6 +6528,7 @@
     resolveWorkedEmployeeEntry,
     isWorkedHolidayPendingInFeriadosControl,
     reconcileCoCompensationLinks,
+    mergeHolidayLists,
     normalizeVacations,
     buildScaleCoHolidayIndex,
     finalizeIncomingState,
@@ -6491,6 +6538,8 @@
     VT_WORKED_CODES,
     runScaleIntegrations,
     syncFutureHolidayAutoLinks,
+    WORKED_VIA,
+    stampWorkedCompensation,
     addDays,
     getNextMonthFirstDay,
     resolveFixedDayForDate,
@@ -6646,6 +6695,7 @@
     extendHolidayToCompanies,
     resolveWorkedHolidayStatus,
     isWorkedLinkCompensated,
+    workedLinkCompensationDate,
     COMPENSATED_LINK_LOCKED_MESSAGE,
     syncWorkedEmployeeStatus,
     linkScaleCoToHoliday,

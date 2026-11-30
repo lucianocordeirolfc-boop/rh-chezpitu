@@ -1,3 +1,11 @@
+2026-11-30 (13) - Feriados: operador e data da compensacao (regra de seguranca)
+- [NOVO] Controle de Feriados mostra, na linha do funcionario, quem informou a data de compensacao (lancou/alterou/removeu), quando e por onde (Escala (CO), Controle de Feriados, Importacao)
+- [REGRA] Regra de seguranca fixa (CLAUDE.md / PROJECT_RULES.md); criar vinculo e rotinas automaticas nao registram operador; compensacao antiga fica "Operador nao registrado" (nada inventado)
+- [SYNC] Registro preservado no merge entre computadores e no Firebase
+- [APROVACAO] 20261130.07 aprovada pelo usuario ("TUDO CERTO")
+- Arquivos: js/data.js, js/feriados.js, css/style.css, scripts/verify-feriados-operador.mjs, scripts/run-validate.mjs, CLAUDE.md, PROJECT_RULES.md
+- verify-feriados-operador 19/19; npm test 47/47; npm run validate aprovada
+
 2026-11-30 (12) - Hotfix: sistema lento ao abrir (20261130.07)
 - [CORRECAO] Auto-vinculo de feriados futuros travava a abertura (~22 s): agora le a escala so nos dias de feriado (1,9 s, mesmo resultado) e roda 8 s depois da tela aberta, 1x por dia por computador
 - Arquivos: js/scale-rules.js, js/app.js

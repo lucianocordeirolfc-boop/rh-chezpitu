@@ -88,6 +88,35 @@ independente da 5x2).
 
 Cobertura: `scripts/verify-segunda-folga-fixa.mjs`, `scripts/verify-exportar-excel.mjs`.
 
+## Operador e data da compensação de feriado (REGRA DE SEGURANÇA desde 2026-11-30)
+
+Pedido do usuário: "todos os feriados compensados, seja via escala ou direto na
+aba Controle de Feriados, devem mostrar o operador e a data em que foi lançada
+a compensação [...] objetivo melhorar o controle". Esclarecimento: "a regra é
+para quando efetivamente for informada uma data onde o feriado foi ou será
+compensado" — criar vínculo NÃO registra operador.
+
+- **Campos no vínculo** (`workedEmployees[i]`): `compensationAt`,
+  `compensationBy` (e-mail logado; "sistema" sem login), `compensationVia`
+  ("Escala (CO)", "Controle de Feriados", "Importação") e
+  `compensationAction` ("lançada", "alterada", "removida").
+- Carimbados SÓ quando um operador muda a data de compensação
+  (`AppData.stampWorkedCompensation(item, dataAnterior, via)`): CO lançado,
+  trocado ou retirado na Escala (`applyCoLinkToWorkedItem`,
+  `unlinkScaleCoFromHoliday`, chamados por `setManualScale`); data na linha e
+  modal de cadastro/vínculo do Controle de Feriados; importação.
+- **Não carimbam:** criar vínculo (manual ou automático) e a reconciliação
+  automática do CO (`reconcileCoCompensationLinks`).
+- **Tela:** coluna de compensação do Controle de Feriados mostra
+  "Lançada/Alterada/Removida por X em dd/mm/aaaa hh:mm · via". Compensação
+  antiga sem registro: "Operador não registrado (lançamento anterior a
+  30/11/2026)".
+- **Merge entre PCs:** vale o carimbo mais recente, com os 4 campos do mesmo
+  autor (nunca mistura).
+- **Nunca** inventar autor para compensação anterior à regra.
+- Código novo que mude data de compensação por ação do operador TEM de chamar
+  `stampWorkedCompensation` e ganhar teste em `scripts/verify-feriados-operador.mjs`.
+
 ## Feriado já compensado é imutável (REGRA IMUTÁVEL desde 2026-11-30)
 
 Pedido do usuário (caso Raquel — compensações registradas que não aparecem

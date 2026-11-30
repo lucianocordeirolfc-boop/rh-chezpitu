@@ -82,6 +82,19 @@ exclusão de feriado recusam sempre; não reintroduzir botão/função/rotina de
 exclusão sem autorização explícita. Detalhamento: PROJECT_RULES.md →
 "Feriado cadastrado não se exclui".
 
+## Operador e data da compensação de feriado (REGRA DE SEGURANÇA)
+
+Quando um operador INFORMA a data em que o feriado foi ou será compensado
+(CO na Escala, data no Controle de Feriados ou importação), grava-se QUEM
+(e-mail logado), QUANDO e POR ONDE, e o Controle de Feriados mostra isso na
+linha do funcionário (lançada / alterada / removida). Criar vínculo (manual
+ou automático) e rotinas automáticas (reconciliação do CO) não registram
+operador. Fonte única: `AppData.stampWorkedCompensation`. Código novo que mude
+data de compensação por ação do operador tem de chamá-la e ganhar teste em
+`scripts/verify-feriados-operador.mjs`. Compensação antiga sem registro não
+recebe autor inventado. Detalhamento: PROJECT_RULES.md → "Operador e data da
+compensação de feriado".
+
 ## Feriado já compensado é imutável (REGRA IMUTÁVEL)
 
 Vínculo de feriado com folga compensatória JÁ TIRADA (status Compensado) nunca
