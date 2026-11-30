@@ -456,8 +456,10 @@
           <td>${compensationDisplay}</td>
           <td><span class="pill ${badgeClass}">${status}</span></td>
           <td class="actions holiday-actions">
-            ${line.employeeId ? `<input class="compact-date" type="date" data-compensation-date="${line.holiday.id}|${line.employeeId}" value="${esc(line.compensationDate)}" title="Data de compensação">` : ""}
-            ${line.employeeId ? `<button class="link-button danger" data-unlink-holiday="${line.holiday.id}|${line.employeeId}" type="button">Excluir vínculo</button>` : ""}
+            ${line.employeeId && statusKey(line) === "compensado"
+              ? `<input class="compact-date" type="date" value="${esc(line.compensationDate)}" disabled title="Feriado já compensado — regra imutável"><small class="help-text" title="${esc(AppData.COMPENSATED_LINK_LOCKED_MESSAGE)}">🔒 Compensado</small>`
+              : `${line.employeeId ? `<input class="compact-date" type="date" data-compensation-date="${line.holiday.id}|${line.employeeId}" value="${esc(line.compensationDate)}" title="Data de compensação">` : ""}
+            ${line.employeeId ? `<button class="link-button danger" data-unlink-holiday="${line.holiday.id}|${line.employeeId}" type="button">Excluir vínculo</button>` : ""}`}
           </td>
         </tr>
       `;
@@ -658,6 +660,13 @@
     const workedEmployee = AppData.resolveWorkedEmployeeEntry(data, employeeId, holiday);
     if (!workedEmployee) return { ok: true };
 
+    // REGRA IMUTÁVEL (2026-11-30): compensação já tirada não é apagada nem trocada.
+    if (AppData.isWorkedLinkCompensated?.(workedEmployee, holiday.date)) {
+      const message = AppData.COMPENSATED_LINK_LOCKED_MESSAGE;
+      window.App?.toast?.(message, "warning", 8000);
+      return { ok: false, blocked: true, message };
+    }
+
     // REGRA FIXA (2026-11-23): a mesma data não compensa dois feriados diferentes.
     if (compensationDate) {
       const conflict = AppData.findCompensationDateConflict(data, employeeId, compensationDate, {
@@ -698,6 +707,15 @@
     const item = (holiday?.workedEmployees || []).find((row) => row.employeeId === employeeId);
     if (!holiday || !item) return false;
     const employeeName = getEmployee(employeeId, data)?.name || "Funcionário não encontrado";
+    // REGRA IMUTÁVEL (2026-11-30): feriado já compensado não se exclui.
+    if (AppData.isWorkedLinkCompensated?.(item, holiday.date)) {
+      alert(
+        `${employeeName} — ${holiday.name} (${formatDateBR(holiday.date)})\n\n` +
+          `${AppData.COMPENSATED_LINK_LOCKED_MESSAGE}` +
+          (item.compensationDate ? `\nCompensado em ${formatDateBR(item.compensationDate)}.` : "")
+      );
+      return false;
+    }
     const status = AppData.resolveWorkedHolidayStatus(item, holiday.date).label || item.status || "";
     const compensation = item.compensationDate ? ` · compensação ${formatDateBR(item.compensationDate)}` : "";
     const hasHistory = Boolean(item.compensationDate || item.linkedFromScale || /compensado|agendado/i.test(status));

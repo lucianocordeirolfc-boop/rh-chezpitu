@@ -88,6 +88,36 @@ independente da 5x2).
 
 Cobertura: `scripts/verify-segunda-folga-fixa.mjs`, `scripts/verify-exportar-excel.mjs`.
 
+## Feriado já compensado é imutável (REGRA IMUTÁVEL desde 2026-11-30)
+
+Pedido do usuário (caso Raquel — compensações registradas que não aparecem
+mais): "criar uma regra para nunca apagar um feriado já compensado, regra
+imutável".
+
+**Compensado** = `AppData.isWorkedLinkCompensated(item, holidayDate)`: data de
+compensação (`compensationDate`/`scheduledCoDate`/`scaleCoDate`) até hoje, ou
+status gravado "Compensado" sem data. **Agendado** (data futura) e
+**Pendente/Vencido** continuam editáveis.
+
+Um vínculo compensado:
+- **não se exclui** — "Excluir vínculo" recusa (`removeWorkedEmployeeFromHoliday`
+  devolve `false`; a tela mostra 🔒 Compensado no lugar do botão e do campo);
+- **não tem a data apagada nem trocada** (`setCompensationDate` na tela);
+- **não perde o CO da escala** — trocar/limpar um CO passado que compensou
+  feriado, ou trocá-lo de feriado, é bloqueado com aviso
+  (`applyManualScaleEntry`); `unlinkScaleCoFromHoliday` ignora compensados;
+- **não é religado a outra data** (`linkScaleCoToHoliday`) nem sobrescrito pela
+  reconciliação da carga (`reconcileCoCompensationLinks`);
+- **não sai por tombstone** de vínculo (`applyWorkedLinkTombstones` mantém o
+  vínculo e descarta o tombstone);
+- **não é rebaixado pelo merge** com cópia de outro PC sem a compensação
+  (`mergeWorkedEmployeeItems`);
+- **impede excluir o funcionário** (janela de 24h) — só inativar.
+
+Correção de dado em produção num vínculo compensado só com autorização
+explícita do usuário, com backup, fora do fluxo normal da tela.
+Cobertura: `scripts/verify-feriado-compensado-imutavel.mjs`.
+
 ## Lixeira — nada some do sistema (REGRA FIXA)
 
 Vigente desde 2026-10-30. Origem: vínculos de feriado do Carlos Andrey (e

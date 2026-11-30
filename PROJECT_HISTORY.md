@@ -7,6 +7,73 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-11-30 (4) — Varredura da cópia da base por compensações perdidas (só leitura)
+
+Pedido: "veja a cópia da base com os feriados compensados atualizados e
+corrija no sistema". A cópia é a base atual (lida em 30/11), não uma versão
+antiga. Varridos feriados excluídos/duplicados, `holidaysWorked`, lixeira e CO
+da escala sem feriado compensado.
+- **Raquel:** nenhuma data de compensação em nenhum ponto da cópia.
+- **Lixeira:** 24 vínculos compensados excluídos. 23 foram exclusões
+  intencionais (correção autorizada de 30/10, limpeza de 21/11 por
+  compras@, regra de data única de 23/11), já têm compensação ativa ou
+  repetem data usada por outro feriado — não restaurados. Edna (Proclamação
+  da República 15/11, CO 26/09, excluído em 30/10): usuário decidiu **não
+  mexer**.
+- Nenhum dado alterado.
+
+## 2026-11-30 (3) — Correção do Fernando + REGRA IMUTÁVEL: feriado compensado não se apaga
+
+Pedido: "sim, faça a ligação do fernando. com relação a Raquel, não tenho a
+data aqui mas estava tudo registrado no sistema. Quero que crie uma regra para
+nunca apagar um feriado já compensado, regra imutável."
+
+- **Correção de dado (autorizada, "sim"):** Fernando (Chez Pitu) — CO de
+  23/08/2026 na escala religado do feriado excluído `feriado-mph9gd8l-nlr75`
+  ao Trabalhador 01/05/2026 (`feriado-mpfwworm-ai1gn`); vínculo com
+  compensationDate/scheduledCoDate/scaleCoDate = 23/08, linkedFromScale,
+  status Compensado; `escalasMeta` carimbado. Gravado só nesses 3 caminhos via
+  `firebase database:update`; backup antes (fora do repositório). Conferido na
+  base: vencidos visíveis 12 → 11.
+- **Raquel — causa provável:** Tiradentes, São Jorge e Trabalhador 2026 da
+  Chez Pitu foram excluídos INTEIROS em 07/08/2026 (antes da Lixeira; ver
+  entradas 2026-10-30 (2) e (4)). A recriação de 30/10 só devolveu
+  compensações provadas por CO na escala; as da Raquel (sem CO) se perderam e
+  a escala recriou o vínculo como "Automático" → Vencido. Mesmo quadro
+  provável para Verônica, Winicius, Jefferson e Carlos Roberto. Sem data em
+  nenhum registro (base, lixeira, tombstones, VT, Contador, snapshots locais):
+  só é possível relançar com as datas informadas pelo usuário.
+- **Regra imutável (js/data.js, js/feriados.js):** ver PROJECT_RULES.md →
+  "Feriado já compensado é imutável". Fonte única `isWorkedLinkCompensated`;
+  guardas em excluir vínculo, data de compensação, CO da escala, religação,
+  reconciliação, tombstone, merge e exclusão de funcionário.
+- **Testes:** nova suíte `verify-feriado-compensado-imutavel` (28).
+  `verify-lixeira` e `verify-compensacao-unica` ajustadas: o exemplo de
+  exclusão/troca passou a usar vínculo agendado (futuro), e cada uma ganhou a
+  checagem do bloqueio do compensado. npm test 47/47; npm run validate 44/44.
+  Lógica nova sobre cópia da base de produção (memória): mesmos 11 vencidos.
+- Publicação: pendente de autorização.
+
+## 2026-11-30 (2) — Verificação dos feriados vencidos (Raquel, Fernando) — só leitura
+
+Pedido: "vários funcionários que haviam tirado folga compensatória agora
+aparece como não tirado e vencido, caso de Raquel, Fernando".
+
+- Leitura somente da base (`firebase database:get /sistemaRH`, cópia fora do
+  repositório); nada gravado.
+- 12 vínculos vencidos visíveis (Chez Pitu: Raquel — Tiradentes, São Jorge,
+  Trabalhador; Fernando, Carlos Roberto, Jefferson — Trabalhador; Verônica —
+  Tiradentes, São Jorge, Trabalhador; Winicius — Trabalhador, Corpus Christi.
+  Pengold: Adonias (inativo) — Padroeira de Búzios).
+- **Código não é a causa:** a lógica de 5 versões (desde 23/11 até a
+  `20261130.01`) rodada sobre a mesma base dá os mesmos 12 vencidos.
+- **Dado:** esses vínculos não têm data de compensação nem CO na escala, e não
+  há rastro de compensação apagada (lixeira, tombstones, `holidaysWorked`).
+- **Achado:** CO na escala ligado a feriados que não existem mais (excluídos
+  antes da Lixeira, ~06/08/2026). Ex.: Fernando 23/08/2026 (CO lançado em
+  27/07), dentro do prazo do Trabalhador (29/08) — possível compensação dele.
+  Correção de dado só com autorização do usuário.
+
 ## 2026-11-30 (1) — Domingo adicional da 5x2 só com "Domingos alternados"
 
 Pedido: "no cadastro da Claudiana está definido como domingo de folga o 3

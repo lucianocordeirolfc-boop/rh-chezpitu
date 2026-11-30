@@ -82,6 +82,16 @@ exclusão de feriado recusam sempre; não reintroduzir botão/função/rotina de
 exclusão sem autorização explícita. Detalhamento: PROJECT_RULES.md →
 "Feriado cadastrado não se exclui".
 
+## Feriado já compensado é imutável (REGRA IMUTÁVEL)
+
+Vínculo de feriado com folga compensatória JÁ TIRADA (status Compensado) nunca
+é excluído, nunca tem a data de compensação apagada/trocada e nunca perde a
+ligação com o CO da escala — por nenhum caminho (tela, escala, sincronização,
+tombstone, rotina, exclusão de funcionário). Fonte única:
+`AppData.isWorkedLinkCompensated`. Agendado (data futura) e Pendente seguem
+editáveis. Não afrouxar sem autorização explícita. Detalhamento:
+PROJECT_RULES.md → "Feriado já compensado é imutável".
+
 ## Cargos e Salários (REGRA FIXA)
 
 Uma função = um salário (nome único por empresa). CBO já usado por outra

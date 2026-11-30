@@ -152,16 +152,26 @@ console.log("\n[2] Escala: CO em data já usada é recusado");
 // [3] -----------------------------------------------------------------------
 console.log("\n[3] Escala: trocar o feriado de um CO existente");
 {
+  // REGRA IMUTÁVEL (2026-11-30): CO PASSADO que já compensou um feriado não
+  // troca de feriado (verify-feriado-compensado-imutavel.mjs).
   const App = boot();
-  // CO de 12/06 hoje aponta Corpus; trocar para Padroeira? Padroeira usa 13/06 (LFS) — conflito não existe em 12/06.
-  // Usa feriado pendente para isolar: CO 12/06 → h-pend.
   const r = App.applyManualScaleBatch([{ employeeId: EMP, date: "2026-06-12", code: "CO", linkedHolidayId: "h-pend" }], "Pengold");
   const data = App.getCompanyData("Pengold");
-  check("sem aviso de conflito (é o próprio CO sendo trocado)", !r.warnings.some((w) => w.includes("já está cadastrada")));
-  check("feriado novo recebe 12/06", comp(data, "h-pend") === "2026-06-12");
-  check("feriado antigo (Corpus) não fica com 12/06", comp(data, "h-corpus") !== "2026-06-12");
-  const users = data.holidays.filter((h) => !h.isDeleted && (h.workedEmployees || []).some((w) => w.employeeId === EMP && w.compensationDate === "2026-06-12"));
-  check("12/06 usado por um único feriado", users.length === 1);
+  check("CO passado (12/06, compensou Corpus) não troca de feriado — aviso da regra imutável", r.warnings.some((w) => w.includes("imutável")));
+  check("Corpus continua compensado em 12/06", comp(data, "h-corpus") === "2026-06-12");
+  check("feriado pendente não recebe 12/06", comp(data, "h-pend") !== "2026-06-12");
+
+  // CO FUTURO (agendado): a troca de feriado continua valendo, sem duplicar.
+  const FUT = "2099-01-10";
+  data.holidays.push({ id: "h-extra", name: "Feriado Extra", date: "2026-11-25", workedEmployees: [{ employeeId: EMP2, compensationDate: "", status: "Pendente" }] });
+  App.applyManualScaleBatch([{ employeeId: EMP2, date: FUT, code: "CO", linkedHolidayId: "h-pend" }], "Pengold");
+  check("CO futuro ligado ao feriado pendente", comp(data, "h-pend", EMP2) === FUT);
+  const r2 = App.applyManualScaleBatch([{ employeeId: EMP2, date: FUT, code: "CO", linkedHolidayId: "h-extra" }], "Pengold");
+  check("sem aviso de conflito (é o próprio CO sendo trocado)", !r2.warnings.some((w) => w.includes("já está cadastrada")));
+  check("feriado novo recebe a data", comp(data, "h-extra", EMP2) === FUT);
+  check("feriado antigo não fica com a data", comp(data, "h-pend", EMP2) !== FUT);
+  const users = data.holidays.filter((h) => !h.isDeleted && (h.workedEmployees || []).some((w) => w.employeeId === EMP2 && w.compensationDate === FUT));
+  check("data usada por um único feriado", users.length === 1);
 }
 
 // [4] -----------------------------------------------------------------------

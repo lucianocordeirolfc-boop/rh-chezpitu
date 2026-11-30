@@ -61,7 +61,9 @@ function shiftISO(days) {
   return d.toISOString().slice(0, 10);
 }
 const HOL_DATE = shiftISO(-30);
-const CO_DATE = shiftISO(-10);
+// CO agendado (futuro): vínculo já compensado (passado) não se exclui — REGRA
+// IMUTÁVEL 2026-11-30 (scripts/verify-feriado-compensado-imutavel.mjs).
+const CO_DATE = shiftISO(10);
 const CO_KEY = `e1|${CO_DATE}`;
 
 function resetFixture() {
@@ -103,6 +105,13 @@ console.log("\n=== TESTE: Lixeira (nada some do sistema) ===\n");
 console.log("[1] Vínculo");
 {
   resetFixture();
+  const blockItem = holidayOf(CO, "hSJ").workedEmployees.find((w) => w.employeeId === "e1");
+  const savedDates = [blockItem.compensationDate, blockItem.scheduledCoDate, blockItem.scaleCoDate];
+  blockItem.compensationDate = blockItem.scheduledCoDate = blockItem.scaleCoDate = shiftISO(-10);
+  assert(AppData.removeWorkedEmployeeFromHoliday("hSJ", "e1", { company: CO }) === false &&
+    holidayOf(CO, "hSJ").workedEmployees.some((w) => w.employeeId === "e1"),
+    "vínculo já compensado (data passada) não se exclui (regra imutável)");
+  [blockItem.compensationDate, blockItem.scheduledCoDate, blockItem.scaleCoDate] = savedDates;
   AppData.removeWorkedEmployeeFromHoliday("hSJ", "e1", { company: CO });
   const h = holidayOf(CO, "hSJ");
   assert(!h.workedEmployees.some((w) => w.employeeId === "e1"), "vínculo removido da tela");
@@ -121,7 +130,7 @@ console.log("[1] Vínculo");
   const res = AppData.restoreDeletedArchiveEntry(entry.id, { recompute: false });
   assert(res.ok === true, "restauração do vínculo OK");
   const back = holidayOf(CO, "hSJ").workedEmployees.find((w) => w.employeeId === "e1");
-  assert(back && back.compensationDate === CO_DATE && back.status === "Compensado",
+  assert(back && back.compensationDate === CO_DATE && ["Compensado", "Agendado"].includes(back.status),
     "vínculo volta com compensação e status");
   assert(AppData.getCompanyData(CO).manualScale[CO_KEY]?.linkedHolidayId === "hSJ",
     "CO da escala volta a apontar para o feriado");

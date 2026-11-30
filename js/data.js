@@ -1470,6 +1470,12 @@
             legacyWorkedLinkTombstoneKey(holiday.date, holiday.name, item?.employeeId)
           );
           if (!deletedAt) return true;
+          // REGRA IMUTÁVEL: vínculo já compensado nunca sai por tombstone (ex.:
+          // tombstone de duplicado com a mesma data+nome) — o tombstone é que cai.
+          if (isWorkedLinkCompensated(item, holiday.date)) {
+            clearWorkedLinkTombstone(company, holiday.date, holiday.name, item?.employeeId, targetState);
+            return true;
+          }
           // Restaurado pela Lixeira DEPOIS da exclusão → o vínculo fica e o
           // tombstone obsoleto sai (senão outro PC o apagaria de novo).
           if ((Number(item?.restoredAt) || 0) > deletedAt) {
@@ -3346,6 +3352,15 @@
     }
     if (prev.linkedHolidayId && !next.linkedHolidayId) merged.linkedHolidayId = prev.linkedHolidayId;
     if (prev.status === "Compensado" && next.status === "Pendente") merged.status = prev.status;
+    // REGRA IMUTÁVEL: cópia de outro PC sem a compensação não rebaixa um
+    // vínculo compensado (Vencido/Pendente/vazio nunca vencem "Compensado").
+    if (
+      normalizeSearchText(prev.status).includes("compens") &&
+      !normalizeSearchText(next.status).includes("compens") &&
+      !workedLinkCompensationDate(next)
+    ) {
+      merged.status = prev.status;
+    }
     // Restauração pela Lixeira precisa sobreviver ao merge (vence o tombstone).
     const restoredAt = Math.max(Number(prev.restoredAt) || 0, Number(next.restoredAt) || 0);
     if (restoredAt) merged.restoredAt = restoredAt;
@@ -3436,6 +3451,10 @@
 
       const item = resolveWorkedEmployeeEntry(companyBlock, employeeId, holiday);
       if (!item) return;
+
+      // REGRA IMUTÁVEL: compensação já tirada em OUTRA data não é sobrescrita.
+      const currentDate = workedLinkCompensationDate(item);
+      if (currentDate && currentDate !== coDate && isWorkedLinkCompensated(item, holiday.date)) return;
 
       if (
         item.compensationDate !== coDate ||
@@ -4002,6 +4021,13 @@
       throw new Error(
         "Exclusão não permitida: o funcionário só pode ser excluído em até 24h após o cadastro. Utilize a opção Inativar."
       );
+    }
+    // REGRA IMUTÁVEL: funcionário com feriado já compensado não é excluído
+    // (a exclusão levaria junto os vínculos compensados) — só inativar.
+    if ((data.holidays || []).some((holiday) =>
+      (holiday.workedEmployees || []).some((item) => item.employeeId === id && isWorkedLinkCompensated(item, holiday.date))
+    )) {
+      throw new Error(`Exclusão não permitida: ${COMPENSATED_LINK_LOCKED_MESSAGE} Utilize a opção Inativar.`);
     }
     // Registra a auditoria ANTES de remover (precisamos do nome do funcionário).
     recordAudit("exclusao", { employeeId: id, employeeName: employee.name, company: resolved });
@@ -4882,6 +4908,8 @@
     if (!holiday) return false;
 
     const removedItem = (holiday.workedEmployees || []).find((item) => item.employeeId === employeeId);
+    // REGRA IMUTÁVEL: vínculo já compensado nunca é excluído.
+    if (removedItem && isWorkedLinkCompensated(removedItem, holiday.date)) return false;
     if (removedItem) {
       const employeeName = (data.employees || []).find((row) => row.id === employeeId)?.name || employeeId;
       archiveDeletion("vinculo", company, `${employeeName} — ${holiday.name} (${holiday.date})`, {
@@ -5099,6 +5127,37 @@
 
     if (daysLeft < 0) return { key: "vencido", label: "Vencido", daysLeft };
     return { key: "pendente", label: "Pendente", daysLeft };
+  }
+
+  // ── REGRA IMUTÁVEL (2026-11-30): feriado já compensado não se apaga ────────
+  // Pedido do usuário (caso Raquel: compensações registradas que sumiram).
+  // Vínculo com folga compensatória JÁ TIRADA (status Compensado: data de
+  // compensação até hoje, ou status gravado "Compensado") nunca é excluído,
+  // nunca tem a data apagada/trocada e nunca perde a ligação com o CO — por
+  // nenhum caminho: tela, escala, sincronização, tombstone ou rotina.
+  // Agendado (data futura) continua editável.
+  const COMPENSATED_LINK_LOCKED_MESSAGE =
+    "Feriado já compensado não pode ser excluído nem alterado (regra imutável).";
+
+  function isWorkedLinkCompensated(item, holidayDate, today = todayISO()) {
+    if (!item) return false;
+    return resolveWorkedHolidayStatus(item, holidayDate, today).key === "compensado";
+  }
+
+  function workedLinkCompensationDate(item) {
+    return String(item?.compensationDate || item?.scheduledCoDate || item?.scaleCoDate || "").trim();
+  }
+
+  /** Vínculo compensado do funcionário cuja compensação foi o CO desta data (ou null). */
+  function findCompensatedLinkOnDate(data, employeeId, date) {
+    for (const holiday of data?.holidays || []) {
+      for (const item of holiday.workedEmployees || []) {
+        if (item?.employeeId !== employeeId) continue;
+        if (workedLinkCompensationDate(item) !== date && item.scaleCoDate !== date) continue;
+        if (isWorkedLinkCompensated(item, holiday.date)) return { holiday, item };
+      }
+    }
+    return null;
   }
 
   function syncWorkedEmployeeStatus(item, holidayDate) {
@@ -5513,6 +5572,14 @@
       const holiday = (data.holidays || []).find((entry) => entry.id === preferredHolidayId);
       const item = holiday ? resolveWorkedEmployeeEntry(data, employeeId, holiday) : null;
       if (holiday && item) {
+        // REGRA IMUTÁVEL: feriado já compensado em outra data não é religado.
+        const currentDate = workedLinkCompensationDate(item);
+        if (currentDate && currentDate !== coDate && isWorkedLinkCompensated(item, holiday.date)) {
+          return {
+            linked: false,
+            message: `${COMPENSATED_LINK_LOCKED_MESSAGE} ${holiday.name} já foi compensado em ${formatDateBR(currentDate)}.`
+          };
+        }
         if (
           item.linkedFromScale &&
           item.scaleCoDate === coDate &&
@@ -5557,6 +5624,8 @@
           item.linkedFromScale &&
           (item.scaleCoDate === coDate || item.compensationDate === coDate);
         if (!matchesCo) return;
+        // REGRA IMUTÁVEL: compensação já tirada nunca é desfeita.
+        if (isWorkedLinkCompensated(item, holiday.date)) return;
 
         item.compensationDate = "";
         item.scheduledCoDate = "";
@@ -5652,6 +5721,20 @@
     const previousEntry = data.manualScale[key];
     const previousLinkedId =
       previousEntry && typeof previousEntry === "object" ? String(previousEntry.linkedHolidayId || "") : "";
+
+    // REGRA IMUTÁVEL: CO que já compensou um feriado (dia já passado) não sai
+    // da escala nem troca de feriado — apagaria a compensação registrada.
+    if (previousCode === "CO") {
+      const locked = findCompensatedLinkOnDate(data, employeeId, date);
+      const changesLink =
+        code !== "CO" || (linkedHolidayId && locked && locked.holiday.id !== linkedHolidayId);
+      if (locked && changesLink) {
+        return {
+          coWarning: `${COMPENSATED_LINK_LOCKED_MESSAGE} CO de ${formatDateBR(date)} compensa ${locked.holiday.name} (${formatDateBR(locked.holiday.date)}).`,
+          blocked: true
+        };
+      }
+    }
     if (
       previousCode === "CO" &&
       (code !== "CO" || (linkedHolidayId && previousLinkedId && previousLinkedId !== linkedHolidayId))
@@ -6471,6 +6554,8 @@
     syncAllCalendarHolidaysToCompanies,
     extendHolidayToCompanies,
     resolveWorkedHolidayStatus,
+    isWorkedLinkCompensated,
+    COMPENSATED_LINK_LOCKED_MESSAGE,
     syncWorkedEmployeeStatus,
     linkScaleCoToHoliday,
     unlinkScaleCoFromHoliday,
