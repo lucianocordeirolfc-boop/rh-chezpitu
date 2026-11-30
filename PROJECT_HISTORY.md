@@ -28,7 +28,9 @@ plano Blaze pago, vale a pena ver a implementação do backup pelo Firebase".
   npm test 47/47; npm run validate 45/45.
 - **Publicação:** autorizada ("sim"). Versão `20261130.03`, commit `abf80a6`
   + carimbo; deploy em 2026-11-30, produção conferida (botão e
-  `backup.js?v=20261130.03`). Push: pendente de autorização.
+  `backup.js?v=20261130.03`). Push autorizado e feito em 2026-11-30.
+- **Aprovação:** usuário aprovou a `20261130.03` em 2026-11-30 ("tudo certo
+  aprovado").
 
 ## 2026-11-30 (5) — Aprovação das versões 20261130.01 e .02
 

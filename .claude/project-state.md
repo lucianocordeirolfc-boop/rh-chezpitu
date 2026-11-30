@@ -12,8 +12,8 @@
 - **Branch atual:** `main` — sincronizado com `origin/main`
 - **Último commit de código:** `abf80a6` — feat(backup): botão "Backup" baixa a
   base completa em .json (+ carimbo)
-- **Status geral:** 🟢 EM PRODUÇÃO — `20261130.03` (deploy 2026-11-30), aguardando
-  aprovação; `.01` e `.02` aprovadas. Backup automático do Firebase NÃO será
+- **Status geral:** 🟢 EM PRODUÇÃO — `20261130.03`, **aprovada pelo usuário em
+  2026-11-30** (`.01` e `.02` também aprovadas). Backup automático do Firebase NÃO será
   ativado (decisão do usuário) — só o botão.
   Dado corrigido com autorização: Fernando CO 23/08 → Trabalhador. Pendente:
   datas de compensação da Raquel (perdidas em 07/08), se o usuário as obtiver.

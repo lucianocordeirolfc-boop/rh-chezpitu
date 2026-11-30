@@ -11,12 +11,13 @@ Cursor: OK
 
 **Versão:** 20261130.03 (Botão Backup — base completa em .json)
 **Data:** 2026-11-30
-**Status:** ✅ Publicado em Produção (Firebase Hosting) — aguardando aprovação do usuário (`.01` e `.02` aprovadas).
+**Status:** ✅ Publicado em Produção (Firebase Hosting) — **aprovado pelo usuário** em 2026-11-30.
 
 ## Último Deploy
 
 Data: 30/11/2026
-Versão: 20261130.03 (Firebase Hosting — chez-pitu-rh), commit `abf80a6` (+ carimbo).
+Versão: 20261130.03 (Firebase Hosting — chez-pitu-rh), commit `abf80a6` (+ carimbo),
+push em `origin/main`.
 Botão Backup no cabeçalho. Anterior: 20261130.02 (`d29c4c5`). Feriado já compensado é imutável (não se exclui nem
 muda). Anterior: 20261130.01 (`574c474`).
 Domingo adicional da 5x2 só vale com "Domingos alternados" marcado (caso
