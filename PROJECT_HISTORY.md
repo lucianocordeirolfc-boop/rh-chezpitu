@@ -41,7 +41,12 @@ e não permitir."
 - **Arquivos:** js/data.js, js/feriados.js, css/style.css,
   scripts/verify-compensacao-merge.mjs, scripts/run-validate.mjs,
   PROJECT_RULES.md, CHANGELOG.md.
-- **Publicação:** pendente de autorização.
+- **Publicação:** autorizada ("pode seguir"). Versão **`20261130.09`**, commit
+  `b3687db` (+ carimbo), Firebase Hosting, push em `origin/main`. Correção da
+  Evania aplicada DEPOIS do deploy (`database:update` de 4 caminhos, backup
+  completo antes) e conferida por leitura: escala 10/09 → Independência;
+  Independência compensado 10/09 (CO); Aniversário de Búzios sem data,
+  Pendente, "removida".
 
 ## 2026-11-30 (13) — Regra de segurança: operador e data da compensação de feriado
 
