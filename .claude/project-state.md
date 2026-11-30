@@ -16,6 +16,18 @@
   2026-11-29** (junto com `.05` e `.06`). Pendente: decidir
   compensações da Cinthia (Pengold) em dias de férias (01/07 e 03/07). Pendente do usuário: configurar Jéssica (Folga fixa Sábado + 2ª folga fixa Domingo) no Cadastro.
 
+## 🏁 Sessão 2026-11-29 encerrada (4ª vez — após a `20261129.07`)
+
+- Última tarefa concluída: `20261129.05`, `.06` e `.07` aprovadas (commits
+  `a6fafe4`, `704d9e1`, `d8b682d` + carimbos; aprovação `ec76001`). Nada de
+  código em andamento.
+- Dados corrigidos (autorizado): CO religado de Edna, Tatiane, Catherina,
+  Cristiane, Jefferson, André Elias, Hyorram.
+- Próximos passos (usuário, pela tela): Cinthia (Pengold) — compensações em
+  férias 01/07 e 03/07; confirmar Jefferson 10/06; Jéssica; coberturas dez/2026.
+- Sugestões: alerta de compensação sem CO também no Dashboard; alerta do 6º
+  dia no Dashboard; domingos alternados para todas as funcionárias.
+
 ## 🆕 2026-11-29 (12) — Alerta compensação sem CO (APROVADO, `20261129.07`, commit `d8b682d`)
 
 - Painel na Escala + seletor do CO oferece feriado já compensado no dia.

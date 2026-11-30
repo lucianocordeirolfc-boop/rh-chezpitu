@@ -7,6 +7,42 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-11-30 (1) — Domingo adicional da 5x2 só com "Domingos alternados"
+
+Pedido: "no cadastro da Claudiana está definido como domingo de folga o 3
+domingo, porém na escala também traz o 4 domingo no mês de dezembro … corrija
+para trazer 2 domingos na escala apenas quando essa marcação estiver ativada".
+
+- **Causa:** `getScaleCode` e `sundayOffWeeksForDate` somavam os domingos
+  adicionais da 5x2 (`secondFixedDayHistory[].extraSundays`, gravados pela
+  "Sugerir 2ª folga" quando o regime alternado estava marcado) mesmo com
+  "Domingos alternados" desmarcado no cadastro. Dez/2026 tem 4 domingos: 3º
+  (20/12) do cadastro + 4º (27/12) adicional a partir de 21/12.
+- **Correção (js/data.js):** `effectiveExtraSundays` — adicionais só valem
+  com o regime alternado vigente na data; sem ele, só para quem não tem
+  domingo no cadastro, no máximo 1. Histórico gravado intacto. Efeito
+  colateral correto: a semana 21–27/12 da Claudiana deixa de ter domingo de
+  folga e recebe a 2ª folga 5x2 no dia da semana do cadastro.
+- **Testes:** nova suíte `verify-domingo-extra-sem-alternado` (11; 7 falham
+  no código anterior). npm test 47/47; npm run validate 43/43.
+- **Não verificado em produção:** dado real da Claudiana não lido (Chrome
+  indisponível na sessão); causa deduzida do código.
+- Sem commit/deploy (aguarda autorização).
+
+## 2026-11-29 (13) — Encerramento da sessão
+
+Sessão encerrada a pedido do usuário. Entregue e aprovado: `20261129.05`
+(escala salva sempre — regras só alerta), `20261129.06` (2ª folga 5x2 quando
+passaria de 5 dias seguidos — Rosana 28/12) e `20261129.07` (alerta
+"Compensação de feriado sem CO" + seletor do CO). Dados corrigidos com
+autorização: CO religado de Edna, Tatiane, Catherina, Cristiane, Jefferson
+(Chez Pitu), André Elias e Hyorram (Pengold). Pendências do usuário: datas de
+compensação da Cinthia (Pengold) em férias (01/07 e 03/07, esta usada por 2
+feriados); confirmar Jefferson 10/06 (antes TR); Jéssica (Sábado + 2ª folga
+fixa Domingo); coberturas de dez/2026. Observação: o modo automático do Claude
+Code bloqueou commit/push algumas vezes — o usuário executou pelo prompt com `!`.
+Só documentação; sem deploy.
+
 ## 2026-11-29 (12) — Alerta "Compensação de feriado sem CO" + correção dos demais casos
 
 Pedido: "corrija os outros e crie o alerta".

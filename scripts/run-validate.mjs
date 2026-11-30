@@ -38,6 +38,7 @@ const SUITES = [
   { name: "Escala — folga no 6º dia (só alerta)", script: "scripts/verify-folga-sexto-dia.mjs" },
   { name: "Escala — Editar/Salvar com 5x2 (navegador)", script: "scripts/verify-escala-editar-salvar.mjs" },
   { name: "Escala — 2ª folga semanal (5x2)", script: "scripts/verify-segunda-folga.mjs" },
+  { name: "Escala — domingo adicional só com Domingos alternados", script: "scripts/verify-domingo-extra-sem-alternado.mjs" },
   { name: "Cadastro — Sugerir 2ª folga (navegador)", script: "scripts/verify-segunda-folga-ui.mjs" },
   { name: "Cadastro — folga alterada não é retroativa", script: "scripts/verify-folga-sem-retroativo.mjs" },
   { name: "Cadastro — 2ª folga fixa (2 folgas por semana)", script: "scripts/verify-segunda-folga-fixa.mjs" },

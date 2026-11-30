@@ -382,10 +382,25 @@
     return { sundayOffWeeks: next, sundayOffWeeksHistory: kept };
   }
 
+  /**
+   * Domingos ADICIONAIS da 5x2 que valem na data (REGRA 2026-11-30, pedido do
+   * usuário — caso Claudiana): 2 domingos de folga no mês só com "Domingos
+   * alternados" marcado no cadastro (vigente na data). Sem o regime, o
+   * adicional só vale para quem não tem nenhum domingo no cadastro e no máximo
+   * 1 (Lei 10.101/2000, art. 6º). O histórico gravado não é alterado.
+   */
+  function effectiveExtraSundays(employee, date, base) {
+    const extra = resolveSecondFolgaEntry(employee, date)?.extraSundays || [];
+    if (!extra.length) return [];
+    if (cadastroAlternatingForDate(employee, date)) return extra;
+    const cadastro = base || cadastroSundayWeeksForDate(employee, date);
+    return cadastro.length ? [] : extra.slice(0, 1);
+  }
+
   /** Domingos de folga do mês vigentes na data: cadastro + adicionais da 5x2. */
   function sundayOffWeeksForDate(employee, date) {
     const base = cadastroSundayWeeksForDate(employee, date);
-    const extra = resolveSecondFolgaEntry(employee, date)?.extraSundays || [];
+    const extra = effectiveExtraSundays(employee, date, base);
     return normalizeSundayList([...base, ...extra]);
   }
 
@@ -5906,7 +5921,8 @@
       const entry = resolveSecondFolgaEntry(employee, date);
       // 2ª folga no domingo vale TODO domingo (ex.: sábado fixo + domingo).
       if (entry?.day === "Domingo") return "DOM";
-      if (!fiveSundayAlternating && (entry?.extraSundays || []).includes(String(getNthSundayOfMonth(date)))) return "DOM";
+      // Adicionais só com "Domingos alternados" marcado (ou 1 para quem não tem domingo).
+      if (!fiveSundayAlternating && entry && effectiveExtraSundays(employee, date).includes(String(getNthSundayOfMonth(date)))) return "DOM";
     }
 
     const fixedDayForDate = resolveFixedDayForDate(employee, date);

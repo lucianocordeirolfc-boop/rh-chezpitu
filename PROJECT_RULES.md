@@ -513,6 +513,14 @@ Pedido do usuário: "quando o mês tem 5 domingos serão 3 domingos alternados".
 - Semana do domingo trabalhado (2º/4º em mês de 5) recebe a 2ª folga da 5x2.
 - Sugestão 5x2: em mês de 5 domingos todo o regime alternado converge para
   1º/3º/5º — o domingo pode passar de 2 de folga no setor (só aviso).
+- **2 domingos no mês só com "Domingos alternados" marcado (desde
+  2026-11-30, caso Claudiana).** Os domingos adicionais da 5x2
+  (`secondFixedDayHistory[].extraSundays`) só valem com o regime alternado
+  vigente na data (`cadastroAlternatingForDate`). Sem o regime, valem só para
+  quem não tem domingo no cadastro, e no máximo 1 (`effectiveExtraSundays`,
+  usada por `getScaleCode` e `sundayOffWeeksForDate`). O histórico gravado
+  não é alterado — remarcar o regime volta a aplicá-los. Cobertura:
+  `scripts/verify-domingo-extra-sem-alternado.mjs`.
 
 ## Escala — alerta "Compensação de feriado sem CO" (desde 2026-11-29)
 
