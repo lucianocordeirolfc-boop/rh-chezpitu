@@ -124,6 +124,15 @@ Exclusões vão para a **Lixeira** da tela e podem ser restauradas.
 depois do **Salvar escala**. Férias e ausências registradas pelos quadros da
 escala continuam sendo gravadas na hora (são cadastros de Férias/Ausências).
 
+### Observações da escala impressa
+
+Abaixo da grade fica o campo **Observações da escala impressa**. O texto é
+salvo automaticamente para aquela **empresa e mês** (até 400 caracteres, com
+contador) e sai no quadro **OBSERVAÇÕES** da folha ao clicar em **Imprimir**.
+Também pode ser editado na **Prévia**. Não mexe em nenhuma marcação da escala e
+não depende de **Editar/Salvar escala**. Textos longos saem com letra menor
+para caber inteiros na folha (que continua em 1 página).
+
 ### Regra da escala 5x2 (EC 141/2026)
 - A partir da semana de **21/12/2026** (primeira semana completa depois de
   16/12/2026), cada funcionário precisa de **2 folgas por semana**

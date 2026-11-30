@@ -29,7 +29,9 @@
     printSector: "",
     printMonthYear: "",
     printIssueDate: AppData.todayISO(),
-    printNotes: "",
+    // Observação em digitação ainda não gravada ({ company, yearMonth, text }).
+    // A observação gravada fica em AppData (empresa + mês) — ver currentScaleNote.
+    notesBuffer: null,
     // Edição da escala (2026-11-17): a grade fica somente-leitura até clicar em
     // "Editar escala". As alterações ficam num RASCUNHO (não gravado) e só vão
     // para a base no "Salvar escala" — e só se a regra 5x2 estiver cumprida
@@ -663,6 +665,82 @@
     `;
   }
 
+  // ── Observações da escala impressa ─────────────────────────────────────────
+  // Texto livre por empresa + mês, gravado em AppData (companies[x].scaleNotes)
+  // e sincronizado. Sai no campo OBSERVAÇÕES da folha impressa. Não altera
+  // nenhuma marcação da escala.
+  function currentScaleNote() {
+    const company = getViewCompany();
+    const buf = scaleState.notesBuffer;
+    if (buf && buf.company === company && buf.yearMonth === scaleState.yearMonth) return buf.text;
+    return AppData.getScaleNote?.(company, scaleState.yearMonth) || "";
+  }
+
+  let notesSaveTimer = null;
+  // A caixa OBSERVAÇÕES da folha tem altura fixa (a escala cabe em 1 página).
+  // Limite de caracteres + redução automática da fonte na impressão garantem
+  // que o texto apareça inteiro.
+  const SCALE_NOTES_MAX = 400;
+
+  function scaleNotesCounter(text) {
+    return `${String(text || "").length}/${SCALE_NOTES_MAX}`;
+  }
+
+  /** Reduz a fonte da caixa de observações da folha até o texto caber (mín. 5,5pt). */
+  function fitPrintNotes(root) {
+    const box = root?.querySelector(".scale-print-notes-print");
+    if (!box || !box.textContent.trim()) return;
+    let size = 8.5;
+    box.style.fontSize = `${size}pt`;
+    while (box.scrollHeight > box.clientHeight + 1 && size > 5.5) {
+      size -= 0.5;
+      box.style.fontSize = `${size}pt`;
+    }
+  }
+
+  function flushScaleNotes() {
+    window.clearTimeout(notesSaveTimer);
+    notesSaveTimer = null;
+    const buf = scaleState.notesBuffer;
+    if (!buf) return;
+    scaleState.notesBuffer = null;
+    AppData.saveScaleNote?.(buf.company, buf.yearMonth, buf.text);
+  }
+
+  function renderScaleNotesEditor() {
+    return `
+      <section class="scale-notes-editor no-print">
+        <label for="scaleNotesMain"><strong>Observações da escala impressa</strong>
+          <small class="help-text">— saem no campo OBSERVAÇÕES da impressão deste mês; salvas automaticamente.</small>
+        </label>
+        <textarea id="scaleNotesMain" class="scale-notes-input" data-scale-notes rows="3" maxlength="${SCALE_NOTES_MAX}" placeholder="Ex.: troca de folga combinada, cobertura de férias, avisos para a equipe…">${esc(currentScaleNote())}</textarea>
+        <small class="help-text scale-notes-counter" data-scale-notes-counter>${scaleNotesCounter(currentScaleNote())}</small>
+      </section>
+    `;
+  }
+
+  function bindScaleNotes(container) {
+    const fields = [...container.querySelectorAll("[data-scale-notes]")];
+    fields.forEach((field) => {
+      field.addEventListener("input", () => {
+        scaleState.notesBuffer = { company: getViewCompany(), yearMonth: scaleState.yearMonth, text: field.value };
+        fields.forEach((other) => {
+          if (other !== field) other.value = field.value;
+        });
+        container.querySelectorAll(".scale-print-notes-print").forEach((el) => {
+          el.textContent = field.value || "";
+        });
+        container.querySelectorAll("[data-scale-notes-counter]").forEach((el) => {
+          el.textContent = scaleNotesCounter(field.value);
+        });
+        window.clearTimeout(notesSaveTimer);
+        notesSaveTimer = window.setTimeout(flushScaleNotes, 800);
+      });
+      field.addEventListener("change", flushScaleNotes);
+      field.addEventListener("blur", flushScaleNotes);
+    });
+  }
+
   function renderStats(employees, days, data, coverageAlertCount) {
     const stats = getScaleStats(employees, days, data);
     const alertChip =
@@ -900,8 +978,8 @@
             <section class="scale-print-footer">
               <div class="scale-print-observations">
                 <h3>OBSERVAÇÕES</h3>
-                <textarea class="scale-print-field no-print" data-print-field="printNotes" rows="5" placeholder="Digite observações antes da impressão">${esc(scaleState.printNotes)}</textarea>
-                <div class="scale-print-notes-print">${esc(scaleState.printNotes)}</div>
+                <textarea class="scale-print-field no-print" data-scale-notes rows="5" maxlength="${SCALE_NOTES_MAX}" placeholder="Digite observações antes da impressão (salvas automaticamente para este mês)">${esc(currentScaleNote())}</textarea>
+                <div class="scale-print-notes-print">${esc(currentScaleNote())}</div>
               </div>
 
               <div class="scale-print-signature scale-print-signature-simple">
@@ -1253,9 +1331,8 @@
         parts.length === 3 ? `Emissão: ${parts[2]}/${parts[1]}/${parts[0]}` : "Emissão: —";
     }
 
-    const notesField = container.querySelector('[data-print-field="printNotes"]');
     const notesPrint = container.querySelector(".scale-print-notes-print");
-    if (notesField && notesPrint) notesPrint.textContent = notesField.value || "";
+    if (notesPrint) notesPrint.textContent = currentScaleNote();
   }
 
   // Auto-fit: garante que a escala caiba em UMA única página A4 paisagem
@@ -1335,6 +1412,7 @@
   }
 
   function printScale(container) {
+    flushScaleNotes();
     syncPrintStaticFields(container);
 
     const source = container?.querySelector(".scale-print-area");
@@ -1358,6 +1436,7 @@
 
     // Calcula o fator de auto-fit ANTES de marcar o body para impressão.
     applyPrintFitScale(printContainer);
+    fitPrintNotes(printContainer);
 
     document.body.classList.add("printing-scale");
 
@@ -1406,16 +1485,13 @@
 
   function bindPrintFields(container) {
     container.querySelectorAll(".scale-print-field").forEach((field) => {
+      if (!field.dataset.printField) return; // observações: ver bindScaleNotes
       field.addEventListener("input", () => {
         scaleState[field.dataset.printField] = field.value;
         if (field.dataset.printField === "printIssueDate") {
           container.querySelectorAll('[data-print-field="printIssueDate"]').forEach((dateField) => {
             if (dateField !== field) dateField.value = field.value;
           });
-        }
-        if (field.dataset.printField === "printNotes") {
-          const notesPrint = container.querySelector(".scale-print-notes-print");
-          if (notesPrint) notesPrint.textContent = field.value || "";
         }
         if (field.dataset.printField === "printMonthYear") {
           const monthDisplay = container.querySelector(".scale-print-month-display");
@@ -1896,6 +1972,7 @@
     });
 
     bindPrintFields(container);
+    bindScaleNotes(container);
   }
 
   function render(container, currentMonth = scaleState.yearMonth) {
@@ -1958,6 +2035,7 @@
             <div class="legend legend-compact">${renderLegend()}</div>
           </details>
           ${renderScaleTable(data, employees, days, alertLookups, violationsByEmployee)}
+          ${renderScaleNotesEditor()}
         </article>
         ${renderPrintArea(data, employees, days)}
       `;
@@ -1995,6 +2073,11 @@
     syncRefreshTimer = window.setTimeout(() => {
       if (renderLock) {
         pendingRender = true;
+        return;
+      }
+      // Digitando a observação: não redesenha agora (perderia o foco/cursor).
+      if (document.activeElement?.matches?.("[data-scale-notes]")) {
+        softRefreshFromSync();
         return;
       }
       const nextCompany = AppData.getPrimaryPageCompany("escala");

@@ -1,3 +1,10 @@
+2026-11-30 (8) - Escala: observacoes da escala impressa pelo sistema (nao publicado)
+- [NOVO] Campo "Observacoes da escala impressa" abaixo da grade (e na Previa): salvo automaticamente por empresa + mes, sai no quadro OBSERVACOES da folha
+- [AJUSTE] Ate 400 caracteres com contador; na impressao a fonte da caixa diminui ate o texto caber inteiro (folha segue em 1 pagina)
+- [SYNC] companies[x].scaleNotes { "aaaa-mm": { text, updatedAt } }, no Firebase aninhado em ferias/{empresa}/__scaleNotes (sem no novo de topo, mesmo padrao do __rh); merge newer-wins por mes; base antiga carrega sem o campo
+- Arquivos: js/data.js, js/firebase-sync.js, js/escala.js, css/style.css, js/manual.js, MANUAL_USUARIO.md, scripts/verify-escala-observacoes.mjs, scripts/run-validate.mjs
+- verify-escala-observacoes 46/46; npm test 47/47; npm run validate 46/46
+
 2026-11-30 (6) - Botao Backup: base completa em .json (20261130.03)
 - [NOVO] Botao "Backup" no cabecalho baixa /sistemaRH inteiro do Firebase (somente leitura); offline usa a copia local com aviso
 - [MANUAL] Secao 10.1 "Backup da base"

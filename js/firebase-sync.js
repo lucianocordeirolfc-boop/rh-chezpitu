@@ -232,7 +232,10 @@ if (window.firebase && firebase.apps.length) {
         absences: block.absences || [],
         // Cargos e Salários + Quadro de Vagas trafegam ANINHADOS aqui (nó por
         // empresa já permitido pelas regras do RTDB) — sem nó novo de topo.
-        __rh: rhBlockToFirebase(block)
+        __rh: rhBlockToFirebase(block),
+        // Observações da escala impressa ({ "aaaa-mm": { text, updatedAt } }),
+        // aninhadas pelo mesmo motivo do __rh.
+        __scaleNotes: block.scaleNotes || {}
       };
       feriados[company] = block.holidays || [];
       vtDescontos[company] = state.valeTransporte?.deductionDays?.[company] || {};
@@ -341,6 +344,7 @@ if (window.firebase && firebase.apps.length) {
         absences,
         holidays: data.feriados?.[company] || [],
         contadorLancamentos: data.contadorLancamentos?.[company] || {},
+        scaleNotes: (feriasBlock && !Array.isArray(feriasBlock) && feriasBlock.__scaleNotes) || {},
         ...Object.fromEntries(RH_COLLECTIONS.map((col) => [col, rh[col] || []]))
       };
     });

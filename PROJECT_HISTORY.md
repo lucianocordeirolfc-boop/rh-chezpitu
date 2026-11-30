@@ -7,6 +7,34 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-11-30 (8) — Escala: observações da escala impressa escritas pelo sistema
+
+Pedido: "na escala de folga, versão impressa tem campo observações. Crie como
+escrever neste campo, via sistema, hoje somente na versão impressa é possível
+escrever a mão alguma observação."
+
+- **Causa:** a Prévia já tinha um campo de texto, mas só em memória
+  (`scaleState.printNotes`): sumia ao recarregar/trocar de mês, não era
+  sincronizado e não aparecia na tela principal (quem clica direto em
+  Imprimir nunca o via).
+- **Solução:** campo **Observações da escala impressa** abaixo da grade e na
+  Prévia (os dois espelhados). Gravação automática (0,8 s após digitar, ao sair
+  do campo e antes de imprimir) em `companies[empresa].scaleNotes["aaaa-mm"] =
+  { text, updatedAt }` via `AppData.saveScaleNote` / `getScaleNote`. Não toca
+  em `manualScale` nem exige Editar/Salvar escala.
+- **Sincronização:** aninhado em `ferias/{empresa}/__scaleNotes` (mesmo padrão
+  do `__rh`: sem nó novo de topo, não depende de regra nova do RTDB); `mergeScaleNotes` = união por mês, newer-wins; limpar grava `""` com
+  carimbo (a limpeza propaga). Base/PC antigo sem o campo não apaga nada.
+- **Folha impressa:** caixa OBSERVAÇÕES tem altura fixa (1 página). Medido:
+  600 caracteres eram cortados. Limite de 400 caracteres com contador +
+  `fitPrintNotes` reduz a fonte (8,5 → mín. 5,5pt) até caber.
+- **Sync ao vivo durante a digitação:** `softRefreshFromSync` adia o
+  redesenho enquanto o campo está em foco (não perde cursor/texto).
+- **Testes:** nova suíte `verify-escala-observacoes` (46: dados, isolamento,
+  persistência, payload/round-trip/merge, base antiga + Chrome headless com a
+  tela real). npm test 47/47; npm run validate 46/46.
+- **Publicação:** aguardando autorização (sem commit/deploy).
+
 ## 2026-11-30 (7) — Encerramento da sessão
 
 Sessão encerrada a pedido do usuário. Entregue e aprovado: `20261130.01`,

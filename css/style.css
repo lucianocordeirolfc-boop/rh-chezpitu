@@ -2007,6 +2007,41 @@ td.code-dom { background: #fff7e6; color: #b45309; }
   font-weight: 700;
 }
 
+/* Observações da escala impressa (tela da escala, abaixo da grade). */
+.scale-notes-editor {
+  display: grid;
+  gap: 6px;
+  margin-top: 12px;
+  font-size: 0.85rem;
+  color: var(--sea-700);
+}
+
+.scale-notes-editor .help-text {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.scale-notes-input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  line-height: 1.4;
+  resize: vertical;
+}
+
+.scale-notes-counter {
+  justify-self: end;
+}
+
+.scale-notes-input:focus {
+  outline: 2px solid var(--sea-200);
+  border-color: var(--sea-500);
+}
+
 .legend-compact {
   display: flex;
   flex-wrap: wrap;

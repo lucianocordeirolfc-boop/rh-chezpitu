@@ -861,6 +861,8 @@
       manualScale: {},
       manualScaleMeta: {},
       contadorLancamentos: {},
+      // Observações da Escala de Folga impressa, por mês: { "aaaa-mm": { text, updatedAt } }.
+      scaleNotes: {},
       cargos: [],
       comissoes: [],
       vagas: [],
@@ -2519,6 +2521,7 @@
           localCo.contadorLancamentos || {},
           remoteCo.contadorLancamentos || {}
         ),
+        scaleNotes: mergeScaleNotes(localCo.scaleNotes, remoteCo.scaleNotes),
         // Cargos e Salários / Quadro de Vagas: união por id, newer-wins.
         ...Object.fromEntries(
           RH_COLLECTIONS.map((col) => [col, mergeRecordsById(localCo[col] || [], remoteCo[col] || [])])
@@ -2980,6 +2983,8 @@
       block.manualScaleMeta && typeof block.manualScaleMeta === "object" ? block.manualScaleMeta : {};
     block.contadorLancamentos =
       block.contadorLancamentos && typeof block.contadorLancamentos === "object" ? block.contadorLancamentos : {};
+    block.scaleNotes =
+      block.scaleNotes && typeof block.scaleNotes === "object" && !Array.isArray(block.scaleNotes) ? block.scaleNotes : {};
     RH_COLLECTIONS.forEach((col) => {
       block[col] = Array.isArray(block[col]) ? block[col].filter((row) => row && row.id) : [];
     });
@@ -3318,6 +3323,42 @@
     (localList || []).forEach(upsert);
     (remoteList || []).forEach(upsert);
     return [...map.values()].sort((a, b) => a.date.localeCompare(b.date));
+  }
+
+  /**
+   * Observações da escala impressa: { "aaaa-mm": { text, updatedAt } }.
+   * União dos meses dos dois lados; no mesmo mês vence o updatedAt maior
+   * (newer-wins); empate/legado mantém o local. Texto apagado é gravado como
+   * "" com carimbo — assim a limpeza também propaga, sem remover a chave.
+   */
+  function mergeScaleNotes(localMap, remoteMap) {
+    const local = localMap && typeof localMap === "object" ? localMap : {};
+    const remote = remoteMap && typeof remoteMap === "object" ? remoteMap : {};
+    const merged = {};
+    new Set([...Object.keys(local), ...Object.keys(remote)]).forEach((ym) => {
+      const picked = pickNewerRecord(local[ym], remote[ym]);
+      if (picked && typeof picked === "object") merged[ym] = picked;
+    });
+    return merged;
+  }
+
+  function getScaleNote(company, yearMonth) {
+    const block = state?.companies?.[company];
+    const entry = block?.scaleNotes?.[yearMonth];
+    return entry && typeof entry.text === "string" ? entry.text : "";
+  }
+
+  /** Grava a observação da escala impressa (empresa + mês). Não toca em nada mais. */
+  function saveScaleNote(company, yearMonth, text, options = {}) {
+    const block = state?.companies?.[company];
+    if (!block || !/^\d{4}-\d{2}$/.test(String(yearMonth || ""))) return false;
+    const value = String(text ?? "");
+    if (!block.scaleNotes || typeof block.scaleNotes !== "object") block.scaleNotes = {};
+    const current = block.scaleNotes[yearMonth];
+    if ((current?.text ?? "") === value && (current || value === "")) return false;
+    block.scaleNotes[yearMonth] = { text: value, updatedAt: now() };
+    if (options.save !== false) saveState();
+    return true;
   }
 
   function mergeLancamentosMaps(localMap, remoteMap) {
@@ -6537,6 +6578,9 @@
     getVtSelectedYearMonth,
     setVtSelectedYearMonth,
     getEscalaSelectedYearMonth,
+    getScaleNote,
+    saveScaleNote,
+    mergeScaleNotes,
     setEscalaSelectedYearMonth,
     normalizeCurrencyInput,
     saveDiscountValue,
