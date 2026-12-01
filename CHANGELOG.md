@@ -1,3 +1,5 @@
+2026-12-01 (17) - Aprovacao: 20261201.07 aprovada pelo usuario ("esta aprovado o processo seletivo")
+
 2026-12-01 (15) - Quadro de Vagas: fases do processo seletivo (20261201.07)
 - [NOVO] Cada vaga registra a data de: divulgada, realizacao de entrevistas, candidato selecionado (com nome), encaminhado para ASO e registro na contabilidade
 - [NOVO] Linha do tempo no cartao da vaga, Painel RH por fase e coluna "Fase do processo" no relatorio PDF

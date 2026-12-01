@@ -39,7 +39,7 @@
   Anteriores `.05`–`.07` aprovadas em 2026-11-29. Pendente: decidir
   compensações da Cinthia (Pengold) em dias de férias (01/07 e 03/07). Pendente do usuário: configurar Jéssica (Folga fixa Sábado + 2ª folga fixa Domingo) no Cadastro.
 
-## ▶ 2026-12-01 — `20261201.07` em produção — aguardando aprovação: Quadro de Vagas com fases do processo seletivo
+## ▶ 2026-12-01 — `20261201.07` em produção — **aprovada pelo usuário em 2026-12-01**: Quadro de Vagas com fases do processo seletivo
 
 - Commit `91bd8ed` (+ carimbo), deploy e push. `VAGA_PHASES`/`vagaPhaseProgress` (rh-catalog.js), linha do tempo no cartão, Painel e PDF. Ver PROJECT_HISTORY 2026-12-01 (15).
 
