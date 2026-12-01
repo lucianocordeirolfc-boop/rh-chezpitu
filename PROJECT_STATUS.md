@@ -9,14 +9,17 @@ Cursor: OK
 
 ## Status Geral
 
-**Versão:** 20261201.03 (Escala — contador "Folgas: X de 9" na linha; .02: Contador — folga trabalhada FT; .01: Escala — Termo Aditivo CCT 2026/2027)
+**Versão:** 20261201.04 (Escala — "Automático" não volta na sincronização; .03: Escala — contador "Folgas: X de 9" na linha; .02: Contador — folga trabalhada FT; .01: Escala — Termo Aditivo CCT 2026/2027)
 **Data:** 2026-12-01
-**Status:** ✅ Publicado em Produção (Firebase Hosting) — **aprovado pelo usuário** em 2026-12-01 (`20261201.01`, `.02` e `.03`).
+**Status:** ✅ Publicado em Produção (Firebase Hosting) — `20261201.04` aguardando aprovação; `.01`, `.02` e `.03` aprovadas em 2026-12-01.
 
 ## Último Deploy
 
 Data: 01/12/2026
-Versão: 20261201.03 (Firebase Hosting — chez-pitu-rh), commit `9064193` (+ carimbo),
+Versão: 20261201.04 (Firebase Hosting — chez-pitu-rh), commit `c89bae2` (+ carimbo),
+push em `origin/main`. Escala: dia devolvido ao "Automático" não volta mais na
+sincronização (marca de exclusão) — caso André Justo 22/12.
+Anterior: 20261201.03 (Firebase Hosting — chez-pitu-rh), commit `9064193` (+ carimbo),
 push em `origin/main`. Escala mostra "Folgas: X de 9" na linha de cada
 funcionário nos meses do Termo Aditivo (só exibição).
 Anterior: 20261201.02 (Firebase Hosting — chez-pitu-rh), commit `058b0d2` (+ carimbo),

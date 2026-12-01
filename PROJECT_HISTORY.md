@@ -45,7 +45,9 @@ empresas."
   jan: 3 com 8 de 9 (Aliciane, Ana Paula, Gabriel); mar: 2 (Cleyton, Hyorram).
   Fevereiro ok nas duas. Compensação sem CO: 0. Regras aplicadas pelo mesmo
   código nas 2 empresas (postos de cobertura só existem na Chez Pitu).
-- **Publicação:** pendente de autorização.
+- **Publicação:** autorizada ("publique apenas essa correção, faça commit,
+  deploy e push"). Versão **`20261201.04`**, commit `c89bae2` (+ carimbo),
+  Firebase Hosting, push em `origin/main`. Aguardando aprovação do usuário.
 
 ## 2026-12-01 (6) — Encerramento da sessão
 

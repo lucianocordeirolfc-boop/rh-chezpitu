@@ -8,7 +8,7 @@
 ## Identificação
 
 - **Projeto:** RH Chez Pitu — Sistema de Gestão de Pessoal (SPA web)
-- **Versão atual:** `20261201.03` (exibida como `v2026.12.01.03`) — fonte: `js/version.js`
+- **Versão atual:** `20261201.04` (exibida como `v2026.12.01.04`) — fonte: `js/version.js`
 - **Branch atual:** `main` — sincronizado com `origin/main`
 - **Último commit de código:** `9064193` — feat(escala): contador "Folgas: X de 9"
   na linha do funcionário (+ carimbo) — **`20261201.03` em produção, aprovada pelo
@@ -39,9 +39,9 @@
   Anteriores `.05`–`.07` aprovadas em 2026-11-29. Pendente: decidir
   compensações da Cinthia (Pengold) em dias de férias (01/07 e 03/07). Pendente do usuário: configurar Jéssica (Folga fixa Sábado + 2ª folga fixa Domingo) no Cadastro.
 
-## ▶ Em andamento 2026-12-01 — correção "folga retirada voltava" (André Justo 22/12)
+## ▶ 2026-12-01 — `20261201.04` em produção (aguardando aprovação): "folga retirada voltava" (André Justo 22/12)
 
-- Implementado e testado, **publicação pendente de autorização**: marca de
+- Commit `c89bae2` (+ carimbo), deploy e push feitos: marca de
   exclusão na escala manual (`stampMapMeta` markDeletion + `mergeTimestampedMap`
   deletions) em js/data.js; teste `scripts/verify-escala-automatico-sync.mjs`
   (no validate). Ver PROJECT_HISTORY 2026-12-01 (7).
