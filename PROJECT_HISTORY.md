@@ -7,6 +7,33 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-12-01 (10) — Escala: linha das datas sempre visível + diagnóstico Mariana
+
+Pedido: "a mariana, mesmo tendo definido em cadastro a folga às sexta-feira,
+não mostra na escala nos dias 18 e 26 dezembro. Melhore a linha da data de
+forma que fique sempre visível ao rolar a escala ou tela do sistema para
+baixo [...] até chegar à última linha da escala, depois some."
+
+- **Mariana (Pengold) — diagnóstico (produção, só leitura; nada alterado):**
+  a Sexta foi gravada na **"2ª folga semanal (5x2)"** (`secondFixedDayHistory`
+  `{Sexta, from 2026-12-21}`), não na **"2ª folga fixa"** (`fixedDay2` vazio).
+  Pela regra vigente a 2ª folga 5x2 só vale a partir de 21/12/2026
+  (`SECOND_FOLGA_START`) e só nas semanas SEM domingo de folga do cadastro;
+  ela folga o 4º domingo (27/12). Resultado: 18/12 (antes de 21/12) e 25/12
+  (semana com DOM 27/12) sem FOLGA; 01/01/2027 já sai FOLGA. Simulação de
+  dezembro com o código atual: F 07, 14, 21, 28 + DOM 27 + CO 04. Não é
+  defeito de código — decisão pendente do usuário (usar "2ª folga fixa" no
+  cadastro, que vale da data em que salvar, ou lançar manualmente na grade).
+- **Linha das datas (js/escala.js, css/style.css):** `bindStickyScaleHeader`
+  desloca o cabeçalho (`--scale-head-shift`, translateY) para ficar colado no
+  topo da área visível ao rolar a página (`.app-content`); limitado pela
+  última linha da escala (sai junto com ela). A rolagem interna da caixa
+  continua com o `sticky` de antes. Impressão: `transform: none`. Só visual.
+- **Testes:** novo `scripts/verify-escala-cabecalho-fixo.mjs` (15, navegador,
+  no validate). `npm test` 47/47; `npm run validate` 55/55. Captura conferida.
+- **Dados:** nenhum dado alterado.
+- **Publicação:** pendente de autorização.
+
 ## 2026-12-01 (9) — Encerramento da sessão (2ª)
 
 Sessão encerrada a pedido do usuário. Entregue e aprovado: `20261201.04`

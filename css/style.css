@@ -2080,6 +2080,22 @@ td.code-dom { background: #fff7e6; color: #b45309; }
   font-size: 0.68rem;
 }
 
+/* Cabeçalho de datas acompanha a rolagem da página (js/escala.js →
+   bindStickyScaleHeader). Some junto com a última linha da escala. */
+.scale-table-compact thead th {
+  transform: translateY(var(--scale-head-shift, 0px));
+}
+
+.scale-table-compact.scale-head-floating thead tr:first-child th {
+  box-shadow: 0 3px 6px rgba(7, 26, 56, 0.14);
+}
+
+@media print {
+  .scale-table-compact thead th {
+    transform: none !important;
+  }
+}
+
 .scale-table-compact .employee-sticky {
   min-width: 150px;
   width: 150px;

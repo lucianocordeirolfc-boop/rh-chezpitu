@@ -2107,6 +2107,7 @@
       `;
 
       bindEvents(container, employees, days, data);
+      bindStickyScaleHeader(container);
       if (SCALE_DEBUG) scaleLog("render done", (performance.now() - t0).toFixed(0) + "ms", employees.length, "func.");
     } catch (error) {
       console.error("[Escala] Falha ao renderizar:", error);
@@ -2124,6 +2125,55 @@
         window.requestAnimationFrame(() => render(container, scaleState.yearMonth));
       }
     }
+  }
+
+  // ── Cabeçalho de datas sempre visível (2026-12-01) ─────────────────────
+  // O cabeçalho já é `sticky` dentro da caixa da escala (rolagem interna).
+  // Ao rolar a PÁGINA (.app-content), a caixa inteira sobe e o cabeçalho
+  // sumiria; aqui ele é deslocado (translateY) para ficar colado no topo da
+  // área visível enquanto houver linha da escala embaixo dele, e sai junto com
+  // a última linha. Só visual — não toca em dados. Impressão usa outra tabela.
+  let stickyHeadScroller = null;
+  let stickyHeadFrame = 0;
+
+  function computeStickyHeadShift(viewTop, wrapTop, wrapBottom, lastRowBottom, headHeight) {
+    const shift = viewTop - wrapTop;
+    if (!(shift > 0)) return 0;
+    const limit = Math.min(wrapBottom, lastRowBottom) - wrapTop - headHeight;
+    return Math.max(0, Math.min(shift, limit));
+  }
+
+  function updateStickyScaleHeader() {
+    stickyHeadFrame = 0;
+    const wrap = document.querySelector("#escala .scale-wrap-compact");
+    const table = wrap?.querySelector("table.scale-table-compact");
+    const thead = table?.tHead;
+    if (!wrap || !thead) return;
+    const scroller = document.querySelector(".app-content");
+    const viewTop = scroller ? scroller.getBoundingClientRect().top : 0;
+    const wrapRect = wrap.getBoundingClientRect();
+    const rows = table.tBodies[0]?.rows;
+    const lastRow = rows && rows.length ? rows[rows.length - 1] : null;
+    const lastRowBottom = lastRow ? lastRow.getBoundingClientRect().bottom : wrapRect.top;
+    const shift = computeStickyHeadShift(viewTop, wrapRect.top, wrapRect.bottom, lastRowBottom, thead.offsetHeight);
+    table.style.setProperty("--scale-head-shift", `${Math.round(shift)}px`);
+    table.classList.toggle("scale-head-floating", shift > 0);
+  }
+
+  function scheduleStickyScaleHeader() {
+    if (!stickyHeadFrame) stickyHeadFrame = window.requestAnimationFrame(updateStickyScaleHeader);
+  }
+
+  function bindStickyScaleHeader(container) {
+    const scroller = document.querySelector(".app-content");
+    if (scroller && stickyHeadScroller !== scroller) {
+      scroller.addEventListener("scroll", scheduleStickyScaleHeader, { passive: true });
+      window.addEventListener("resize", scheduleStickyScaleHeader, { passive: true });
+      stickyHeadScroller = scroller;
+    }
+    const wrap = container.querySelector(".scale-wrap-compact");
+    if (wrap) wrap.addEventListener("scroll", scheduleStickyScaleHeader, { passive: true });
+    scheduleStickyScaleHeader();
   }
 
   function softRefreshFromSync() {
@@ -2167,6 +2217,7 @@
     getViewCompany,
     isEditing: () => scaleState.editing,
     hasUnsavedChanges: () => scaleState.editing && hasDraftChanges(),
-    discardEdit: () => discardDraft()
+    discardEdit: () => discardDraft(),
+    computeStickyHeadShift
   };
 })();
