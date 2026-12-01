@@ -691,7 +691,7 @@
   function fitPrintNotes(root) {
     const box = root?.querySelector(".scale-print-notes-print");
     if (!box || !box.textContent.trim()) return;
-    let size = 8.5;
+    let size = 7.5; // 8,5pt até 2026-12-01 (rodapé compacto)
     box.style.fontSize = `${size}pt`;
     while (box.scrollHeight > box.clientHeight + 1 && size > 5.5) {
       size -= 0.5;
@@ -1013,14 +1013,6 @@
                 <span><i class="print-swatch code-nr">NR</i> Noite Recepção</span>
                 <span><i class="print-swatch code-atestado">AT</i> Atestado</span>
                 <span><i class="print-swatch code-falta">FALTA</i> Falta</span>
-              </div>
-
-              <div class="scale-print-instructions">
-                <strong>Instruções</strong>
-                <span>Dias em branco = dia trabalhado normal.</span>
-                <span>Preencher a escala utilizando os códigos da legenda.</span>
-                <span>Domingos em vermelho e feriados em âmbar (cabeçalho e faixa no topo do dia).</span>
-                <span>Imprimir em A4 horizontal para melhor leitura.</span>
               </div>
             </section>
           </section>
@@ -1438,6 +1430,25 @@
   // Efeito: nome 26mm e coluna de dia ~8,9mm em QUALQUER quadro e nas duas
   // empresas. Só a altura das linhas e o corpo da fonte acompanham o fator —
   // que é o que de fato precisa ceder para caber na folha.
+  function stretchPrintRows(area, scale, maxH, MM) {
+    area.style.removeProperty("--scale-print-row-h");
+    if (scale < 1) return;
+    const rows = [...area.querySelectorAll(".scale-print-table tbody tr:not(.sector-row-print)")];
+    if (!rows.length) return;
+    const spare = maxH - area.scrollHeight;
+    if (spare <= 2) return;
+    const tallest = Math.max(...rows.map((tr) => tr.getBoundingClientRect().height));
+    let target = Math.min(9 * MM, tallest + spare / rows.length);
+    // Ponto fixo curto: a altura real pode passar do alvo (bordas/arredondamento).
+    for (let round = 0; round < 4 && target > tallest; round += 1) {
+      area.style.setProperty("--scale-print-row-h", `${target.toFixed(2)}px`);
+      const over = area.scrollHeight - maxH;
+      if (over <= 0) return;
+      target -= over / rows.length + 0.5;
+    }
+    area.style.removeProperty("--scale-print-row-h");
+  }
+
   function applyPrintFitScale(printContainer) {
     const area = printContainer?.querySelector(".scale-print-area");
     if (!area) return;
@@ -1482,6 +1493,11 @@
     area.style.setProperty("--scale-print-fit", String(scale));
     contentH = area.scrollHeight;
     if (contentH > 0 && contentH * scale > maxH) scale = maxH / contentH;
+
+    // Sobrou altura (quadro pequeno, fator 1): as linhas dos funcionários
+    // crescem para usar a folha na vertical (2026-12-01), até 9mm cada. Mesmo
+    // quadro → mesma altura nas duas empresas.
+    stretchPrintRows(area, scale, maxH, MM);
 
     // Restaura o estado original (a escala é aplicada via CSS var, só na impressão).
     area.style.height = prev.height;

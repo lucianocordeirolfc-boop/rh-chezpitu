@@ -634,7 +634,7 @@ sai com colunas de larguras diferentes.
 
 **3. As duas empresas têm a MESMA geometria impressa.**
 Chez Pitu e Pengold só podem diferir em **cor** (cabeçalho da tabela, faixa de
-setor, título, nome legal). Coluna de nomes (34mm desde 2026-12-01; nome
+setor, título, nome legal). Coluna de nomes (40mm desde 2026-12-01; nome
 completo, até 2 linhas, nunca cortado; "Folgas: X de N" abaixo no termo
 aditivo), coluna de dia, corpo de
 fonte, altura de linha e fator de auto-fit têm de ser idênticos para o mesmo

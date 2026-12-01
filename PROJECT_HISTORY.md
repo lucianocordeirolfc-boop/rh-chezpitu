@@ -7,6 +7,38 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-12-01 (17) — Aprovação da versão .07
+
+Usuário aprovou ("esta aprovado o processo seletivo") a `20261201.07`
+(Quadro de Vagas: fases do processo seletivo). Registrado junto da publicação
+da (16).
+
+## 2026-12-01 (16) — Escala impressa: nome maior e folha mais alta
+
+Pedido: "a versão impressa da escala, agora aparece as folgas, porém o nome
+ficou muito pequeno, estude aumentar o layout na vertical, diminuindo o
+espaço superior e inferior. Remova os campos instruções, os campos legendas
+podem ser menores."
+
+- **js/escala.js:** quadro "Instruções" removido da folha; `stretchPrintRows`
+  — com fator 1 e sobra de altura, as linhas dos funcionários crescem
+  (`--scale-print-row-h`, máx. 9mm) para usar a folha na vertical (mesmo
+  quadro → mesma altura nas 2 empresas); `fitPrintNotes` começa em 7,5pt.
+- **css/escala-print.css (só folha/prévia):** coluna de nomes 34 → 40mm
+  (dia ~8,4mm); nome 5,4 → 6,6pt, horário 5,3pt, "Folgas" 5,5pt; cabeçalho
+  compacto (logo 24×8mm, título 12,5pt, margens 1mm); observações/assinatura
+  compactas; legenda numa faixa só (5,6pt, amostras menores).
+- **Resultado (dez/2026, cópia de leitura em memória):** fator de auto-fit
+  0,88 → 0,91 (Chez Pitu) e 0,89 → 0,93 (Pengold) mesmo com letra maior; nome
+  impresso ≈ 4,7pt → ≈ 6,1pt efetivos (+28%); 1 página, 0 nomes cortados,
+  observações inteiras.
+- **Testes:** `verify-escala-folgas-mes.mjs` +7 (folha real: sem Instruções,
+  nome ≥ 6,5pt, linhas esticadas ≤ 9mm, 1 página) = 26;
+  `verify-escala-observacoes.mjs` (400 caracteres cabem) ok;
+  `verify-print-escala.mjs` 128. `npm test` 47/47; `npm run validate` 55/55.
+- **Dados:** nenhum dado alterado.
+- **Publicação:** pendente de autorização.
+
 ## 2026-12-01 (15) — Quadro de Vagas: fases do processo seletivo
 
 Pedido: "em quadro de vagas, crie controles por fase do processo seletivo:

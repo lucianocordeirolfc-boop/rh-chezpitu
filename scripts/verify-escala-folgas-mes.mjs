@@ -44,6 +44,7 @@ fs.writeFileSync(
   htmlPath,
   `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <link rel="stylesheet" href="${fileUrl("css/style.css")}">
+<link rel="stylesheet" href="${fileUrl("css/escala-print.css")}">
 </head><body>
 <div id="toastContainer"></div>
 <section id="escala"></section>
@@ -169,6 +170,40 @@ try {
   assert(Object.values(b).every((x) => x === null), "Abr/2027: sem contador mensal (volta a 5x2 semanal)");
   assert((await page.evaluate(() => document.querySelectorAll(".scale-print-area .print-emp-rest").length)) === 0, "Abr/2027: impressão sem linha de folgas");
   assert((await page.evaluate(() => document.querySelectorAll(".scale-5x2-flag").length)) > 0, "Abr/2027: marca 'falta folga (5x2)' semanal continua");
+
+  console.log("[3b] Folha impressa (código real): sem Instruções, nome maior, linhas usam a folha");
+  await page.evaluate(() => {
+    // Mede a folha no instante da impressão (depois ela é removida).
+    window.print = () => {
+      const c = document.getElementById("scalePrintContainer");
+      const area = c.querySelector(".scale-print-area");
+      const rows = [...c.querySelectorAll(".scale-print-table tbody tr:not(.sector-row-print)")];
+      const MM = 96 / 25.4;
+      const fit = parseFloat(area.style.getPropertyValue("--scale-print-fit")) || 1;
+      const name = c.querySelector("th.print-employee-name");
+      window.__sheet = {
+        instructions: c.querySelectorAll(".scale-print-instructions").length,
+        legend: c.querySelectorAll(".scale-print-legend .print-swatch").length,
+        namePt: (parseFloat(getComputedStyle(name).fontSize) * 72) / 96,
+        rowMM: rows[0].getBoundingClientRect().height / MM,
+        usedMM: (area.scrollHeight * fit) / MM,
+        rowVar: area.style.getPropertyValue("--scale-print-row-h"),
+        rest: c.querySelectorAll(".print-emp-rest").length
+      };
+    };
+    if (window.EscalaModule.isEditing()) window.EscalaModule.discardEdit();
+    window.__render("2027-01");
+  });
+  await page.evaluate(() => document.querySelector("#printScale").click());
+  await page.waitForFunction(() => window.__sheet, { timeout: 5000 });
+  const sheet = await page.evaluate(() => window.__sheet);
+  assert(sheet, "Imprimir monta a folha");
+  assert(sheet && sheet.instructions === 0 && sheet.legend >= 10, "Folha sem o quadro 'Instruções'; legenda mantida");
+  assert(sheet && sheet.namePt >= 6.5, `Nome do funcionário maior na folha (${sheet?.namePt.toFixed(2)} pt)`);
+  assert(sheet && sheet.rest === 4, "Folha traz 'Folgas: X de N' dos 4 funcionários");
+  assert(sheet && sheet.rowVar && sheet.rowMM > 8, `Quadro pequeno: linhas esticadas para usar a folha (${sheet?.rowMM.toFixed(1)} mm, ${sheet?.rowVar})`);
+  assert(sheet && sheet.rowMM <= 9.3, "Linha esticada respeita o máximo de 9 mm");
+  assert(sheet && sheet.usedMM <= 210, `Folha cabe em 1 página A4 (${sheet?.usedMM.toFixed(1)} mm de 210)`);
 
   console.log("[4] Integridade");
   assert((await page.evaluate(() => window.__snapshot())) === before, "Escala gravada intacta");
