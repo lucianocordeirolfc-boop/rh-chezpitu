@@ -39,7 +39,7 @@
   Anteriores `.05`–`.07` aprovadas em 2026-11-29. Pendente: decidir
   compensações da Cinthia (Pengold) em dias de férias (01/07 e 03/07). Pendente do usuário: configurar Jéssica (Folga fixa Sábado + 2ª folga fixa Domingo) no Cadastro.
 
-## ▶ 2026-12-01 — `20261201.05` em produção — aguardando aprovação: linha das datas sempre visível
+## ▶ 2026-12-01 — `20261201.05` em produção — **aprovada pelo usuário em 2026-12-01**: linha das datas sempre visível
 
 - Commit `9996224` (+ carimbo), deploy e push. `bindStickyScaleHeader` em js/escala.js + css; teste `scripts/verify-escala-cabecalho-fixo.mjs`. Ver PROJECT_HISTORY 2026-12-01 (10).
 - Mariana (Pengold): cadastro correto (5x2); 18/12 antes de 21/12 e 25/12 semana com DOM 27 — usuário lança manualmente se quiser. Nenhum dado alterado.

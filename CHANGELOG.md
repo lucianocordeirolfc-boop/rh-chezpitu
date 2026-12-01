@@ -1,3 +1,5 @@
+2026-12-01 (11) - Aprovacao: 20261201.05 aprovada pelo usuario ("tudo certo, aprovado")
+
 2026-12-01 (10) - Escala: linha das datas sempre visivel (20261201.05)
 - [VISUAL] Ao rolar a pagina ou a escala, a linha das datas fica no topo ate a ultima linha da escala e depois sai junto
 - [TESTE] scripts/verify-escala-cabecalho-fixo.mjs
