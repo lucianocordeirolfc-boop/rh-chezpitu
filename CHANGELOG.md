@@ -1,3 +1,5 @@
+2026-12-01 (20) - Aprovacao: 20261201.09 aprovada pelo usuario ("tudo aprovado")
+
 2026-12-01 (19) - Quadro de Vagas: tipo Fixo / Temporario no cartao (20261201.09)
 - [NOVO] Etiqueta do tipo ao lado da prioridade e do status (CLT (fixo) = Fixo; Temporario), vagas existentes e futuras
 - [REGRA] Tipo de contrato obrigatorio no formulario da vaga

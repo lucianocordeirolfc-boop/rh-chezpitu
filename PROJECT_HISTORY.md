@@ -7,6 +7,11 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-12-01 (20) — Aprovação da versão .09
+
+Usuário aprovou ("tudo aprovado") a `20261201.09` (Quadro de Vagas: tipo
+Fixo / Temporário ao lado do status). Só documentação; sem deploy.
+
 ## 2026-12-01 (19) — Quadro de Vagas: tipo Fixo / Temporário no cartão
 
 Pedido: "ao lado de cada vaga onde aparece urgente, aberta, colocar o tipo se
