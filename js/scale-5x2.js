@@ -16,6 +16,30 @@
  *    dias do mês anterior — assim nenhuma semana fica sem avaliação nem é
  *    cobrada duas vezes.
  *
+ * FLEXIBILIZAÇÃO — Termo Aditivo à CCT 2026/2027 (MR010594/2026, vinculado à
+ * CCT RJ 001750/2026), cláusulas 6ª e 7ª — desde 2026-12-01, pedido do usuário:
+ *  - Vigência do termo: 01/12/2026 a 31/03/2027 (FLEX_START / FLEX_END).
+ *  - Cl. 6ª, I: nos meses da vigência a regra deixa de ser "2 folgas por
+ *    semana" e passa a ser o TOTAL DO MÊS-CALENDÁRIO: 9 folgas (meses de 30/31
+ *    dias) e 8 (fevereiro). Cobrada a partir de jan/2027, 1º mês inteiro no
+ *    regime de 2 folgas (o regime só começa em 16/12/2026 — dezembro/2026 é
+ *    misto e fica só com o limite de dias seguidos).
+ *  - Cl. 6ª, II: no máximo 6 dias consecutivos de trabalho (folga até o 7º).
+ *  - Cl. 6ª, III: folga não passa para o mês seguinte — cada mês conta só as
+ *    próprias folgas.
+ *  - Cl. 7ª: na Alta Temporada (16/12/2026 a 31/03/2027) 1 folga por semana
+ *    pode ser convertida em pagamento (Súmula 146/TST): código "FP". O dia é
+ *    TRABALHADO (não interrompe a sequência de dias seguidos), mas conta no
+ *    total de folgas do mês — no máximo 1 FP por semana (seg→dom). Fora da
+ *    Alta Temporada, ou a 2ª FP da semana, não conta.
+ *  - Dispensas proporcionais: dias de FÉRIAS/ATESTADO/LICENÇA/SUSPENSÃO e dias
+ *    fora do vínculo reduzem o mínimo na proporção dos dias elegíveis
+ *    (arredondado para baixo).
+ *  - Fora da vigência do termo (a partir de abr/2027, salvo prorrogação em
+ *    FLEX_END) volta a regra semanal acima e o limite de 5 dias seguidos.
+ *  - Cl. 6ª, IV / 7ª, §3º (Termo de Concordância assinado) é controle
+ *    documental — o sistema não registra.
+ *
  * Módulo puro (sem DOM): recebe uma função getCode(employee, isoDate) para que a
  * tela valide o RASCUNHO da edição antes de gravar.
  */
@@ -24,6 +48,35 @@
   const REQUIRED_REST_DAYS = 2;
   const REST_CODES = new Set(["FOLGA", "DOM"]);
   const EXEMPT_CODES = new Set(["FÉRIAS", "ATESTADO", "LICENÇA", "SUSPENSÃO"]);
+
+  // Termo Aditivo à CCT 2026/2027 — cláusulas 6ª e 7ª.
+  const FLEX_START = "2026-12-01";
+  const FLEX_END = "2027-03-31";
+  const FLEX_MONTHLY_FROM = "2027-01";
+  const PAID_FOLGA_CODE = "FP";
+  const HIGH_SEASON_START = "2026-12-16";
+  const HIGH_SEASON_END = "2027-03-31";
+
+  /** Mínimo de folgas do mês-calendário (cl. 6ª, I): 9 em meses de 30/31 dias, 8 em fevereiro. */
+  function monthlyRestRequired(yearMonth) {
+    const [year, month] = String(yearMonth).split("-").map(Number);
+    const days = new Date(Date.UTC(year, month, 0)).getUTCDate();
+    return days >= 30 ? 9 : 8;
+  }
+
+  /** Mês dentro da vigência do termo aditivo (regra mensal no lugar da semanal). */
+  function isFlexMonth(yearMonth) {
+    const ym = String(yearMonth || "").slice(0, 7);
+    return ym >= FLEX_START.slice(0, 7) && ym <= FLEX_END.slice(0, 7);
+  }
+
+  function isFlexDate(iso) {
+    return iso >= FLEX_START && iso <= FLEX_END;
+  }
+
+  function isHighSeason(iso) {
+    return iso >= HIGH_SEASON_START && iso <= HIGH_SEASON_END;
+  }
 
   function parseISO(iso) {
     const [y, m, d] = String(iso).split("-").map(Number);
@@ -56,8 +109,14 @@
     return Array.from({ length: 7 }, (_, index) => addDays(monday, index));
   }
 
-  /** Semanas (segundas-feiras) avaliadas no mês: as que terminam no mês. */
+  /**
+   * Semanas (segundas-feiras) avaliadas no mês pela regra SEMANAL: as que
+   * terminam no mês. Nos meses da flexibilização (termo aditivo) não há
+   * semanas — vale o total mensal; semanas que começam dentro da vigência do
+   * termo também ficam fora (já contadas no total mensal).
+   */
   function enforcedWeeksForMonth(yearMonth) {
+    if (isFlexMonth(yearMonth)) return [];
     const first = firstEnforcedMonday();
     const [year, month] = String(yearMonth).split("-").map(Number);
     const lastDay = new Date(Date.UTC(year, month, 0)).getUTCDate();
@@ -66,13 +125,19 @@
       const iso = `${yearMonth}-${String(day).padStart(2, "0")}`;
       if (parseISO(iso).getUTCDay() !== 0) continue; // só domingos
       const monday = addDays(iso, -6);
-      if (monday >= first) weeks.push(monday);
+      if (monday >= first && !isFlexDate(monday)) weeks.push(monday);
     }
     return weeks;
   }
 
+  /** Mês cobrado pelo total mensal do termo aditivo (cl. 6ª, I)? */
+  function isMonthlyEnforced(yearMonth) {
+    const ym = String(yearMonth || "").slice(0, 7);
+    return isFlexMonth(ym) && ym >= FLEX_MONTHLY_FROM;
+  }
+
   function isMonthEnforced(yearMonth) {
-    return enforcedWeeksForMonth(yearMonth).length > 0;
+    return isMonthlyEnforced(yearMonth) || enforcedWeeksForMonth(yearMonth).length > 0;
   }
 
   function employeeCoversWholeWeek(employee, monday) {
@@ -114,9 +179,10 @@
    *   weekStart, weekEnd, restDays, missing, message }] }.
    */
   function validateMonth(options = {}) {
+    if (isFlexMonth(options.yearMonth)) return validateFlexMonth(options);
     const weeks = enforcedWeeksForMonth(options.yearMonth);
     const violations = [];
-    if (!weeks.length) return { enforced: false, weeks, violations };
+    if (!weeks.length) return { enforced: false, mode: "weekly", weeks, violations };
     const getCode = options.getCode;
     const isApplicable = options.isApplicable || (() => true);
 
@@ -138,7 +204,99 @@
       });
     });
 
-    return { enforced: true, weeks, violations };
+    return { enforced: true, mode: "weekly", weeks, violations };
+  }
+
+  function monthDays(yearMonth) {
+    const [year, month] = String(yearMonth).split("-").map(Number);
+    const last = new Date(Date.UTC(year, month, 0)).getUTCDate();
+    return Array.from({ length: last }, (_, index) => `${yearMonth}-${String(index + 1).padStart(2, "0")}`);
+  }
+
+  /**
+   * FP (folga paga, cl. 7ª) conta como folga do mês? Só na Alta Temporada e
+   * só a 1ª FP da semana (seg→dom), olhando também dias do mês vizinho.
+   */
+  function paidFolgaCounts(employee, date, getCode) {
+    if (!isHighSeason(date)) return false;
+    for (let day = mondayOf(date); day < date; day = addDays(day, 1)) {
+      if (String(getCode(employee, day) ?? "").trim() === PAID_FOLGA_CODE && isHighSeason(day)) return false;
+    }
+    return true;
+  }
+
+  /**
+   * Avalia o mês de um funcionário pelo termo aditivo (cl. 6ª, I e 7ª).
+   * Retorna { exempt, reason, base, required, eligibleDays, restDays,
+   *   paidFolgas, ignoredPaidFolgas: [iso], missing }.
+   */
+  function evaluateFlexMonth(employee, yearMonth, getCode) {
+    const days = monthDays(yearMonth);
+    const base = monthlyRestRequired(yearMonth);
+    let eligibleDays = 0;
+    let restDays = 0;
+    let paidFolgas = 0;
+    const ignoredPaidFolgas = [];
+    days.forEach((date) => {
+      const code = String(getCode(employee, date) ?? "").trim();
+      if (isOutsideEmployment(employee, date) || EXEMPT_CODES.has(code)) return;
+      eligibleDays += 1;
+      if (REST_CODES.has(code)) restDays += 1;
+      else if (code === PAID_FOLGA_CODE) {
+        if (paidFolgaCounts(employee, date, getCode)) paidFolgas += 1;
+        else ignoredPaidFolgas.push(date);
+      }
+    });
+    if (!eligibleDays) {
+      return { exempt: true, reason: "mês sem dia elegível", base, required: 0, eligibleDays, restDays, paidFolgas, ignoredPaidFolgas, missing: 0 };
+    }
+    const required = eligibleDays === days.length ? base : Math.floor((base * eligibleDays) / days.length);
+    const missing = Math.max(0, required - restDays - paidFolgas);
+    return { exempt: false, reason: "", base, required, eligibleDays, restDays, paidFolgas, ignoredPaidFolgas, missing };
+  }
+
+  function monthLabel(yearMonth) {
+    const [year, month] = String(yearMonth).split("-");
+    return `${month}/${year}`;
+  }
+
+  function describeFlexViolation(name, yearMonth, result) {
+    const total = result.restDays + result.paidFolgas;
+    const falta = result.missing === 1 ? "falta 1 folga" : `faltam ${result.missing} folgas`;
+    const pagas = result.paidFolgas ? ` (${result.paidFolgas} paga(s) — FP)` : "";
+    const proporcional = result.required !== result.base ? ` (proporcional a ${result.eligibleDays} dia(s) elegível(is))` : "";
+    return `${name}: ${falta} no mês ${monthLabel(yearMonth)} — tem ${total}${pagas} de ${result.required}${proporcional}.`;
+  }
+
+  /** Validação mensal (termo aditivo). Mesmo formato de validateMonth. */
+  function validateFlexMonth(options = {}) {
+    const yearMonth = String(options.yearMonth || "").slice(0, 7);
+    const violations = [];
+    const enforced = isMonthlyEnforced(yearMonth);
+    const required = monthlyRestRequired(yearMonth);
+    if (!enforced) return { enforced: false, mode: "monthly", required, weeks: [], violations };
+    const getCode = options.getCode;
+    const isApplicable = options.isApplicable || (() => true);
+    const days = monthDays(yearMonth);
+    (options.employees || []).forEach((employee) => {
+      if (!isApplicable(employee)) return;
+      const result = evaluateFlexMonth(employee, yearMonth, getCode);
+      if (result.exempt || !result.missing) return;
+      const name = employee.name || employee.id;
+      violations.push({
+        employeeId: employee.id,
+        employeeName: name,
+        yearMonth,
+        weekStart: days[0],
+        weekEnd: days[days.length - 1],
+        restDays: result.restDays,
+        paidFolgas: result.paidFolgas,
+        required: result.required,
+        missing: result.missing,
+        message: describeFlexViolation(name, yearMonth, result)
+      });
+    });
+    return { enforced: true, mode: "monthly", required, weeks: [], violations };
   }
 
   function formatBR(iso) {
@@ -401,8 +559,18 @@
   //  - Lê os dias do mês anterior (sequência que atravessa a virada do mês).
   //  - Cobrada a partir da 1ª semana da 5x2 (21/12/2026). SÓ ALERTA — não
   //    impede salvar (decisão do usuário em 2026-11-29).
-  const MAX_CONSECUTIVE_WORK_DAYS = 5;
+  //  - Desde 2026-12-01 (termo aditivo, cl. 6ª, II e 7ª): na vigência do termo
+  //    o limite é 6 dias seguidos (folga até o 7º dia). FP (folga paga) é dia
+  //    trabalhado e não interrompe a sequência. Fora da vigência: 5.
+  const DEFAULT_MAX_CONSECUTIVE_WORK_DAYS = 5;
+  const FLEX_MAX_CONSECUTIVE_WORK_DAYS = 6;
+  const MAX_CONSECUTIVE_WORK_DAYS = FLEX_MAX_CONSECUTIVE_WORK_DAYS;
   const CONSECUTIVE_LOOKBACK_DAYS = 31;
+
+  /** Limite de dias seguidos sem folga vigente na data. */
+  function maxConsecutiveFor(date) {
+    return isFlexDate(date) ? FLEX_MAX_CONSECUTIVE_WORK_DAYS : DEFAULT_MAX_CONSECUTIVE_WORK_DAYS;
+  }
 
   function isOutsideEmployment(employee, date) {
     const admission = String(employee?.admissionDate || "").slice(0, 10);
@@ -435,9 +603,11 @@
       let runStart = "";
       let runLength = 0;
       let flagged = false;
+      let flaggedLimit = 0;
       const close = (lastDay) => {
         if (flagged) {
-          const sixthDay = addDays(runStart, MAX_CONSECUTIVE_WORK_DAYS);
+          // Dia em que a folga deveria ter caído (6º ou 7º, conforme o limite).
+          const sixthDay = addDays(runStart, flaggedLimit);
           const name = employee.name || employee.id;
           alerts.push({
             employeeId: employee.id,
@@ -445,13 +615,16 @@
             start: runStart,
             end: lastDay,
             length: runLength,
+            limit: flaggedLimit,
             sixthDay,
-            message: `${name}: ${runLength} dias seguidos sem folga (${formatBR(runStart)} a ${formatBR(lastDay)}) — a folga deveria cair no 6º dia (${formatBR(sixthDay)}).`
+            restDueDay: sixthDay,
+            message: `${name}: ${runLength} dias seguidos sem folga (${formatBR(runStart)} a ${formatBR(lastDay)}) — a folga deveria cair no ${flaggedLimit + 1}º dia (${formatBR(sixthDay)}).`
           });
         }
         runStart = "";
         runLength = 0;
         flagged = false;
+        flaggedLimit = 0;
       };
       for (let date = scanFrom; date <= monthEnd; date = addDays(date, 1)) {
         const code = String(options.getCode(employee, date) ?? "").trim();
@@ -461,7 +634,13 @@
         }
         if (!runLength) runStart = date;
         runLength += 1;
-        if (runLength > MAX_CONSECUTIVE_WORK_DAYS && date >= evalFrom) flagged = true;
+        if (!flagged && date >= evalFrom) {
+          const limit = maxConsecutiveFor(date);
+          if (runLength > limit) {
+            flagged = true;
+            flaggedLimit = limit;
+          }
+        }
       }
       if (runLength) close(monthEnd);
     });
@@ -470,7 +649,23 @@
 
   const api = {
     MAX_CONSECUTIVE_WORK_DAYS,
+    DEFAULT_MAX_CONSECUTIVE_WORK_DAYS,
+    FLEX_MAX_CONSECUTIVE_WORK_DAYS,
+    maxConsecutiveFor,
     consecutiveWorkAlerts,
+    FLEX_START,
+    FLEX_END,
+    FLEX_MONTHLY_FROM,
+    PAID_FOLGA_CODE,
+    HIGH_SEASON_START,
+    HIGH_SEASON_END,
+    monthlyRestRequired,
+    isFlexMonth,
+    isFlexDate,
+    isHighSeason,
+    isMonthlyEnforced,
+    evaluateFlexMonth,
+    validateFlexMonth,
     MAX_OFF_PER_DAY,
     suggestSecondFolgas,
     sectorDayOverload,

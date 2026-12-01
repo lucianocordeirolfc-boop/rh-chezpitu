@@ -79,22 +79,35 @@ const CO = "Chez Pitu";
 console.log("\n=== TESTE: Escala 5x2 (EC 141/2026) ===\n");
 
 // ── 1. Calendário da regra ──────────────────────────────────────────────────
+// Desde 2026-12-01 (Termo Aditivo à CCT 2026/2027, cl. 6ª): de dez/2026 a
+// mar/2027 a regra é o TOTAL MENSAL (scripts/verify-termo-aditivo-folgas.mjs);
+// a 5x2 semanal vale fora da vigência do termo e é testada aqui em 2037/2038
+// (mesmo calendário de 2026/2027).
 assert(Scale5x2.RULE_START === "2026-12-16", "Vigência 16/12/2026");
 assert(Scale5x2.firstEnforcedMonday() === "2026-12-21", "Primeira semana cobrada: 21/12/2026 (1ª semana completa)");
 assert(Scale5x2.enforcedWeeksForMonth("2026-11").length === 0, "Novembro/2026 não é cobrado");
+assert(Scale5x2.enforcedWeeksForMonth("2026-12").length === 0, "Dezembro/2026: sem semanas (termo aditivo — regra mensal)");
+assert(Scale5x2.enforcedWeeksForMonth("2027-03").length === 0, "Março/2027: sem semanas (termo aditivo — regra mensal)");
 assert(
-  Scale5x2.enforcedWeeksForMonth("2026-12").join() === "2026-12-21",
-  "Dezembro/2026: só a semana de 21 a 27/12 (a de 14 a 20/12 começa antes da vigência)"
+  Scale5x2.enforcedWeeksForMonth("2027-04").join() === "2027-04-05,2027-04-12,2027-04-19",
+  "Abril/2027: volta a 5x2 semanal; semana 29/03–04/04 fica no total mensal de março"
 );
 assert(
-  Scale5x2.enforcedWeeksForMonth("2027-01").join() === "2026-12-28,2027-01-04,2027-01-11,2027-01-18,2027-01-25",
-  "Janeiro/2027: semanas que terminam em janeiro (inclui 28/12 a 03/01)"
+  Scale5x2.enforcedWeeksForMonth("2038-01").join() === "2037-12-28,2038-01-04,2038-01-11,2038-01-18,2038-01-25",
+  "Fora do termo: semanas que terminam no mês (inclui 28/12 a 03/01)"
 );
 assert(Scale5x2.mondayOf("2026-12-27") === "2026-12-21", "Domingo pertence à semana iniciada na segunda anterior");
 
-// ── 2. Validação ────────────────────────────────────────────────────────────
-function codesFor(map) {
-  return (employee, date) => (map[employee.id] || {})[date] || "";
+// ── 2. Validação (regra semanal, fora do termo aditivo) ─────────────────────
+function codesFor(map, weekStart, weekEnd) {
+  // Fora da semana testada: folga seg e ter (semanas cumpridas).
+  return (employee, date) => {
+    if (date < weekStart || date > weekEnd) {
+      const wd = new Date(`${date}T12:00:00Z`).getUTCDay();
+      return wd === 1 || wd === 2 ? "FOLGA" : "";
+    }
+    return (map[employee.id] || {})[date] || "";
+  };
 }
 const ativo = (id, name, extra = {}) => ({ id, name, status: "Ativo", admissionDate: "2020-01-01", ...extra });
 {
@@ -103,48 +116,54 @@ const ativo = (id, name, extra = {}) => ({ id, name, status: "Ativo", admissionD
     ativo("b", "Bia Duas Folgas"),
     ativo("c", "Caio CO"),
     ativo("d", "Dani Férias"),
-    ativo("e", "Edu Admitido", { admissionDate: "2026-12-23" }),
-    { id: "f", name: "Fábio Desligado", status: "Inativo", deactivatedAt: "2026-12-24" },
+    ativo("e", "Edu Admitido", { admissionDate: "2037-12-23" }),
+    { id: "f", name: "Fábio Desligado", status: "Inativo", deactivatedAt: "2037-12-24" },
     ativo("g", "Gabi Dom+Folga")
   ];
   const codes = {
-    a: { "2026-12-22": "FOLGA" },
-    b: { "2026-12-22": "FOLGA", "2026-12-23": "FOLGA" },
-    c: { "2026-12-22": "FOLGA", "2026-12-23": "CO" },
-    d: { "2026-12-24": "FÉRIAS" },
+    a: { "2037-12-22": "FOLGA" },
+    b: { "2037-12-22": "FOLGA", "2037-12-23": "FOLGA" },
+    c: { "2037-12-22": "FOLGA", "2037-12-23": "CO" },
+    d: { "2037-12-24": "FÉRIAS" },
     e: {},
     f: {},
-    g: { "2026-12-21": "FOLGA", "2026-12-27": "DOM" }
+    g: { "2037-12-21": "FOLGA", "2037-12-27": "DOM" }
   };
-  const result = Scale5x2.validateMonth({ yearMonth: "2026-12", employees, getCode: codesFor(codes) });
+  const result = Scale5x2.validateMonth({ yearMonth: "2037-12", employees, getCode: codesFor(codes, "2037-12-21", "2037-12-27") });
   const ids = result.violations.map((item) => item.employeeId).sort().join();
-  assert(result.enforced === true, "Dezembro/2026 é cobrado");
+  assert(result.enforced === true && result.mode === "weekly", "Dezembro/2037 (fora do termo) é cobrado pela 5x2 semanal");
   assert(ids === "a,c", `Violações só de André (1 folga) e Caio (CO não conta) — obtido: ${ids}`);
   const andre = result.violations.find((item) => item.employeeId === "a");
   assert(andre?.missing === 1 && andre?.restDays === 1, "André: tem 1, falta 1");
   assert(
-    /André Justo de Barros: falta 1 folga semanal na semana de 21\/12\/2026 a 27\/12\/2026/.test(andre?.message || ""),
+    /André Justo de Barros: falta 1 folga semanal na semana de 21\/12\/2037 a 27\/12\/2037/.test(andre?.message || ""),
     "Mensagem no formato pedido: 'André Justo de Barros: falta 1 folga semanal …'"
   );
-  const none = Scale5x2.validateMonth({ yearMonth: "2026-12", employees: [ativo("z", "Zé Sem Folga")], getCode: () => "" });
+  const none = Scale5x2.validateMonth({
+    yearMonth: "2037-12",
+    employees: [ativo("z", "Zé Sem Folga")],
+    getCode: codesFor({}, "2037-12-21", "2037-12-27")
+  });
   assert(none.violations[0]?.missing === 2 && /faltam 2 folgas/.test(none.violations[0].message), "Sem folga: faltam 2");
   const nov = Scale5x2.validateMonth({ yearMonth: "2026-11", employees: [ativo("z", "Zé")], getCode: () => "" });
   assert(!nov.enforced && nov.violations.length === 0, "Mês antes da vigência: nunca bloqueia");
+  const dez = Scale5x2.validateMonth({ yearMonth: "2026-12", employees: [ativo("z", "Zé")], getCode: () => "" });
+  assert(!dez.enforced && dez.mode === "monthly" && dez.violations.length === 0, "Dezembro/2026: termo aditivo, mês de transição (não cobrado)");
 }
 
 // ── 3. Semana que atravessa o mês (28/12 a 03/01) avaliada em janeiro ───────
 {
   const emp = ativo("x", "Xavier");
-  const okCodes = { x: { "2026-12-29": "FOLGA", "2027-01-02": "FOLGA" } };
+  const okCodes = { x: { "2037-12-29": "FOLGA", "2038-01-02": "FOLGA" } };
   const getCode = (e, d) => {
-    if (d >= "2027-01-04") return ["2027-01-05", "2027-01-06", "2027-01-12", "2027-01-13", "2027-01-19", "2027-01-20", "2027-01-26", "2027-01-27"].includes(d) ? "FOLGA" : "";
+    if (d >= "2038-01-04") return ["2038-01-05", "2038-01-06", "2038-01-12", "2038-01-13", "2038-01-19", "2038-01-20", "2038-01-26", "2038-01-27"].includes(d) ? "FOLGA" : "";
     return (okCodes[e.id] || {})[d] || "";
   };
-  const jan = Scale5x2.validateMonth({ yearMonth: "2027-01", employees: [emp], getCode });
+  const jan = Scale5x2.validateMonth({ yearMonth: "2038-01", employees: [emp], getCode });
   assert(jan.violations.length === 0, "Folga de dezembro conta na semana 28/12–03/01 avaliada em janeiro");
-  const dez = Scale5x2.validateMonth({ yearMonth: "2026-12", employees: [emp], getCode: () => "" });
+  const dez = Scale5x2.validateMonth({ yearMonth: "2037-12", employees: [emp], getCode: () => "" });
   assert(
-    !dez.violations.some((v) => v.weekStart === "2026-12-28"),
+    !dez.violations.some((v) => v.weekStart === "2037-12-28"),
     "Semana 28/12–03/01 não é cobrada em dezembro (sem cobrança dupla)"
   );
 }

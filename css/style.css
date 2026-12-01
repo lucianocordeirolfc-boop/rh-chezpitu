@@ -1583,6 +1583,7 @@ small.progress-hint.progress-tone-info {
 .code-folga { background: #e5f5ff; }
 .code-ferias { background: #e9f7ef; }
 .code-co { background: #fff4d8; }
+.code-fp { background: #fde3cf; }
 /* Manutenção — família azul */
 /* ─── Tag de feriado vinculado na célula CO ─── */
 .co-holiday-tag {
@@ -4090,6 +4091,8 @@ body {
   .scale-table-v2 td.code-ferias .scale-cell-code { color: #ffffff; font-size: 0.66rem; }
   .scale-table-v2 td.code-co { background: #facc15; }
   .scale-table-v2 td.code-co .scale-cell-code { color: #422006; }
+  .scale-table-v2 td.code-fp { background: #f4a77a; }
+  .scale-table-v2 td.code-fp .scale-cell-code { color: #133169; font-weight: 700; }
   .scale-table-v2 td.code-atestado { background: #7c3aed; }
   .scale-table-v2 td.code-atestado .scale-cell-code { color: #ffffff; font-size: 0.6rem; }
   .scale-table-v2 td.code-licenca { background: #a78bfa; }
@@ -4221,6 +4224,7 @@ body {
   .legend-compact .legend-item.code-dom { background: #ea580c; color: #ffffff; }
   .legend-compact .legend-item.code-ferias { background: #15803d; color: #ffffff; }
   .legend-compact .legend-item.code-co { background: #facc15; color: #422006; }
+  .legend-compact .legend-item.code-fp { background: #f4a77a; color: #133169; }
   .legend-compact .legend-item.code-atestado { background: #7c3aed; color: #ffffff; }
   .legend-compact .legend-item.code-falta { background: #dc2626; color: #ffffff; }
   .legend-compact .legend-item.code-suspensao { background: #7f1d1d; color: #ffffff; }

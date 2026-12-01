@@ -843,7 +843,7 @@
 
             const rowViolations = violationsByEmployee.get(`${scaleCompany}|${employee.id}`) || [];
             const violationFlag = rowViolations.length
-              ? `<small class="scale-5x2-flag" title="${esc(rowViolations.map((item) => item.message).join(" | "))}">⚠ falta folga (5x2)</small>`
+              ? `<small class="scale-5x2-flag" title="${esc(rowViolations.map((item) => item.message).join(" | "))}">${rowViolations[0]?.yearMonth ? "⚠ falta folga no mês" : "⚠ falta folga (5x2)"}</small>`
               : "";
 
             return `
@@ -997,6 +997,7 @@
                 <span><i class="print-swatch code-dom">D</i> Folga de Domingo</span>
                 <span><i class="print-swatch code-ferias">FÉR</i> Férias</span>
                 <span><i class="print-swatch code-co">CO</i> Compensação de Feriado</span>
+                <span><i class="print-swatch code-fp">FP</i> Folga Paga</span>
                 <span><i class="print-swatch code-mm">MM</i> Manhã Manutenção</span>
                 <span><i class="print-swatch code-tm">TM</i> Tarde Manutenção</span>
                 <span><i class="print-swatch code-nm">NM</i> Noite Manutenção</span>
@@ -1120,6 +1121,18 @@
   function render5x2Banner(result) {
     if (!window.Scale5x2) return "";
     const firstWeek = window.Scale5x2.firstEnforcedMonday();
+    // Termo aditivo CCT 2026/2027 (cl. 6ª e 7ª): total mensal no lugar das 2 folgas por semana.
+    if (result.mode === "monthly") {
+      const S = window.Scale5x2;
+      const intro = `<strong>Folgas do mês (Termo Aditivo CCT 2026/2027, cl. 6ª):</strong>`;
+      if (!result.enforced) {
+        return `<div class="scale-5x2-banner scale-5x2-info">${intro} de ${esc(AppData.formatDateBR(S.FLEX_START))} a ${esc(AppData.formatDateBR(S.FLEX_END))} as folgas podem ser distribuídas livremente no mês, com no máximo ${S.FLEX_MAX_CONSECUTIVE_WORK_DAYS} dias seguidos de trabalho. O total mensal (9 folgas; 8 em fevereiro) é cobrado a partir de janeiro/2027 — dezembro/2026 é mês de transição (2 folgas semanais só a partir de 16/12).</div>`;
+      }
+      const total = result.violations.length;
+      return total
+        ? `<div class="scale-5x2-banner scale-5x2-bad">${intro} ${total} funcionário(s) abaixo de ${result.required} folgas (F, D ou 1 FP por semana na Alta Temporada). Só aviso — não impede salvar.</div>`
+        : `<div class="scale-5x2-banner scale-5x2-ok">${intro} todos os funcionários com ${result.required} folgas no mês (F, D ou 1 FP por semana na Alta Temporada).</div>`;
+    }
     if (!result.enforced) {
       if (scaleState.yearMonth < "2026-11") return "";
       return `<div class="scale-5x2-banner scale-5x2-info"><strong>Escala 5x2 (EC 141/2026):</strong> a partir da semana de ${esc(AppData.formatDateBR(firstWeek))} cada funcionário precisa de 2 folgas (F ou D) por semana. Este mês ainda não é cobrado.</div>`;
@@ -1131,7 +1144,10 @@
       : `<div class="scale-5x2-banner scale-5x2-ok"><strong>Escala 5x2:</strong> todos os funcionários com 2 folgas semanais nas semanas cobradas deste mês.</div>`;
   }
 
-  /** Alerta (não bloqueia): mais de 5 dias seguidos sem folga — a folga deve cair no 6º dia. */
+  /**
+   * Alerta (não bloqueia): dias seguidos sem folga acima do limite — 6 na
+   * vigência do termo aditivo (cl. 6ª, II), 5 fora dela (folga no 6º dia).
+   */
   function validateConsecutive(data) {
     if (!window.Scale5x2?.consecutiveWorkAlerts) return [];
     return window.Scale5x2.consecutiveWorkAlerts({
@@ -1151,7 +1167,11 @@
       )
       .join("");
     const more = alerts.length > 12 ? `<li>… e mais ${alerts.length - 12} sequência(s).</li>` : "";
-    return `<div class="scale-5x2-banner scale-overload-warn"><strong>Atenção — folga no 6º dia:</strong> trabalhar no máximo 5 dias seguidos; uma das 2 folgas semanais (F ou D) deve cair no 6º dia (só aviso — não impede salvar).<ul>${items}${more}</ul></div>`;
+    const limit = Math.max(...alerts.map((item) => item.limit || 5));
+    const title = limit >= 6
+      ? `<strong>Atenção — máximo de ${limit} dias seguidos (Termo Aditivo CCT, cl. 6ª, II):</strong> a folga (F ou D) deve cair até o ${limit + 1}º dia; folga paga (FP) conta como dia trabalhado (só aviso — não impede salvar).`
+      : `<strong>Atenção — folga no 6º dia:</strong> trabalhar no máximo 5 dias seguidos; uma das 2 folgas semanais (F ou D) deve cair no 6º dia (só aviso — não impede salvar).`;
+    return `<div class="scale-5x2-banner scale-overload-warn">${title}<ul>${items}${more}</ul></div>`;
   }
 
   /** Alerta (não bloqueia): mais de 2 do mesmo setor de folga no mesmo dia. */
@@ -1262,7 +1282,11 @@
     renderCurrent(container);
     if (result.violations.length) {
       const people = new Set(result.violations.map((item) => item.employeeId)).size;
-      warnings.push(`${people} funcionário(s) sem as 2 folgas semanais da 5x2 (só aviso)`);
+      warnings.push(
+        result.mode === "monthly"
+          ? `${people} funcionário(s) abaixo de ${result.required} folgas no mês — termo aditivo CCT (só aviso)`
+          : `${people} funcionário(s) sem as 2 folgas semanais da 5x2 (só aviso)`
+      );
     }
     if ((safety.sundays || []).length) {
       warnings.push(`${safety.sundays.length} pendência(s) de domingos intercalados (só aviso)`);
@@ -1276,7 +1300,8 @@
     }
     if (consecutiveAlerts.length) {
       const people = new Set(consecutiveAlerts.map((item) => item.employeeId)).size;
-      warnings.push(`${people} funcionário(s) com mais de 5 dias seguidos sem folga — folga no 6º dia (só aviso)`);
+      const limit = Math.max(...consecutiveAlerts.map((item) => item.limit || 5));
+      warnings.push(`${people} funcionário(s) com mais de ${limit} dias seguidos sem folga — folga no ${limit + 1}º dia (só aviso)`);
     }
     if (warnings.length) {
       window.App?.toast?.(`Escala salva com avisos: ${warnings.join(" | ")}`, "warning", 8000);

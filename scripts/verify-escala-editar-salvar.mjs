@@ -94,27 +94,31 @@ try {
     data.employees = [
       // coverageHistory: [] = sem posto de cobertura (esta suíte testa só a 5x2;
       // a cobertura obrigatória tem suíte própria: verify-cobertura-domingos*.mjs).
-      { ...base, id: "emp-andre", name: "André Justo de Barros", fixedDay: "Segunda-feira", coverageHistory: [] },
-      { ...base, id: "emp-bia", name: "Bia Fixture", fixedDay: "Segunda-feira" }
+      // Desde 2026-12-01 (Termo Aditivo CCT, cl. 6ª) dez/2026–mar/2027 usam o
+      // total mensal; a 5x2 semanal é testada em maio/2027 (fora da vigência).
+      // 2ª folga na quarta → todas as semanas com 2 folgas; André trabalha (TM)
+      // na quarta 19/05 → só a semana 17–23/05 fica sem a 2ª folga.
+      { ...base, id: "emp-andre", name: "André Justo de Barros", fixedDay: "Segunda-feira", coverageHistory: [], secondFixedDayHistory: [{ day: "Quarta-feira", from: "2026-12-21", extraSundays: [] }] },
+      { ...base, id: "emp-bia", name: "Bia Fixture", fixedDay: "Segunda-feira", secondFixedDayHistory: [{ day: "Quarta-feira", from: "2026-12-21", extraSundays: [] }] }
     ];
-    data.manualScale = { "emp-bia|2026-12-23": "FOLGA" };
+    data.manualScale = { "emp-bia|2027-05-19": "FOLGA", "emp-andre|2027-05-19": "TM" };
     data.manualScaleMeta = {};
     data.vacations = [];
     data.absences = [];
     data.holidays = [];
     A.state.coverageAlerts = [
-      { id: "old-tr", yearMonth: "2026-12", date: "2026-12-22", coverageCode: "TR", principalCompany: company, message: "Catherina Victoria de Azeredo está de FOLGA" },
-      { id: "old-tm", yearMonth: "2026-12", date: "2026-12-22", coverageCode: "TM", principalCompany: company, message: "André Justo de Barros está de FOLGA" }
+      { id: "old-tr", yearMonth: "2027-05", date: "2027-05-18", coverageCode: "TR", principalCompany: company, message: "Catherina Victoria de Azeredo está de FOLGA" },
+      { id: "old-tm", yearMonth: "2027-05", date: "2027-05-18", coverageCode: "TM", principalCompany: company, message: "André Justo de Barros está de FOLGA" }
     ];
     window.__snapshot = () => JSON.stringify(A.getCompanyData(company).manualScale);
     window.__render = (ym) => window.EscalaModule.render(document.getElementById("escala"), ym);
-    window.__render("2026-12");
+    window.__render("2027-05");
   });
 
   const state = () =>
     page.evaluate(() => {
       const root = document.getElementById("escala");
-      const select = root.querySelector('.scale-select[data-employee="emp-andre"][data-date="2026-12-23"]');
+      const select = root.querySelector('.scale-select[data-employee="emp-andre"][data-date="2027-05-19"]');
       return {
         editBtn: Boolean(root.querySelector("#editScale")),
         saveBtn: Boolean(root.querySelector("#saveScale")),
@@ -163,11 +167,11 @@ try {
   await click("#editScale");
 
   console.log("[3] Ajuste vai para o rascunho e só grava no Salvar");
-  await choose("emp-andre", "2026-12-23", "FOLGA");
+  await choose("emp-andre", "2027-05-19", "FOLGA");
   s = await state();
   assert(s.manual === before, "Alterar a célula NÃO grava (rascunho)");
   const draftCell = await page.evaluate(() =>
-    document.querySelector('.scale-select[data-employee="emp-andre"][data-date="2026-12-23"]').closest("td").className
+    document.querySelector('.scale-select[data-employee="emp-andre"][data-date="2027-05-19"]').closest("td").className
   );
   assert(/draft-cell/.test(draftCell) && /code-folga/.test(draftCell), "Célula alterada destacada e já como Folga");
   assert(!/falta folga/.test(s.flag), "Aviso 5x2 do André some assim que a folga entra no rascunho");
@@ -175,15 +179,15 @@ try {
   s = await state();
   const savedManual = JSON.parse(s.manual);
   assert(!s.popup, "Com a regra cumprida, nenhum pop-up");
-  assert(savedManual["emp-andre|2026-12-23"] === "FOLGA", "Salvar grava a folga do André");
-  assert(savedManual["emp-bia|2026-12-23"] === "FOLGA", "Lançamento existente da Bia preservado");
+  assert(savedManual["emp-andre|2027-05-19"] === "FOLGA", "Salvar grava a folga do André");
+  assert(savedManual["emp-bia|2027-05-19"] === "FOLGA", "Lançamento existente da Bia preservado");
   assert(s.editBtn && !s.saveBtn && s.disabled === true, "Após salvar volta ao modo leitura");
   assert(/✓|success/.test(JSON.stringify(await page.evaluate(() => window.__toasts))), "Mensagem de escala salva");
 
   console.log("[4] Cancelar descarta o rascunho");
   const afterSave = (await state()).manual;
   await click("#editScale");
-  await choose("emp-bia", "2026-12-24", "FOLGA");
+  await choose("emp-bia", "2027-05-20", "FOLGA");
   await page.evaluate(() => { window.__confirmAnswer = true; });
   await click("#cancelScaleEdit");
   s = await state();
@@ -191,7 +195,7 @@ try {
 
   console.log("[5] Trocar de mês com alteração pendente pergunta antes");
   await click("#editScale");
-  await choose("emp-bia", "2026-12-24", "FOLGA");
+  await choose("emp-bia", "2027-05-20", "FOLGA");
   await page.evaluate(() => { window.__confirmAnswer = false; });
   await page.evaluate(() => {
     const m = document.getElementById("scaleMonth");
@@ -199,7 +203,7 @@ try {
     m.dispatchEvent(new Event("change", { bubbles: true }));
   });
   s = await state();
-  assert(s.saveBtn && /2026-12/.test(await page.evaluate(() => window.AppData.getEscalaSelectedYearMonth())), "Recusou descartar: continua editando dezembro");
+  assert(s.saveBtn && /2027-05/.test(await page.evaluate(() => window.AppData.getEscalaSelectedYearMonth())), "Recusou descartar: continua editando maio");
   await page.evaluate(() => { window.__confirmAnswer = true; });
   await click("#cancelScaleEdit");
 
@@ -212,9 +216,9 @@ try {
   assert(!s.popup && JSON.parse(s.manual)["emp-andre|2026-11-10"] === "DOM", "Novembro/2026 salva sem exigir 2 folgas");
 
   console.log("[7] Visual da grade");
-  await page.evaluate(() => window.__render("2026-12"));
+  await page.evaluate(() => window.__render("2027-05"));
   const look = await page.evaluate(() => {
-    const td = document.querySelector('.scale-select[data-employee="emp-andre"][data-date="2026-12-23"]').closest("td");
+    const td = document.querySelector('.scale-select[data-employee="emp-andre"][data-date="2027-05-19"]').closest("td");
     const cs = getComputedStyle(td);
     const code = getComputedStyle(td.querySelector(".scale-cell-code"));
     return { h: td.getBoundingClientRect().height, w: td.getBoundingClientRect().width, bg: cs.backgroundColor, color: code.color, size: parseFloat(code.fontSize) };

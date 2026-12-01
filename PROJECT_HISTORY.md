@@ -7,6 +7,39 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-12-01 — Escala: Termo Aditivo CCT 2026/2027 (cl. 6ª e 7ª) — folgas no mês e 6 dias seguidos
+
+Pedido: aplicar à Escala de Folga as cláusulas 6ª e 7ª do Termo Aditivo à CCT
+2026/2027 (MR010594/2026 — CCT RJ 001750/2026): flexibilização das folgas no
+mês e até 6 dias consecutivos; as regras de segurança da 5x2 seguem o novo
+padrão.
+
+- **js/scale-5x2.js:** de dez/2026 a mar/2027 (`FLEX_START`/`FLEX_END`) a
+  validação passa a ser mensal (`validateFlexMonth`): 9 folgas (30/31 dias) / 8
+  (fevereiro), cobrada desde jan/2027 (dez/2026 = transição); CO não conta;
+  dispensa proporcional por férias/atestado/licença/suspensão/vínculo.
+  Limite de dias seguidos por data (`maxConsecutiveFor`): 6 na vigência, 5
+  fora. FP (cl. 7ª) conta no total só na Alta Temporada e 1 por semana; é dia
+  trabalhado (não quebra a sequência). Fora da vigência a 5x2 semanal volta
+  sem mudança.
+- **js/data.js / js/scale-rules.js:** novo código FP ("Folga paga (trabalhada —
+  cl. 7ª)"), dia trabalhado (VT e "trabalhado").
+- **js/escala.js:** faixa "Folgas do mês (Termo Aditivo…)", marca "⚠ falta
+  folga no mês", faixa/aviso de dias seguidos com o limite vigente (6/7º dia),
+  aviso mensal no Salvar; legenda impressa com FP.
+- **css/style.css / css/escala-print.css:** cor do FP (pêssego com texto navy).
+- **Testes:** novo `scripts/verify-termo-aditivo-folgas.mjs` (55 asserções,
+  incluído no `npm run validate`). `verify-escala-5x2`, `verify-folga-sexto-dia`
+  e `verify-escala-editar-salvar` passaram a testar a regra semanal/limite de 5
+  fora da vigência (2037/2038 e mai/2027 — mesmo comportamento de antes);
+  `verify-print-escala-cores` conta 13 amostras (FP). `npm test` 47/47;
+  `npm run validate` 51/51.
+- **Dados:** nenhum dado gravado alterado; geração automática pelo cadastro
+  não mudou.
+- Docs: PROJECT_RULES.md ("Termo Aditivo à CCT 2026/2027"), CLAUDE.md.
+- Pendências: sem commit/deploy (aguarda autorização); Termo de Concordância
+  por funcionário não é controlado pelo sistema.
+
 ## 2026-11-30 (16) — Encerramento da sessão (3ª)
 
 Sessão encerrada a pedido do usuário. Entregue e aprovado: `20261130.06`

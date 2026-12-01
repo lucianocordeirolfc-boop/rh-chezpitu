@@ -105,6 +105,16 @@ tombstone, rotina, exclusão de funcionário). Fonte única:
 editáveis. Não afrouxar sem autorização explícita. Detalhamento:
 PROJECT_RULES.md → "Feriado já compensado é imutável".
 
+## Escala — Termo Aditivo CCT 2026/2027 (REGRA FIXA)
+
+De 01/12/2026 a 31/03/2027 (cl. 6ª e 7ª): no lugar de 2 folgas por semana,
+total do mês — 9 folgas (30/31 dias), 8 (fevereiro), cobrado desde jan/2027;
+máximo de 6 dias seguidos; folga não passa para o mês seguinte; FP (folga
+paga) é dia trabalhado e conta no total só na Alta Temporada, 1 por semana.
+Fora da vigência: 5x2 semanal e 5 dias seguidos. Só alerta. Fonte única:
+`js/scale-5x2.js` (`FLEX_END` para prorrogar). Detalhamento: PROJECT_RULES.md
+→ "Termo Aditivo à CCT 2026/2027".
+
 ## Cargos e Salários (REGRA FIXA)
 
 Uma função = um salário (nome único por empresa). CBO já usado por outra

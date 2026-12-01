@@ -92,6 +92,10 @@
     { code: "DOM", label: "Folga de domingo" },
     { code: "FÉRIAS", label: "Férias" },
     { code: "CO", label: "Compensação de feriado" },
+    // Termo aditivo CCT 2026/2027, cl. 7ª: folga semanal convertida em pagamento
+    // (Súmula 146/TST) na Alta Temporada — dia TRABALHADO (VT, feriado) que conta
+    // no total mensal de folgas (js/scale-5x2.js). Desde 2026-12-01.
+    { code: "FP", label: "Folga paga (trabalhada — cl. 7ª)" },
     { code: "MM", label: "Manhã Manutenção" },
     { code: "TM", label: "Tarde Manutenção" },
     { code: "NM", label: "Noite Manutenção" },
@@ -107,7 +111,7 @@
     { code: "LICENÇA", label: "Licença" }
   ];
 
-  const VT_WORKED_CODES = new Set(["", "MM", "TM", "NM", "MN", "TN", "NO", "MR", "TR", "NR"]);
+  const VT_WORKED_CODES = new Set(["", "MM", "TM", "NM", "MN", "TN", "NO", "MR", "TR", "NR", "FP"]);
 
   /**
    * Códigos que NUNCA contam como dia trabalhado (folga, ausência e compensação).

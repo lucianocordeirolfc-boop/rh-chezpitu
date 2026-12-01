@@ -1100,6 +1100,7 @@
 :is(#scalePrintContainer, .scale-print-area) :is(.scale-print-table:not(#_) td, .print-swatch).code-dom { background: #ea580c !important; color: #ffffff !important; }
 :is(#scalePrintContainer, .scale-print-area) :is(.scale-print-table:not(#_) td, .print-swatch).code-ferias { background: #15803d !important; color: #ffffff !important; }
 :is(#scalePrintContainer, .scale-print-area) :is(.scale-print-table:not(#_) td, .print-swatch).code-co { background: #facc15 !important; color: #422006 !important; }
+:is(#scalePrintContainer, .scale-print-area) :is(.scale-print-table:not(#_) td, .print-swatch).code-fp { background: #f4a77a !important; color: #133169 !important; }
 :is(#scalePrintContainer, .scale-print-area) :is(.scale-print-table:not(#_) td, .print-swatch).code-atestado { background: #7c3aed !important; color: #ffffff !important; }
 :is(#scalePrintContainer, .scale-print-area) :is(.scale-print-table:not(#_) td, .print-swatch).code-licenca { background: #a78bfa !important; color: #2e1065 !important; }
 :is(#scalePrintContainer, .scale-print-area) :is(.scale-print-table:not(#_) td, .print-swatch).code-falta { background: #dc2626 !important; color: #ffffff !important; }

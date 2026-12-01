@@ -426,7 +426,62 @@ Trocar empresa não pode apagar dados.
 
 Trocar mês não pode apagar dados.
 
+### Termo Aditivo à CCT 2026/2027 — flexibilização das folgas (REGRA FIXA desde 2026-12-01)
+
+Pedido do usuário: "faça as mudanças na regra da escala de folga atual, use os
+critérios estabelecidos no acordo da convenção coletiva sindical,
+especificamente as cláusulas 6 e 7 que trata da flexibilização das folgas
+durante o mês e permite trabalhar 6 dias consecutivos. As regras de segurança
+anterior (apenas sobre a escala 5x2) devem seguir esse novo padrão."
+Documento: Termo Aditivo à CCT 2026/2027, nº MR010594/2026, vinculado à CCT
+RJ 001750/2026 (SINDHOMEGA Niterói × Sindicato de Hotéis… de Armação dos
+Búzios), assinado em 30/11/2026.
+
+Fonte única: `js/scale-5x2.js` (`FLEX_START`/`FLEX_END`, `validateFlexMonth`,
+`evaluateFlexMonth`, `maxConsecutiveFor`). Continua **só alerta** — nada
+bloqueia o Salvar.
+
+- **Vigência:** 01/12/2026 a 31/03/2027 (cl. 3ª). Prorrogação/nova CCT: mudar
+  `FLEX_END` (e `HIGH_SEASON_END`) — não há outra fonte.
+- **Cl. 6ª, I — total do mês no lugar de "2 por semana":** nos meses da
+  vigência a 5x2 semanal NÃO é cobrada; vale o total do mês-calendário:
+  **9 folgas** (meses de 30/31 dias) e **8** (fevereiro), distribuídas
+  livremente. Contam F e D; CO **não** conta. Cobrado a partir de
+  **jan/2027** — dez/2026 é transição (o regime de 2 folgas só começa em
+  16/12/2026), fica só com o limite de dias seguidos.
+- **Dispensa proporcional:** dias de FÉRIAS/ATESTADO/LICENÇA/SUSPENSÃO e dias
+  fora do vínculo (admissão/desligamento) reduzem o mínimo:
+  `floor(mínimo × dias elegíveis / dias do mês)`; mês sem dia elegível é
+  dispensado. (Na regra semanal a semana inteira era dispensada.)
+- **Cl. 6ª, II — máximo de 6 dias seguidos** (folga até o 7º dia), por data:
+  6 dentro da vigência, 5 fora dela (regra anterior "folga no 6º dia").
+- **Cl. 6ª, III — sem transferência:** cada mês conta só as próprias folgas.
+- **Cl. 7ª — folga paga:** código **FP** ("Folga paga (trabalhada — cl. 7ª)").
+  Dia **trabalhado** (recebe VT, conta como trabalhado em feriado e
+  relatórios, não interrompe a sequência de dias seguidos) que **conta no total
+  de folgas do mês** só na Alta Temporada (16/12/2026 a 31/03/2027) e no
+  máximo **1 por semana** (seg→dom, olhando o mês vizinho). Fora disso, a FP
+  não conta (aparece em `ignoredPaidFolgas`). Pagamento em dobro na folha do
+  próprio mês (Súmula 146/TST) é fora do sistema.
+- **Fora da vigência** (abr/2027 em diante, salvo prorrogação) voltam a 5x2
+  semanal e o limite de 5 dias; semanas que começam dentro da vigência ficam
+  no total mensal (sem cobrança dupla).
+- **Não muda:** geração automática pelo cadastro (2ª folga semanal, folga no
+  6º dia de `secondFolgaNeededForSixthDay` continua com 5 — mais folga do que
+  o mínimo do termo), sugestão da 2ª folga, domingos (1 a cada 3 semanas —
+  cl. 5ª §3º/CCT cl. 43ª — seguem nas regras de domingos), dados gravados.
+- **Não controlado pelo sistema:** Termo de Concordância assinado de cada
+  trabalhador (cl. 6ª, IV; 7ª, §3º), adesão/ACT com os sindicatos (cl. 15ª) e
+  jornada de 42h (cl. 5ª — a escala não registra horas).
+
+Cobertura: `scripts/verify-termo-aditivo-folgas.mjs` (regra semanal e limite de
+5 seguem em `verify-escala-5x2.mjs` / `verify-folga-sexto-dia.mjs`, em
+2037/2038 — mesmo calendário, fora do termo).
+
 ### Editar / Salvar e regra 5x2 (REGRA FIXA)
+
+> Desde 2026-12-01, de dez/2026 a mar/2027 a 5x2 semanal dá lugar ao total
+> mensal do Termo Aditivo (seção acima). O fluxo Editar/Salvar não muda.
 
 Vigente desde 2026-11-17, a pedido do usuário (EC 141/2026, art. 7º, XV).
 
@@ -457,6 +512,10 @@ Vigente desde 2026-11-17, a pedido do usuário (EC 141/2026, art. 7º, XV).
 Cobertura: `scripts/verify-escala-5x2.mjs`, `scripts/verify-escala-editar-salvar.mjs`.
 
 ### Folga no 6º dia — máx. 5 dias seguidos (ALERTA, desde 2026-11-29)
+
+> Desde 2026-12-01, na vigência do Termo Aditivo (01/12/2026 a 31/03/2027) o
+> limite é **6 dias seguidos** (folga até o 7º dia — cl. 6ª, II). Fora dela
+> continua 5.
 
 Pedido do usuário: "trabalhar 5 dias e folgar no sexto", com uma das 2 folgas
 semanais caindo sempre no 6º dia. Decisão: **mantém as 2 folgas por semana
@@ -572,6 +631,8 @@ Códigos importantes:
 - D = Domingo
 - FÉRIAS = Férias
 - CO = Folga compensatória
+- FP = Folga paga (trabalhada — Termo Aditivo CCT cl. 7ª; dia trabalhado que
+  conta no total mensal de folgas na Alta Temporada, máx. 1 por semana)
 - TR = Tarde Recepção (turno comum)
 - TM = Tarde Manutenção (turno comum)
 - MR = Manhã Recepção (cobertura do posto da Rosana)

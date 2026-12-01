@@ -36,6 +36,7 @@ const SUITES = [
   { name: "Feriados — valer para as duas empresas", script: "scripts/verify-feriados-empresas.mjs" },
   { name: "Escala — regra 5x2 (EC 141/2026)", script: "scripts/verify-escala-5x2.mjs" },
   { name: "Escala — folga no 6º dia (só alerta)", script: "scripts/verify-folga-sexto-dia.mjs" },
+  { name: "Escala — Termo Aditivo CCT 2026/2027 (cl. 6ª e 7ª)", script: "scripts/verify-termo-aditivo-folgas.mjs" },
   { name: "Escala — Editar/Salvar com 5x2 (navegador)", script: "scripts/verify-escala-editar-salvar.mjs" },
   { name: "Escala — 2ª folga semanal (5x2)", script: "scripts/verify-segunda-folga.mjs" },
   { name: "Escala — domingo adicional só com Domingos alternados", script: "scripts/verify-domingo-extra-sem-alternado.mjs" },
