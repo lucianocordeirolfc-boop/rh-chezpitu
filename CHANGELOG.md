@@ -1,3 +1,8 @@
+2026-12-01 (12) - Escala impressa: nome completo + "Folgas: X de 9" (20261201.06)
+- [VISUAL] Folha impressa: coluna de nomes 34mm, nome completo (ate 2 linhas), letras e linhas menores
+- [NOVO] "Folgas: X de N" abaixo do nome na impressao (meses do termo aditivo)
+- [TESTE] verify-escala-folgas-mes.mjs e verify-print-escala.mjs (nome longo sem corte)
+
 2026-12-01 (11) - Aprovacao: 20261201.05 aprovada pelo usuario ("tudo certo, aprovado")
 
 2026-12-01 (10) - Escala: linha das datas sempre visivel (20261201.05)

@@ -31,7 +31,9 @@ diminuir o tamanho da letra e todas as células, apenas na versão impressa."
   empresas montada em memória a partir da cópia de leitura — 1 página, 0 nomes
   cortados, contador em todas as linhas.
 - **Dados:** nenhum dado alterado.
-- **Publicação:** pendente de autorização.
+- **Publicação:** autorizada ("sim"). Versão **`20261201.06`**, commit
+  `b76f30d` (+ carimbo), Firebase Hosting, push em `origin/main`. Aprovação
+  da `.05` commitada em `e466a55`. Aguardando aprovação do usuário.
 
 ## 2026-12-01 (11) — Aprovação da versão .05
 
