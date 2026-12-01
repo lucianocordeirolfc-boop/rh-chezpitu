@@ -927,6 +927,7 @@
             return `<tr class="${employee._isInactive ? "scale-print-row-inactive" : ""}"><th class="print-employee-name">
               <span class="print-emp-name-text">${displayName(employee.name)}</span>
               ${employee.defaultShift ? `<small class="print-emp-shift">${esc(employee.defaultShift)}</small>` : ""}
+              ${printMonthlyRest(employee, data)}
             </th>${cells}</tr>`;
           })
           .join("");
@@ -1119,18 +1120,22 @@
    * mar/2027). Mesma fonte do aviso mensal (Scale5x2.evaluateFlexMonth) e lê o
    * RASCUNHO — muda enquanto se edita. Só exibição: nada é gravado.
    */
-  function monthlyRestBadge(employee, data) {
+  /**
+   * Folgas no mês (Termo Aditivo) de um funcionário: { text, state, title } ou
+   * null fora do termo. `getCode` define a fonte dos códigos (tela usa o
+   * rascunho da edição; impressão usa o gravado, igual às células impressas).
+   */
+  function monthlyRestInfo(employee, getCode) {
     const S = window.Scale5x2;
-    if (!S?.evaluateFlexMonth || !S.isFlexMonth(scaleState.yearMonth)) return "";
-    const getCode = (emp, date) => effectiveScaleCode(emp, date, data);
+    if (!S?.evaluateFlexMonth || !S.isFlexMonth(scaleState.yearMonth)) return null;
     let result;
     try {
       result = S.evaluateFlexMonth(employee, scaleState.yearMonth, getCode);
     } catch (error) {
-      return "";
+      return null;
     }
     if (result.exempt) {
-      return `<small class="scale-month-rest scale-month-rest-info" title="Folgas no mês: dispensado (${esc(result.reason)})">Folgas: dispensado</small>`;
+      return { text: "Folgas: dispensado", state: "info", title: `Folgas no mês: dispensado (${result.reason})` };
     }
     const total = result.restDays + result.paidFolgas;
     const enforced = S.isMonthlyEnforced(scaleState.yearMonth);
@@ -1145,7 +1150,19 @@
       !enforced ? "dezembro/2026: mês de transição, não cobrado" : result.missing ? `falta(m) ${result.missing}` : "mínimo cumprido",
       "Termo Aditivo CCT 2026/2027, cl. 6ª"
     ].filter(Boolean);
-    return `<small class="scale-month-rest scale-month-rest-${state}" title="${esc(parts.join(" · "))}">Folgas: ${total} de ${result.required}${proportional ? "*" : ""}${ft}</small>`;
+    return { text: `Folgas: ${total} de ${result.required}${proportional ? "*" : ""}${ft}`, state, title: parts.join(" · ") };
+  }
+
+  function monthlyRestBadge(employee, data) {
+    const info = monthlyRestInfo(employee, (emp, date) => effectiveScaleCode(emp, date, data));
+    if (!info) return "";
+    return `<small class="scale-month-rest scale-month-rest-${info.state}" title="${esc(info.title)}">${esc(info.text)}</small>`;
+  }
+
+  /** Linha "Folgas: X de N" abaixo do nome na escala IMPRESSA (só no termo). */
+  function printMonthlyRest(employee, data) {
+    const info = monthlyRestInfo(employee, (emp, date) => AppData.getScaleCode(emp, date, data));
+    return info ? `<small class="print-emp-rest print-emp-rest-${info.state}">${esc(info.text)}</small>` : "";
   }
 
   function groupViolations(result) {

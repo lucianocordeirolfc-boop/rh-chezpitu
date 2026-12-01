@@ -282,7 +282,7 @@
 }
 
 .scale-print-table col.print-col-name {
-  width: 26mm;
+  width: 34mm;
 }
 
 .scale-print-table col.print-col-day {
@@ -295,12 +295,12 @@
 
 .scale-print-table th,
 .scale-print-table td {
-  height: 5.8mm;
-  padding: 0.45mm 0.25mm;
+  height: 5.2mm;
+  padding: 0.35mm 0.2mm;
   border: 0.2mm solid #d6e7ec;
   text-align: center;
   vertical-align: middle;
-  font-size: 6.2pt;
+  font-size: 5.4pt;
   font-weight: 800;
   line-height: 1.05;
   overflow: hidden;
@@ -310,10 +310,10 @@
 .scale-print-table th:first-child,
 .scale-print-table td:first-child,
 .scale-print-table th.print-employee-name {
-  width: 26mm;
-  min-width: 26mm;
-  max-width: 26mm;
-  padding: 0.6mm 1mm;
+  width: 34mm;
+  min-width: 34mm;
+  max-width: 34mm;
+  padding: 0.4mm 0.8mm;
   color: #06364a;
   text-align: left;
 }
@@ -329,13 +329,13 @@
 }
 
 .scale-print-table thead th span {
-  font-size: 7.6pt;
+  font-size: 6.6pt;
 }
 
 .scale-print-table thead th small {
-  margin-top: 0.4mm;
+  margin-top: 0.3mm;
   color: #6d8290;
-  font-size: 6pt;
+  font-size: 5.2pt;
 }
 
 .scale-print-table .sector-divider-print {
@@ -352,19 +352,40 @@
 .scale-print-table .print-employee-name {
   font-weight: 700;
   text-align: left;
-  font-size: 6pt;
+  font-size: 5.4pt;
   line-height: 1.1;
   vertical-align: middle;
   overflow: hidden;
 }
 
-/* Nome em UMA linha com truncamento elegante (reticências). Não quebra em
-   várias linhas; o horário fica abaixo, em linha própria. */
+/* Nome COMPLETO (2026-12-01): letra menor e coluna de 34mm; nome muito longo
+   quebra em até 2 linhas em vez de ser cortado com reticências. O horário e a
+   linha "Folgas: X de N" (termo aditivo) ficam abaixo, em linhas próprias. */
 .scale-print-table .print-emp-name-text {
   display: block;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.scale-print-table .print-emp-rest {
+  display: block;
+  margin-top: 0.15mm;
+  font-size: 4.6pt;
+  font-weight: 700;
+  line-height: 1.05;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  color: #06364a;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.scale-print-table .print-emp-rest-bad {
+  color: #b42318;
+}
+
+.scale-print-table .print-emp-rest-ok {
+  color: #1b6b3a;
 }
 
 /* Funcionário inativo na escala impressa (meses passados): nome em vermelho para
@@ -384,7 +405,7 @@
   display: block;
   margin-top: 0.2mm;
   color: #6d8290;
-  font-size: 5pt;
+  font-size: 4.6pt;
   font-weight: 600;
   white-space: nowrap;
   overflow: hidden;
@@ -539,21 +560,21 @@
 
 .scale-print-density-compact .scale-print-table th,
 .scale-print-density-compact .scale-print-table td {
-  height: 5mm;
-  padding: 0.35mm 0.2mm;
-  font-size: 5.8pt;
+  height: 4.7mm;
+  padding: 0.3mm 0.15mm;
+  font-size: 5.1pt;
 }
 
 .scale-print-density-compact .scale-print-table th:first-child,
 .scale-print-density-compact .scale-print-table td:first-child,
 .scale-print-density-compact .scale-print-table th.print-employee-name {
-  width: 23mm;
-  min-width: 23mm;
-  max-width: 23mm;
+  width: 34mm;
+  min-width: 34mm;
+  max-width: 34mm;
 }
 
 .scale-print-density-compact .scale-print-table col.print-col-name {
-  width: 23mm;
+  width: 34mm;
 }
 
 .scale-print-density-compact .scale-print-footer {
@@ -576,22 +597,22 @@
 
 .scale-print-density-dense .scale-print-table th,
 .scale-print-density-dense .scale-print-table td {
-  height: 4.5mm;
-  padding: 0.25mm 0.15mm;
-  font-size: 5.4pt;
+  height: 4.3mm;
+  padding: 0.2mm 0.12mm;
+  font-size: 4.9pt;
 }
 
 .scale-print-density-dense .scale-print-table th:first-child,
 .scale-print-density-dense .scale-print-table td:first-child,
 .scale-print-density-dense .scale-print-table th.print-employee-name {
-  width: 20mm;
-  min-width: 20mm;
-  max-width: 20mm;
-  font-size: 5.2pt;
+  width: 34mm;
+  min-width: 34mm;
+  max-width: 34mm;
+  font-size: 5pt;
 }
 
 .scale-print-density-dense .scale-print-table col.print-col-name {
-  width: 20mm;
+  width: 34mm;
 }
 
 .scale-print-density-dense .scale-print-table .sector-divider-print {
@@ -783,22 +804,22 @@
   print-color-adjust: exact;
 }
 
-/* Coluna de nomes com largura IMPRESSA fixa em 26mm — também compensada pelo
+/* Coluna de nomes com largura IMPRESSA fixa em 34mm (26mm até 2026-12-01) — também compensada pelo
    fator, como a folha — e independente da densidade. As faixas de densidade
    (normal/compact/dense) continuam ajustando a ALTURA e a fonte das linhas, que
    é o que permite caber mais gente na folha; a geometria HORIZONTAL fica
-   invariante: nome 26mm e dia ~8,9mm em qualquer quadro e nas duas empresas.
+   invariante: nome 34mm e dia ~8,6mm em qualquer quadro e nas duas empresas.
    É isso que faz Chez Pitu e Pengold saírem com exatamente as mesmas colunas. */
 #scalePrintContainer .scale-print-table col.print-col-name {
-  width: calc(26mm / var(--scale-print-fit, 1)) !important;
+  width: calc(34mm / var(--scale-print-fit, 1)) !important;
 }
 
 #scalePrintContainer .scale-print-table th:first-child,
 #scalePrintContainer .scale-print-table td:first-child,
 #scalePrintContainer .scale-print-table th.print-employee-name {
-  width: calc(26mm / var(--scale-print-fit, 1)) !important;
-  min-width: calc(26mm / var(--scale-print-fit, 1)) !important;
-  max-width: calc(26mm / var(--scale-print-fit, 1)) !important;
+  width: calc(34mm / var(--scale-print-fit, 1)) !important;
+  min-width: calc(34mm / var(--scale-print-fit, 1)) !important;
+  max-width: calc(34mm / var(--scale-print-fit, 1)) !important;
 }
 
 #scalePrintContainer .scale-print-header-corporate {

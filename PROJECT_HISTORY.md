@@ -7,6 +7,38 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-12-01 (12) — Escala impressa: nome completo + "Folgas: X de 9"
+
+Pedido: "na versão impressa da escala, não aparece a quantidade de folga abaixo
+do nome do funcionário, também corta o final do nome. Veja se é possível
+diminuir o tamanho da letra e todas as células, apenas na versão impressa."
+
+- **js/escala.js:** `monthlyRestInfo` (cálculo único do contador do termo);
+  `monthlyRestBadge` (tela, com rascunho) e o novo `printMonthlyRest`
+  (impressão, códigos gravados — os mesmos das células impressas) usam ele.
+  A folha impressa mostra "Folgas: X de N" abaixo do horário (dez/2026 a
+  mar/2027; fora do termo nada aparece).
+- **css/escala-print.css (só impressão/prévia):** coluna de nomes 26mm → 34mm
+  (dia ~8,9mm → ~8,6mm), igual nas 2 empresas e em todas as densidades; nome
+  completo (quebra em até 2 linhas em vez de reticências); letras menores
+  (células 6,2 → 5,4pt; dia do cabeçalho 7,6 → 6,6pt; nome 6 → 5,4pt; horário
+  5 → 4,6pt) e linhas mais baixas (5,8 → 5,2mm; compacta 5 → 4,7; densa 4,5 →
+  4,3). Tela da escala inalterada.
+- **Testes:** `verify-escala-folgas-mes.mjs` +3 (linha na impressão igual à
+  tela; abr/2027 sem linha) = 19; `verify-print-escala.mjs` +9 (nome longo
+  real de 34 caracteres nunca cortado) = 128. `npm test` 47/47;
+  `npm run validate` 55/55. Conferência visual: impressão de dez/2026 das 2
+  empresas montada em memória a partir da cópia de leitura — 1 página, 0 nomes
+  cortados, contador em todas as linhas.
+- **Dados:** nenhum dado alterado.
+- **Publicação:** pendente de autorização.
+
+## 2026-12-01 (11) — Aprovação da versão .05
+
+Usuário aprovou ("tudo certo, aprovado") a `20261201.05` (Escala: linha das
+datas sempre visível ao rolar). Só documentação; sem deploy. Mariana: cadastro
+correto (5x2); 18/12 o usuário lança manualmente se quiser.
+
 ## 2026-12-01 (10) — Escala: linha das datas sempre visível + diagnóstico Mariana
 
 Pedido: "a mariana, mesmo tendo definido em cadastro a folga às sexta-feira,

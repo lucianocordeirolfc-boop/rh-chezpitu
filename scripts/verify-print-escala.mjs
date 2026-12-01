@@ -51,7 +51,9 @@ function buildEmployees(total) {
   const list = [];
   for (let i = 0; i < total; i++) {
     list.push({
-      name: `Funcionário Sobrenome ${String(i + 1).padStart(2, "0")}`,
+      // A cada 5, um nome real longo (34 caracteres, maior da base em 2026-12)
+      // — nunca pode sair cortado (2026-12-01).
+      name: i % 5 === 2 ? `Claudiana da Conceição L. E. Santo${i}` : `Funcionário Sobrenome ${String(i + 1).padStart(2, "0")}`,
       department: SECTORS[i % SECTORS.length],
       shift: i % 2 ? "Manhã" : "Tarde"
     });
@@ -299,6 +301,7 @@ async function runCase(page, label, cfg) {
     const sectors = [...document.querySelectorAll(".sector-divider-print")];
     // getBoundingClientRect já considera o transform: scale aplicado à área.
     const overflowing = names.filter((n) => n.getBoundingClientRect().bottom > pageH + 1);
+    const cutNames = [...document.querySelectorAll(".print-emp-name-text")].filter((n) => n.scrollWidth > n.clientWidth + 1 || n.scrollHeight > n.clientHeight + 1).length;
     // Geometria das colunas (a escala se cancela na razão nome/dia).
     const headThs = [...document.querySelectorAll(".scale-print-table thead tr:last-child th")];
     const tableRect = document.querySelector(".scale-print-table").getBoundingClientRect();
@@ -323,6 +326,7 @@ async function runCase(page, label, cfg) {
       contHeight: Math.round(parseFloat(contCs.height)),
       employeeRows: names.length,
       overflowingRows: overflowing.length,
+      cutNames,
       sectorCount: sectors.length,
       hasLegend: !!document.querySelector(".scale-print-legend"),
       hasObs: !!document.querySelector(".scale-print-notes-print"),
@@ -348,6 +352,7 @@ async function runCase(page, label, cfg) {
 
   check(`Todos os ${totalCount} funcionários renderizados`, m.employeeRows === totalCount);
   check(`Nenhum funcionário cortado (todos dentro da página)`, m.overflowingRows === 0);
+  check(`Nome completo na coluna (nenhum nome cortado)`, m.cutNames === 0);
   check(`Coluna de funcionários sem inchar (razão nome/dia ${m.nameToDayRatio} < 5)`, m.nameToDayRatio > 0 && m.nameToDayRatio < 5);
   check(`Grade aproveita a largura (dia 01 logo após o nome; preenche ${m.gridFillPct}% ≥ 97%)`, m.gridFillPct >= 97);
   // Auto-fit medido no layout certo: a altura vista em mídia screen (momento em

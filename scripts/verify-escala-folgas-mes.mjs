@@ -6,7 +6,8 @@
  * Cobre: contagem F/D + FT (1 por semana) na linha; cores ok / falta / info;
  * mínimo proporcional com férias (*); dez/2026 informativo (não cobrado);
  * abr/2027 sem contador (volta a 5x2 semanal); atualiza com o rascunho da
- * edição; só exibição — nada é gravado.
+ * edição; mesma linha abaixo do nome na escala IMPRESSA (2026-12-01); só
+ * exibição — nada é gravado.
  *
  * Fixtures em memória — nunca a base de produção.
  * Uso: node scripts/verify-escala-folgas-mes.mjs
@@ -134,6 +135,14 @@ try {
   assert(/7 F\/D \+ 2 folga\(s\) trabalhada\(s\) \(FT\)/.test(get("Carla")?.title || ""), "Dica da Carla separa F/D e FT");
   assert(get("Dani")?.text === "Folgas: 2 de 4*" && /scale-month-rest-bad/.test(get("Dani").cls), `Dani (férias 01–15/01): mínimo proporcional 4 (${get("Dani")?.text})`);
   assert(/mínimo proporcional a 16 dia\(s\)/.test(get("Dani")?.title || ""), "Dica da Dani explica o proporcional");
+  const printRest = await page.evaluate(() =>
+    Object.fromEntries([...document.querySelectorAll(".scale-print-area .print-employee-name")].map((th) => [
+      th.querySelector(".print-emp-name-text").textContent.trim(), th.querySelector(".print-emp-rest")?.textContent.trim() || null
+    ]))
+  );
+  const printGet = (part) => Object.entries(printRest).find(([name]) => name.includes(part))?.[1];
+  assert(Object.keys(printRest).length === 4, "Impressão: 4 funcionários na folha");
+  assert(["Ana", "Bruno", "Carla", "Dani"].every((n) => printGet(n) === get(n)?.text), `Impressão: "Folgas: X de N" abaixo do nome igual à tela (${JSON.stringify(printRest)})`);
   const flags = await page.evaluate(() => document.querySelectorAll(".scale-5x2-flag").length);
   assert(flags === 0, "Meses do termo: o contador substitui a marca 'falta folga no mês'");
 
@@ -158,6 +167,7 @@ try {
   await page.evaluate(() => window.__render("2027-04"));
   b = await badges();
   assert(Object.values(b).every((x) => x === null), "Abr/2027: sem contador mensal (volta a 5x2 semanal)");
+  assert((await page.evaluate(() => document.querySelectorAll(".scale-print-area .print-emp-rest").length)) === 0, "Abr/2027: impressão sem linha de folgas");
   assert((await page.evaluate(() => document.querySelectorAll(".scale-5x2-flag").length)) > 0, "Abr/2027: marca 'falta folga (5x2)' semanal continua");
 
   console.log("[4] Integridade");
