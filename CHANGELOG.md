@@ -1,3 +1,5 @@
+2026-12-01 (13) - Aprovacao: 20261201.06 aprovada pelo usuario ("tudo certo")
+
 2026-12-01 (12) - Escala impressa: nome completo + "Folgas: X de 9" (20261201.06)
 - [VISUAL] Folha impressa: coluna de nomes 34mm, nome completo (ate 2 linhas), letras e linhas menores
 - [NOVO] "Folgas: X de N" abaixo do nome na impressao (meses do termo aditivo)

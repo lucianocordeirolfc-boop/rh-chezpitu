@@ -39,7 +39,7 @@
   Anteriores `.05`–`.07` aprovadas em 2026-11-29. Pendente: decidir
   compensações da Cinthia (Pengold) em dias de férias (01/07 e 03/07). Pendente do usuário: configurar Jéssica (Folga fixa Sábado + 2ª folga fixa Domingo) no Cadastro.
 
-## ▶ 2026-12-01 — `20261201.06` em produção — aguardando aprovação: escala impressa com nome completo + "Folgas: X de 9"
+## ▶ 2026-12-01 — `20261201.06` em produção — **aprovada pelo usuário em 2026-12-01**: escala impressa com nome completo + "Folgas: X de 9"
 
 - Commit `b76f30d` (+ carimbo), deploy e push. Coluna de nomes 34mm, fontes menores só na impressão, `printMonthlyRest`. Ver PROJECT_HISTORY 2026-12-01 (12).
 

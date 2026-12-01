@@ -7,6 +7,12 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-12-01 (13) — Aprovação da versão .06
+
+Usuário aprovou ("tudo certo") a `20261201.06` (escala impressa: nome
+completo + "Folgas: X de 9", letras e células menores). Só documentação; sem
+deploy.
+
 ## 2026-12-01 (12) — Escala impressa: nome completo + "Folgas: X de 9"
 
 Pedido: "na versão impressa da escala, não aparece a quantidade de folga abaixo
