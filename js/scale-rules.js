@@ -22,7 +22,7 @@
     "LICENÇA"
   ]);
 
-  const DEFAULT_WORKED_EXTRA = new Set(["TR", "TM", "MR", "MM", "MN", "TN", "NO", "NM", "NR", "FP"]);
+  const DEFAULT_WORKED_EXTRA = new Set(["TR", "TM", "MR", "MM", "MN", "TN", "NO", "NM", "NR", "FT", "FP"]);
 
   /** Férias e atestado não exigem cobertura TR/TM/MR */
   const COVERAGE_EXEMPT_CODES = new Set(["FÉRIAS", "ATESTADO"]);

@@ -3,6 +3,9 @@
   // short: rótulo abreviado das colunas (grade de Lançamentos, Resumo e PDF).
   const LANCAMENTO_FIELDS = [
     { key: "falta",            label: "Falta (dias)",           short: "Falta",              type: "number" },
+    // Desde 2026-12-01: folga trabalhada e paga em dobro (Termo Aditivo CCT
+    // 2026/2027, cl. 7ª; Súmula 146/TST) — código FT na Escala.
+    { key: "folgaTrabalhada",  label: "Folga Trabalhada (dias)", short: "Folga Trab.",       type: "number", integer: true },
     { key: "horaExtra",        label: "Hora Extra",             short: "H. Extra",           type: "time" },
     { key: "horaExtraNoturna", label: "Hora Extra Noturna",     short: "Hora Extra Noturna", type: "time", wide: true },
     { key: "gratificacao",     label: "Gratificação (R$)",      short: "Gratif.",            type: "number" },
@@ -91,7 +94,7 @@
           acc += parseFloat(lanc[f.key]) || 0;
         }
       });
-      totals[f.key] = f.type === "time" ? minutesToHora(acc) : formatMoney(acc);
+      totals[f.key] = f.type === "time" ? minutesToHora(acc) : f.integer ? formatInteger(acc) : formatMoney(acc);
     });
     return totals;
   }
@@ -146,6 +149,136 @@
       .sort(function (a, b) { return (a.name || "").localeCompare(b.name || "", "pt-BR"); });
   }
 
+  // ── Folgas trabalhadas (FT) lidas da Escala — somente leitura ──────────────
+  // Fonte: AppData.getScaleCode (mesma da grade da Escala). "FP" é o nome
+  // antigo do código (versão 20261201.01). Datas fora da regra da cl. 7ª
+  // (fora da Alta Temporada ou 2ª FT da mesma semana) vêm em `foraDaRegra`:
+  // continuam sendo folga trabalhada a pagar, só não contam no total de folgas.
+  var FT_CODES = { FT: true, FP: true };
+
+  function monthDates(yearMonth) {
+    var parts = String(yearMonth).split("-");
+    var last = new Date(Date.UTC(Number(parts[0]), Number(parts[1]), 0)).getUTCDate();
+    var list = [];
+    for (var d = 1; d <= last; d++) list.push(yearMonth + "-" + String(d).padStart(2, "0"));
+    return list;
+  }
+
+  function getFolgasTrabalhadas(company, yearMonth) {
+    var result = {};
+    if (!window.AppData || typeof AppData.getScaleCode !== "function") return result;
+    var data = AppData.getCompanyData(company);
+    if (!data || !data.employees) return result;
+    var dates = monthDates(yearMonth);
+    var codeOf = function (emp, date) {
+      try { return String(AppData.getScaleCode(emp, date, data) || "").trim(); } catch (e) { return ""; }
+    };
+    data.employees.forEach(function (emp) {
+      var ft = dates.filter(function (date) { return FT_CODES[codeOf(emp, date)]; });
+      if (!ft.length) return;
+      var foraDaRegra = [];
+      if (window.Scale5x2 && typeof Scale5x2.evaluateFlexMonth === "function") {
+        try {
+          foraDaRegra = Scale5x2.evaluateFlexMonth(emp, yearMonth, codeOf).ignoredPaidFolgas || [];
+        } catch (e) { foraDaRegra = []; }
+      }
+      result[emp.id] = { employeeId: emp.id, name: emp.name || emp.id, dates: ft, foraDaRegra: foraDaRegra };
+    });
+    return result;
+  }
+
+  function formatDayMonth(iso) {
+    var p = String(iso).split("-");
+    return p[2] + "/" + p[1];
+  }
+
+  // Situação do lançamento frente à Escala: confere / diverge / não lançado.
+  function folgaTrabalhadaStatus(qtdEscala, lancado) {
+    var l = parseFloat(lancado) || 0;
+    if (!qtdEscala && !l) return "";
+    if (!l) return "nao-lancado";
+    return l === qtdEscala ? "confere" : "diverge";
+  }
+
+  var FT_STATUS_LABEL = { confere: "Confere", diverge: "Diverge da Escala", "nao-lancado": "Não lançado" };
+
+  // Linhas do relatório: quem tem FT na Escala e/ou Folga Trabalhada lançada.
+  function folgaTrabalhadaRows(company, yearMonth) {
+    var escala = getFolgasTrabalhadas(company, yearMonth);
+    var lancMap = buildLancamentoMap(company, yearMonth);
+    var ids = Object.keys(escala);
+    Object.keys(lancMap).forEach(function (id) {
+      if ((parseFloat(lancMap[id].folgaTrabalhada) || 0) && ids.indexOf(id) < 0) ids.push(id);
+    });
+    return ids.map(function (id) {
+      var e = escala[id];
+      var qtd = e ? e.dates.length : 0;
+      var lancado = lancMap[id] ? parseFloat(lancMap[id].folgaTrabalhada) || 0 : 0;
+      return {
+        employeeId: id,
+        name: e ? e.name : getEmployeeName(company, id),
+        qtdEscala: qtd,
+        dates: e ? e.dates : [],
+        foraDaRegra: e ? e.foraDaRegra : [],
+        lancado: lancado,
+        status: folgaTrabalhadaStatus(qtd, lancado)
+      };
+    }).sort(function (a, b) { return String(a.name).localeCompare(String(b.name), "pt-BR"); });
+  }
+
+  function renderFolgaTrabalhadaDates(row) {
+    if (!row.dates.length) return "—";
+    return row.dates.map(function (d) {
+      return row.foraDaRegra.indexOf(d) >= 0 ? formatDayMonth(d) + "*" : formatDayMonth(d);
+    }).join(", ");
+  }
+
+  // Relatório "Folgas trabalhadas (FT)" — aba Resumo e PDF.
+  function renderFolgaTrabalhadaReport(company, yearMonth, forPrint) {
+    var rows = folgaTrabalhadaRows(company, yearMonth);
+    var title = "Folgas trabalhadas (FT) — " + getMonthName(yearMonth);
+    if (!rows.length) {
+      return forPrint ? "" :
+        '<section class="ft-report"><h4>' + title + '</h4>' +
+        '<p class="ft-report-empty">Nenhuma folga trabalhada (FT) na Escala nem lançada neste mês.</p></section>';
+    }
+    var anyFora = rows.some(function (r) { return r.foraDaRegra.length; });
+    var body = rows.map(function (r) {
+      return '<tr class="ft-row ft-' + (r.status || "vazio") + '">' +
+        '<td class="' + (forPrint ? "resumo-print-name" : "cell-name") + '">' + App.escapeHTML(App.formatDisplayName(r.name)) + '</td>' +
+        '<td class="cell-number">' + (r.qtdEscala || "—") + '</td>' +
+        '<td class="ft-dates">' + renderFolgaTrabalhadaDates(r) + '</td>' +
+        '<td class="cell-number">' + formatInteger(r.lancado) + '</td>' +
+        '<td class="ft-status">' + (FT_STATUS_LABEL[r.status] || "—") + '</td>' +
+      '</tr>';
+    }).join("");
+    var totalEscala = rows.reduce(function (acc, r) { return acc + r.qtdEscala; }, 0);
+    var totalLancado = rows.reduce(function (acc, r) { return acc + r.lancado; }, 0);
+    return '<section class="ft-report' + (forPrint ? " ft-report-print" : "") + '">' +
+      '<h4>' + title + '</h4>' +
+      '<p class="ft-report-note">Pagamento em dobro na folha do próprio mês (Termo Aditivo CCT 2026/2027, cl. 7ª; Súmula 146/TST).</p>' +
+      '<table class="' + (forPrint ? "resumo-print-table" : "data-table contador-table") + ' ft-report-table">' +
+        '<thead><tr><th>Funcionário</th><th>Na Escala (dias)</th><th>Datas</th><th>Lançado (dias)</th><th>Situação</th></tr></thead>' +
+        '<tbody>' + body + '</tbody>' +
+        '<tfoot><tr class="' + (forPrint ? "resumo-print-total" : "resumo-total-row") + '"><td>Total</td><td class="cell-number">' + (totalEscala || "—") + '</td><td></td><td class="cell-number">' + formatInteger(totalLancado) + '</td><td></td></tr></tfoot>' +
+      '</table>' +
+      (anyFora ? '<p class="ft-report-note">* Fora da regra da cl. 7ª (antes de 16/12/2026, depois de 31/03/2027 ou 2ª FT da mesma semana): é folga trabalhada a pagar, mas não conta no total de folgas do mês.</p>' : '') +
+    '</section>';
+  }
+
+  // Aviso na sub-aba Lançamentos: FT na Escala sem lançamento ou divergente.
+  function renderFolgaTrabalhadaPendencias(company, yearMonth) {
+    var pend = folgaTrabalhadaRows(company, yearMonth).filter(function (r) {
+      return r.status === "nao-lancado" || r.status === "diverge";
+    });
+    if (!pend.length) return "";
+    var items = pend.map(function (r) {
+      return '<li><strong>' + App.escapeHTML(App.formatDisplayName(r.name)) + '</strong> — Escala: ' + r.qtdEscala +
+        ' FT (' + renderFolgaTrabalhadaDates(r) + '); lançado: ' + (r.lancado || 0) + '</li>';
+    }).join("");
+    return '<div class="ft-pendencias"><strong>Folga trabalhada (FT) a conferir:</strong> a Escala tem folgas trabalhadas diferentes do lançado neste mês. Abra "+ Lançamento" para lançar.<ul>' + items + '</ul></div>';
+  }
+
   function getEmployeeName(company, employeeId) {
     var data = AppData.getCompanyData(company);
     if (!data || !data.employees) return employeeId;
@@ -163,7 +296,14 @@
     return n.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
 
+  function formatInteger(val) {
+    var n = parseFloat(val);
+    if (isNaN(n) || n === 0) return "—";
+    return String(Math.round(n * 100) / 100).replace(".", ",");
+  }
+
   function formatCellValue(val, field) {
+    if (field.integer) return formatInteger(val);
     if (field.type === "time") {
       if (!val || val === "0" || val === 0) return "—";
       return String(val);
@@ -285,6 +425,12 @@
 
     var fieldsHTML = LANCAMENTO_FIELDS.map(function (f) {
       var val = fieldInputValue(selected, f);
+      if (f.key === "folgaTrabalhada") {
+        return '<label class="popup-field">' + f.label +
+          '<input type="number" step="1" min="0" name="' + f.key + '" value="' + val + '" placeholder="0">' +
+          '<span class="popup-hint" id="ftEscalaHint">Selecione o funcionário para ver as folgas trabalhadas (FT) da Escala.</span>' +
+          '</label>';
+      }
       if (f.type === "time") {
         var timeVal = val || "";
         return '<label class="popup-field">' + f.label +
@@ -343,8 +489,35 @@
       });
     }
 
+    // Folga trabalhada: mostra o que a Escala tem (FT) e, se o campo ainda não
+    // foi lançado, já sugere a quantidade — o operador confere e salva.
+    var ftEscala = getFolgasTrabalhadas(company, yearMonth);
+    function showFtHint(empId, lanc) {
+      var hint = document.getElementById("ftEscalaHint");
+      var input = form.querySelector('[name="folgaTrabalhada"]');
+      if (!hint || !input) return;
+      if (!empId) {
+        hint.textContent = "Selecione o funcionário para ver as folgas trabalhadas (FT) da Escala.";
+        return;
+      }
+      var e = ftEscala[empId];
+      if (!e) {
+        hint.textContent = "Escala do mês: nenhuma folga trabalhada (FT).";
+        return;
+      }
+      hint.textContent = "Escala do mês: " + e.dates.length + " folga(s) trabalhada(s) (FT) — " +
+        renderFolgaTrabalhadaDates({ dates: e.dates, foraDaRegra: e.foraDaRegra }) + ".";
+      var jaLancado = lanc && (parseFloat(lanc.folgaTrabalhada) || 0);
+      if (!jaLancado && !input.value) {
+        input.value = String(e.dates.length);
+        hint.textContent += " Sugerido da Escala — confira e salve.";
+      }
+    }
+
     employeeSelect.addEventListener("change", function () {
-      fillFields(lancMap[employeeSelect.value] || null);
+      var lanc = lancMap[employeeSelect.value] || null;
+      fillFields(lanc);
+      showFtHint(employeeSelect.value, lanc);
     });
 
     // Máscara de digitação dos campos de horas (insere ":" automaticamente).
@@ -534,6 +707,7 @@
         '<tbody>' + rows + '</tbody>' +
         '<tfoot>' + totalRow + '</tfoot>' +
       '</table>' +
+      renderFolgaTrabalhadaReport(company, yearMonth, true) +
     '</div>';
   }
 
@@ -541,7 +715,8 @@
     var selectedCompany = AppData.getPrimaryPageCompany("contador");
     return '<div id="resumoGridContainer">' +
       renderResumoGrid(selectedCompany, yearMonth) +
-    '</div>';
+    '</div>' +
+    renderFolgaTrabalhadaReport(selectedCompany, yearMonth, false);
   }
 
   function bindResumoEvents(container, yearMonth) {
@@ -609,7 +784,9 @@
         toolbarRight +
       '</div>' +
       '<div id="contadorTabContent">' +
-        (activeTab === "lancamentos" ? renderLancamentosTable(company, yearMonth) : renderResumoTabContent(container, yearMonth)) +
+        (activeTab === "lancamentos"
+          ? renderFolgaTrabalhadaPendencias(company, yearMonth) + renderLancamentosTable(company, yearMonth)
+          : renderResumoTabContent(container, yearMonth)) +
       '</div>';
 
     container.innerHTML = html;
@@ -651,5 +828,11 @@
     renderContent(container, ym);
   }
 
-  window.ContadorModule = { render: render };
+  window.ContadorModule = {
+    render: render,
+    // Exposto para relatórios/testes (somente leitura).
+    getFolgasTrabalhadas: getFolgasTrabalhadas,
+    folgaTrabalhadaRows: folgaTrabalhadaRows,
+    LANCAMENTO_FIELDS: LANCAMENTO_FIELDS
+  };
 })();

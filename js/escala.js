@@ -125,6 +125,7 @@
   function displayCode(code) {
     if (code === "FOLGA") return "F";
     if (code === "DOM") return "D";
+    if (code === "FP") return "FT"; // nome antigo da folga trabalhada (20261201.01)
     return code;
   }
 
@@ -997,7 +998,7 @@
                 <span><i class="print-swatch code-dom">D</i> Folga de Domingo</span>
                 <span><i class="print-swatch code-ferias">FÉR</i> Férias</span>
                 <span><i class="print-swatch code-co">CO</i> Compensação de Feriado</span>
-                <span><i class="print-swatch code-fp">FP</i> Folga Paga</span>
+                <span><i class="print-swatch code-ft">FT</i> Folga Trabalhada</span>
                 <span><i class="print-swatch code-mm">MM</i> Manhã Manutenção</span>
                 <span><i class="print-swatch code-tm">TM</i> Tarde Manutenção</span>
                 <span><i class="print-swatch code-nm">NM</i> Noite Manutenção</span>
@@ -1130,8 +1131,8 @@
       }
       const total = result.violations.length;
       return total
-        ? `<div class="scale-5x2-banner scale-5x2-bad">${intro} ${total} funcionário(s) abaixo de ${result.required} folgas (F, D ou 1 FP por semana na Alta Temporada). Só aviso — não impede salvar.</div>`
-        : `<div class="scale-5x2-banner scale-5x2-ok">${intro} todos os funcionários com ${result.required} folgas no mês (F, D ou 1 FP por semana na Alta Temporada).</div>`;
+        ? `<div class="scale-5x2-banner scale-5x2-bad">${intro} ${total} funcionário(s) abaixo de ${result.required} folgas (F, D ou 1 FT por semana na Alta Temporada). Só aviso — não impede salvar.</div>`
+        : `<div class="scale-5x2-banner scale-5x2-ok">${intro} todos os funcionários com ${result.required} folgas no mês (F, D ou 1 FT por semana na Alta Temporada).</div>`;
     }
     if (!result.enforced) {
       if (scaleState.yearMonth < "2026-11") return "";
@@ -1169,7 +1170,7 @@
     const more = alerts.length > 12 ? `<li>… e mais ${alerts.length - 12} sequência(s).</li>` : "";
     const limit = Math.max(...alerts.map((item) => item.limit || 5));
     const title = limit >= 6
-      ? `<strong>Atenção — máximo de ${limit} dias seguidos (Termo Aditivo CCT, cl. 6ª, II):</strong> a folga (F ou D) deve cair até o ${limit + 1}º dia; folga paga (FP) conta como dia trabalhado (só aviso — não impede salvar).`
+      ? `<strong>Atenção — máximo de ${limit} dias seguidos (Termo Aditivo CCT, cl. 6ª, II):</strong> a folga (F ou D) deve cair até o ${limit + 1}º dia; folga trabalhada (FT) conta como dia trabalhado (só aviso — não impede salvar).`
       : `<strong>Atenção — folga no 6º dia:</strong> trabalhar no máximo 5 dias seguidos; uma das 2 folgas semanais (F ou D) deve cair no 6º dia (só aviso — não impede salvar).`;
     return `<div class="scale-5x2-banner scale-overload-warn">${title}<ul>${items}${more}</ul></div>`;
   }

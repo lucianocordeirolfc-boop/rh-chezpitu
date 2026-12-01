@@ -109,8 +109,10 @@ PROJECT_RULES.md → "Feriado já compensado é imutável".
 
 De 01/12/2026 a 31/03/2027 (cl. 6ª e 7ª): no lugar de 2 folgas por semana,
 total do mês — 9 folgas (30/31 dias), 8 (fevereiro), cobrado desde jan/2027;
-máximo de 6 dias seguidos; folga não passa para o mês seguinte; FP (folga
-paga) é dia trabalhado e conta no total só na Alta Temporada, 1 por semana.
+máximo de 6 dias seguidos; folga não passa para o mês seguinte; FT (folga
+trabalhada, paga em dobro; "FP" = nome antigo) é dia trabalhado e conta no
+total só na Alta Temporada, 1 por semana. O Contador lê as FT da Escala
+(campo "Folga Trabalhada" + relatório no Resumo/PDF), sem alterar a Escala.
 Fora da vigência: 5x2 semanal e 5 dias seguidos. Só alerta. Fonte única:
 `js/scale-5x2.js` (`FLEX_END` para prorrogar). Detalhamento: PROJECT_RULES.md
 → "Termo Aditivo à CCT 2026/2027".

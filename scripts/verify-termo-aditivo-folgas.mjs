@@ -10,10 +10,10 @@
  *    atestado, licença, suspensão, admissão/desligamento);
  *  - cl. 6ª, II: no máximo 6 dias seguidos (folga até o 7º); fora do termo, 5;
  *  - cl. 6ª, III: folga de um mês não completa o outro;
- *  - cl. 7ª: FP (folga paga) — dia trabalhado; conta no total só na Alta
+ *  - cl. 7ª: FT (folga trabalhada) — dia trabalhado; conta no total só na Alta
  *    Temporada (16/12/2026 a 31/03/2027) e no máximo 1 por semana (seg→dom);
  *    não interrompe a sequência de dias seguidos;
- *  - código FP no cadastro de códigos, VT e "dia trabalhado";
+ *  - código FT no cadastro de códigos, VT e "dia trabalhado";
  *  - tela da Escala: faixa/aviso mensal, nada bloqueia o Salvar.
  *
  * Fixtures em memória — nunca a base de produção.
@@ -161,46 +161,46 @@ console.log("[4] Dispensa proporcional");
   assert(atestado.required === 8, "1 dia de atestado em janeiro: floor(9 × 30/31) = 8");
 }
 
-// ── 5. Cl. 7ª — folga paga (FP) ─────────────────────────────────────────────
-console.log("[5] Folga paga (FP) — cl. 7ª");
+// ── 5. Cl. 7ª — folga trabalhada (FT) ─────────────────────────────────────────────
+console.log("[5] Folga trabalhada (FT) — cl. 7ª");
 {
-  assert(Scale5x2.PAID_FOLGA_CODE === "FP", "Código FP");
-  const emp = ativo("p", "Paulo FP");
-  // 5 folgas (F/D) + 4 FP (1 por semana) = 9.
+  assert(Scale5x2.PAID_FOLGA_CODE === "FT", "Código FT (folga trabalhada)");
+  const emp = ativo("p", "Paulo FT");
+  // 5 folgas (F/D) + 4 FT (1 por semana) = 9.
   const map = {
     p: {
       ...offDays("2027-01", [3, 10, 17, 24, 31], "DOM"),
-      ...offDays("2027-01", [6, 13, 20, 27], "FP")
+      ...offDays("2027-01", [6, 13, 20, 27], "FT")
     }
   };
   const ok = monthly("2027-01", [emp], byMap(map));
-  assert(ok.violations.length === 0, "5 folgas + 4 FP (1 por semana) = 9: OK");
+  assert(ok.violations.length === 0, "5 folgas + 4 FT (1 por semana) = 9: OK");
   const r = Scale5x2.evaluateFlexMonth(emp, "2027-01", byMap(map));
   assert(r.restDays === 5 && r.paidFolgas === 4, "Conta 5 folgas gozadas e 4 pagas");
-  // 2ª FP na mesma semana (seg 04 a dom 10) não conta.
+  // 2ª FT na mesma semana (seg 04 a dom 10) não conta.
   const twice = JSON.parse(JSON.stringify(map));
-  twice.p["2027-01-07"] = "FP";
+  twice.p["2027-01-07"] = "FT";
   delete twice.p["2027-01-31"];
   const r2 = Scale5x2.evaluateFlexMonth(emp, "2027-01", byMap(twice));
-  assert(r2.paidFolgas === 4 && r2.ignoredPaidFolgas.join() === "2027-01-07", "2ª FP da semana 04–10/01 ignorada");
+  assert(r2.paidFolgas === 4 && r2.ignoredPaidFolgas.join() === "2027-01-07", "2ª FT da semana 04–10/01 ignorada");
   assert(r2.missing === 1, "… e a folga que faltou continua faltando");
-  // FP na semana que atravessa o mês: a de 01/02 (seg) não vê a de 31/01 (dom, semana anterior).
-  const cross = Scale5x2.evaluateFlexMonth(emp, "2027-02", (e, d) => (d === "2027-02-03" ? "FP" : d === "2027-02-01" ? "FP" : ""));
-  assert(cross.paidFolgas === 1, "Semana 01–07/02: só 1 FP conta");
-  const prevWeek = Scale5x2.evaluateFlexMonth(emp, "2027-03", (e, d) => (d === "2027-03-01" || d === "2027-02-28" ? "FP" : ""));
-  assert(prevWeek.paidFolgas === 1, "FP de 28/02 (dom) é de outra semana: FP de 01/03 conta");
-  const sameWeekPrevMonth = Scale5x2.evaluateFlexMonth(emp, "2027-01", (e, d) => (d === "2026-12-29" || d === "2027-01-01" ? "FP" : ""));
-  assert(sameWeekPrevMonth.paidFolgas === 0, "FP de 29/12 já ocupa a semana 28/12–03/01: FP de 01/01 não conta");
+  // FT na semana que atravessa o mês: a de 01/02 (seg) não vê a de 31/01 (dom, semana anterior).
+  const cross = Scale5x2.evaluateFlexMonth(emp, "2027-02", (e, d) => (d === "2027-02-03" ? "FT" : d === "2027-02-01" ? "FT" : ""));
+  assert(cross.paidFolgas === 1, "Semana 01–07/02: só 1 FT conta");
+  const prevWeek = Scale5x2.evaluateFlexMonth(emp, "2027-03", (e, d) => (d === "2027-03-01" || d === "2027-02-28" ? "FT" : ""));
+  assert(prevWeek.paidFolgas === 1, "FT de 28/02 (dom) é de outra semana: FT de 01/03 conta");
+  const sameWeekPrevMonth = Scale5x2.evaluateFlexMonth(emp, "2027-01", (e, d) => (d === "2026-12-29" || d === "2027-01-01" ? "FT" : ""));
+  assert(sameWeekPrevMonth.paidFolgas === 0, "FT de 29/12 já ocupa a semana 28/12–03/01: FT de 01/01 não conta");
   // Fora da Alta Temporada não conta.
-  const early = Scale5x2.evaluateFlexMonth(emp, "2026-12", (e, d) => (d === "2026-12-09" || d === "2026-12-22" ? "FP" : ""));
-  assert(early.paidFolgas === 1 && early.ignoredPaidFolgas.join() === "2026-12-09", "FP em 09/12/2026 (antes da Alta Temporada) não conta; 22/12 conta");
-  // FP é dia trabalhado: não interrompe a sequência.
-  const run = { p: { ...offDays("2027-01", [3, 10], "DOM"), "2027-01-06": "FP" } };
+  const early = Scale5x2.evaluateFlexMonth(emp, "2026-12", (e, d) => (d === "2026-12-09" || d === "2026-12-22" ? "FT" : ""));
+  assert(early.paidFolgas === 1 && early.ignoredPaidFolgas.join() === "2026-12-09", "FT em 09/12/2026 (antes da Alta Temporada) não conta; 22/12 conta");
+  // FT é dia trabalhado: não interrompe a sequência.
+  const run = { p: { ...offDays("2027-01", [3, 10], "DOM"), "2027-01-06": "FT" } };
   const alerts = alertsFor("2027-01", emp, (e, d) => (d < "2027-01-03" || d > "2027-01-10" ? "FOLGA" : byMap(run)(e, d)));
-  assert(alerts.length === 0, "04–09/01 = 6 dias com FP no meio: dentro do limite de 6");
-  const run7 = (e, d) => (d < "2027-01-03" || d > "2027-01-10" ? "FOLGA" : d === "2027-01-03" ? "DOM" : d === "2027-01-06" ? "FP" : "");
+  assert(alerts.length === 0, "04–09/01 = 6 dias com FT no meio: dentro do limite de 6");
+  const run7 = (e, d) => (d < "2027-01-03" || d > "2027-01-10" ? "FOLGA" : d === "2027-01-03" ? "DOM" : d === "2027-01-06" ? "FT" : "");
   const a7 = alertsFor("2027-01", emp, run7);
-  assert(a7.length === 1 && a7[0].length === 7, "04–10/01 = 7 dias (FP no meio conta como trabalho): alerta");
+  assert(a7.length === 1 && a7[0].length === 7, "04–10/01 = 7 dias (FT no meio conta como trabalho): alerta");
 }
 
 // ── 6. Cl. 6ª, II — no máximo 6 dias seguidos ──────────────────────────────
@@ -231,12 +231,19 @@ console.log("[6] Máximo de 6 dias seguidos");
   assert(alertsFor("2027-01", emp, byMap(nineBadRun)).length === 1, "… mas 22 dias seguidos geram o alerta de dias seguidos");
 }
 
-// ── 7. Código FP no sistema ─────────────────────────────────────────────────
-console.log("[7] Código FP");
+// ── 7. Código FT no sistema (FP = nome antigo) ─────────────────────────────────────────────────
+console.log("[7] Código FT");
 {
-  const fp = AppData.SCALE_CODES.find((item) => item.code === "FP");
-  assert(Boolean(fp) && /Folga paga/.test(fp.label), `FP na lista de códigos da Escala (${fp?.label})`);
-  assert(AppData.VT_WORKED_CODES.has("FP"), "FP recebe VT (dia trabalhado — cl. 14ª)");
+  const ft = AppData.SCALE_CODES.find((item) => item.code === "FT");
+  assert(Boolean(ft) && /Folga trabalhada/.test(ft.label), `FT na lista de códigos da Escala (${ft?.label})`);
+  assert(!AppData.SCALE_CODES.some((item) => item.code === "FP"), "FP (nome antigo) fora da lista de códigos");
+  assert(AppData.VT_WORKED_CODES.has("FP") && AppData.isWorkedScaleCode("FP") === true, "FP antigo continua dia trabalhado (sinônimo de FT)");
+  {
+    const emp = ativo("l", "Legado FP");
+    const r = Scale5x2.evaluateFlexMonth(emp, "2027-01", (e, d) => (d === "2027-01-06" ? "FP" : d === "2027-01-07" ? "FT" : ""));
+    assert(r.paidFolgas === 1 && r.ignoredPaidFolgas.join() === "2027-01-07", "FP antigo conta como FT (e ocupa a semana)");
+  }
+  assert(AppData.VT_WORKED_CODES.has("FT"), "FT recebe VT (dia trabalhado — cl. 14ª)");
   assert(AppData.isWorkedScaleCode("FP") === true, "FP é dia trabalhado (feriado trabalhado / dashboards)");
   assert(!AppData.NOT_WORKED_SCALE_CODES.has("FP"), "FP fora dos códigos 'não trabalhado'");
   assert(typeof ScaleRules === "object", "scale-rules carregado com FP");
@@ -250,9 +257,9 @@ console.log("[8] Tela da Escala");
   assert(/result\.mode === "monthly"/.test(src) && /Termo Aditivo CCT 2026\/2027, cl\. 6ª/.test(src), "Faixa mensal do termo aditivo na Escala");
   assert(/abaixo de \$\{result\.required\} folgas no mês — termo aditivo CCT \(só aviso\)/.test(save), "Aviso mensal no Salvar");
   assert(!/return false/.test(save), "Nenhuma regra bloqueia o Salvar");
-  assert(/print-swatch code-fp/.test(src), "Legenda impressa inclui FP");
+  assert(/print-swatch code-ft">FT/.test(src), "Legenda impressa inclui FT");
   const css = fs.readFileSync(path.join(root, "css/escala-print.css"), "utf8");
-  assert(/\.code-fp \{/.test(css), "Cor do FP na impressão");
+  assert(/:is\(\.code-ft, \.code-fp\) \{/.test(css), "Cor do FT (e FP antigo) na impressão");
 }
 
 console.log(`\nResultado: ${passed} passou, ${failed} falhou\n`);

@@ -28,10 +28,11 @@
  *  - Cl. 6ª, III: folga não passa para o mês seguinte — cada mês conta só as
  *    próprias folgas.
  *  - Cl. 7ª: na Alta Temporada (16/12/2026 a 31/03/2027) 1 folga por semana
- *    pode ser convertida em pagamento (Súmula 146/TST): código "FP". O dia é
+ *    pode ser convertida em pagamento (Súmula 146/TST): código "FT" (folga
+ *    trabalhada; até 2026-12-01 chamado "FP", aceito como sinônimo). O dia é
  *    TRABALHADO (não interrompe a sequência de dias seguidos), mas conta no
- *    total de folgas do mês — no máximo 1 FP por semana (seg→dom). Fora da
- *    Alta Temporada, ou a 2ª FP da semana, não conta.
+ *    total de folgas do mês — no máximo 1 FT por semana (seg→dom). Fora da
+ *    Alta Temporada, ou a 2ª FT da semana, não conta.
  *  - Dispensas proporcionais: dias de FÉRIAS/ATESTADO/LICENÇA/SUSPENSÃO e dias
  *    fora do vínculo reduzem o mínimo na proporção dos dias elegíveis
  *    (arredondado para baixo).
@@ -53,7 +54,9 @@
   const FLEX_START = "2026-12-01";
   const FLEX_END = "2027-03-31";
   const FLEX_MONTHLY_FROM = "2027-01";
-  const PAID_FOLGA_CODE = "FP";
+  const PAID_FOLGA_CODE = "FT";
+  // "FP" = nome antigo (versão 20261201.01), lido como FT; não aparece na lista.
+  const PAID_FOLGA_CODES = new Set([PAID_FOLGA_CODE, "FP"]);
   const HIGH_SEASON_START = "2026-12-16";
   const HIGH_SEASON_END = "2027-03-31";
 
@@ -214,13 +217,13 @@
   }
 
   /**
-   * FP (folga paga, cl. 7ª) conta como folga do mês? Só na Alta Temporada e
-   * só a 1ª FP da semana (seg→dom), olhando também dias do mês vizinho.
+   * FT (folga trabalhada, cl. 7ª) conta como folga do mês? Só na Alta Temporada e
+   * só a 1ª FT da semana (seg→dom), olhando também dias do mês vizinho.
    */
   function paidFolgaCounts(employee, date, getCode) {
     if (!isHighSeason(date)) return false;
     for (let day = mondayOf(date); day < date; day = addDays(day, 1)) {
-      if (String(getCode(employee, day) ?? "").trim() === PAID_FOLGA_CODE && isHighSeason(day)) return false;
+      if (PAID_FOLGA_CODES.has(String(getCode(employee, day) ?? "").trim()) && isHighSeason(day)) return false;
     }
     return true;
   }
@@ -242,7 +245,7 @@
       if (isOutsideEmployment(employee, date) || EXEMPT_CODES.has(code)) return;
       eligibleDays += 1;
       if (REST_CODES.has(code)) restDays += 1;
-      else if (code === PAID_FOLGA_CODE) {
+      else if (PAID_FOLGA_CODES.has(code)) {
         if (paidFolgaCounts(employee, date, getCode)) paidFolgas += 1;
         else ignoredPaidFolgas.push(date);
       }
@@ -263,7 +266,7 @@
   function describeFlexViolation(name, yearMonth, result) {
     const total = result.restDays + result.paidFolgas;
     const falta = result.missing === 1 ? "falta 1 folga" : `faltam ${result.missing} folgas`;
-    const pagas = result.paidFolgas ? ` (${result.paidFolgas} paga(s) — FP)` : "";
+    const pagas = result.paidFolgas ? ` (${result.paidFolgas} trabalhada(s) paga(s) — FT)` : "";
     const proporcional = result.required !== result.base ? ` (proporcional a ${result.eligibleDays} dia(s) elegível(is))` : "";
     return `${name}: ${falta} no mês ${monthLabel(yearMonth)} — tem ${total}${pagas} de ${result.required}${proporcional}.`;
   }
@@ -560,7 +563,7 @@
   //  - Cobrada a partir da 1ª semana da 5x2 (21/12/2026). SÓ ALERTA — não
   //    impede salvar (decisão do usuário em 2026-11-29).
   //  - Desde 2026-12-01 (termo aditivo, cl. 6ª, II e 7ª): na vigência do termo
-  //    o limite é 6 dias seguidos (folga até o 7º dia). FP (folga paga) é dia
+  //    o limite é 6 dias seguidos (folga até o 7º dia). FT (folga trabalhada) é dia
   //    trabalhado e não interrompe a sequência. Fora da vigência: 5.
   const DEFAULT_MAX_CONSECUTIVE_WORK_DAYS = 5;
   const FLEX_MAX_CONSECUTIVE_WORK_DAYS = 6;
@@ -657,6 +660,7 @@
     FLEX_END,
     FLEX_MONTHLY_FROM,
     PAID_FOLGA_CODE,
+    PAID_FOLGA_CODES,
     HIGH_SEASON_START,
     HIGH_SEASON_END,
     monthlyRestRequired,

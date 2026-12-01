@@ -586,6 +586,20 @@
     font-size: 7pt !important;
   }
 
+  body.printing-contador .ft-report-print {
+    margin-top: 4mm !important;
+  }
+
+  body.printing-contador .ft-report-print h4 {
+    margin: 0 0 1mm !important;
+    font-size: 9pt !important;
+  }
+
+  body.printing-contador .ft-report-print .ft-report-note {
+    margin: 0 0 1.5mm !important;
+    font-size: 7pt !important;
+  }
+
   body.printing-contador .resumo-print-logo {
     max-width: 25mm !important;
     max-height: 15mm !important;

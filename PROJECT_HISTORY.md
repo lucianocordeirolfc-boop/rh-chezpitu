@@ -7,6 +7,31 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-12-01 (2) — FP vira FT + folga trabalhada no Informações Contador
+
+Pedido: "mude para FT, pode implementar a melhoria do relatório de folga
+trabalhada, aproveita e cria na aba informações ao contador (tanto em
+lançamentos quanto e resumo a opção de folga trabalhada)".
+
+- **Leitura da produção (somente leitura):** 571 lançamentos da escala, nenhum
+  FP/FT lançado — renome sem migração.
+- **FP → FT** (js/data.js, js/scale-rules.js, js/scale-5x2.js, js/escala.js,
+  css): código "FT — Folga trabalhada (paga — cl. 7ª)". "FP" continua aceito
+  como sinônimo (conta, recebe VT, aparece como FT), fora da lista de códigos.
+- **Informações Contador (js/contador.js, css/style.css, css/print.css):**
+  campo "Folga Trabalhada (dias)" em Lançamentos, pop-up, Resumo e PDF; pop-up
+  mostra as FT da Escala e sugere a quantidade quando o campo está vazio;
+  aviso "FT a conferir" na sub-aba Lançamentos; relatório "Folgas trabalhadas
+  (FT)" no Resumo e no PDF (Escala × lançado, situação, totais, * fora da
+  regra da cl. 7ª). A Escala só é lida.
+- **Testes:** novo `scripts/verify-contador-folga-trabalhada.mjs` (29,
+  navegador, módulos reais; incluído no validate); `verify-termo-aditivo-folgas`
+  (FT + FP antigo), `verify-contador-lancamento-popup` (11 colunas) e
+  `verify-print-escala-cores` (amostra FT) atualizados. `npm test` 47/47;
+  `npm run validate` 52/52. Capturas conferidas (Lançamentos, pop-up, Resumo).
+- **Dados:** nenhum dado gravado alterado.
+- **Publicação:** pendente de autorização.
+
 ## 2026-12-01 — Escala: Termo Aditivo CCT 2026/2027 (cl. 6ª e 7ª) — folgas no mês e 6 dias seguidos
 
 Pedido: aplicar à Escala de Folga as cláusulas 6ª e 7ª do Termo Aditivo à CCT

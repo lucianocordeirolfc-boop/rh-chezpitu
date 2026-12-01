@@ -196,8 +196,8 @@ try {
     assert(workHol.bg === "rgb(253, 236, 200)" && /217, 119, 6/.test(workHol.shadow), "dia trabalhado no feriado: tom âmbar claro + faixa");
     assert(m.cells["e1|2026-12-01"].adjust === "exact", "cores forçadas na impressão (print-color-adjust: exact)");
     const sw = Object.fromEntries(m.swatches.map((s) => [s.code, s.bg]));
-    // 13 amostras desde 2026-12-01: + FP (folga paga, Termo Aditivo CCT cl. 7ª).
-    assert(m.swatches.length === 13 && sw.FP === "rgb(244, 167, 122)" && sw.F === NAVY && sw.D === "rgb(234, 88, 12)" && sw.CO === "rgb(250, 204, 21)",
+    // 13 amostras desde 2026-12-01: + FT (folga trabalhada, Termo Aditivo CCT cl. 7ª).
+    assert(m.swatches.length === 13 && sw.FT === "rgb(244, 167, 122)" && sw.F === NAVY && sw.D === "rgb(234, 88, 12)" && sw.CO === "rgb(250, 204, 21)",
       "legenda com amostras nas cores dos códigos");
 
     const pdfPath = path.join(tmp, `${company.replace(/\s+/g, "-")}.pdf`);

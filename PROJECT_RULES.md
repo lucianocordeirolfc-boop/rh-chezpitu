@@ -456,13 +456,18 @@ bloqueia o Salvar.
 - **Cl. 6ª, II — máximo de 6 dias seguidos** (folga até o 7º dia), por data:
   6 dentro da vigência, 5 fora dela (regra anterior "folga no 6º dia").
 - **Cl. 6ª, III — sem transferência:** cada mês conta só as próprias folgas.
-- **Cl. 7ª — folga paga:** código **FP** ("Folga paga (trabalhada — cl. 7ª)").
-  Dia **trabalhado** (recebe VT, conta como trabalhado em feriado e
-  relatórios, não interrompe a sequência de dias seguidos) que **conta no total
-  de folgas do mês** só na Alta Temporada (16/12/2026 a 31/03/2027) e no
-  máximo **1 por semana** (seg→dom, olhando o mês vizinho). Fora disso, a FP
-  não conta (aparece em `ignoredPaidFolgas`). Pagamento em dobro na folha do
-  próprio mês (Súmula 146/TST) é fora do sistema.
+- **Cl. 7ª — folga trabalhada:** código **FT** ("Folga trabalhada (paga —
+  cl. 7ª)"). Na versão 20261201.01 chamava-se **FP**; renomeado a pedido do
+  usuário em 2026-12-01 (produção conferida sem nenhum FP lançado). "FP"
+  continua aceito como sinônimo (conta como FT, aparece como FT na grade), mas
+  não está na lista de códigos. Dia **trabalhado** (recebe VT, conta como
+  trabalhado em feriado e relatórios, não interrompe a sequência de dias
+  seguidos) que **conta no total de folgas do mês** só na Alta Temporada
+  (16/12/2026 a 31/03/2027) e no máximo **1 por semana** (seg→dom, olhando o
+  mês vizinho). Fora disso, a FT não conta no total (aparece em
+  `ignoredPaidFolgas`), mas continua sendo folga trabalhada a pagar. O
+  pagamento em dobro (Súmula 146/TST) vai para o Contador (ver "Folga
+  trabalhada no Contador").
 - **Fora da vigência** (abr/2027 em diante, salvo prorrogação) voltam a 5x2
   semanal e o limite de 5 dias; semanas que começam dentro da vigência ficam
   no total mensal (sem cobrança dupla).
@@ -631,7 +636,7 @@ Códigos importantes:
 - D = Domingo
 - FÉRIAS = Férias
 - CO = Folga compensatória
-- FP = Folga paga (trabalhada — Termo Aditivo CCT cl. 7ª; dia trabalhado que
+- FT = Folga trabalhada (paga — Termo Aditivo CCT cl. 7ª; "FP" = nome antigo; dia trabalhado que
   conta no total mensal de folgas na Alta Temporada, máx. 1 por semana)
 - TR = Tarde Recepção (turno comum)
 - TM = Tarde Manutenção (turno comum)
@@ -1043,6 +1048,31 @@ PDF e impressão devem usar os mesmos filtros exibidos na tela.
 Campos de horas (Hora Extra, Hora Extra Noturna e Ad. Noturno) usam digitação livre no formato
 `HH:MM`, aceitando de `00:00` até `200:00`. Não usar mais lista suspensa
 (`input type="time"`), que limitava a 23:59.
+
+### Folga trabalhada no Contador (desde 2026-12-01)
+
+Pedido do usuário: "mude para FT, pode implementar a melhoria do relatório de
+folga trabalhada, aproveita e cria na aba informações ao contador (tanto em
+lançamentos quanto e resumo a opção de folga trabalhada)".
+
+- Campo **"Folga Trabalhada (dias)"** (`folgaTrabalhada`, número inteiro) no
+  pop-up "+ Lançamento", na grade de Lançamentos (logo após Falta), no Resumo
+  e no PDF, com total. Lançamentos antigos sem o campo ficam como "—".
+- **A Escala é só lida** (`ContadorModule.getFolgasTrabalhadas`, via
+  `AppData.getScaleCode`): FT (e FP antigo) do mês por funcionário, com as
+  datas fora da regra da cl. 7ª marcadas com `*`.
+- **Pop-up:** ao escolher o funcionário mostra "Escala do mês: N folga(s)
+  trabalhada(s) (FT) — datas". Se o campo ainda não foi lançado, sugere N
+  (o operador confere e salva); valor já lançado nunca é sobrescrito.
+- **Lançamentos:** aviso "Folga trabalhada (FT) a conferir" com quem tem FT na
+  Escala não lançada ou diferente do lançado.
+- **Resumo e PDF:** relatório "Folgas trabalhadas (FT) — mês": funcionário,
+  dias na Escala, datas, dias lançados e situação (Confere / Diverge da
+  Escala / Não lançado), com totais e nota da Súmula 146.
+- Valor em R$ do pagamento em dobro não é calculado (fica com a folha).
+
+Cobertura: `scripts/verify-contador-folga-trabalhada.mjs` (navegador, módulos
+reais) e `scripts/verify-contador-lancamento-popup.mjs`.
 
 ## Proteção de lançamentos existentes (REGRA FIXA)
 

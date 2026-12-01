@@ -1583,7 +1583,7 @@ small.progress-hint.progress-tone-info {
 .code-folga { background: #e5f5ff; }
 .code-ferias { background: #e9f7ef; }
 .code-co { background: #fff4d8; }
-.code-fp { background: #fde3cf; }
+.code-ft, .code-fp { background: #fde3cf; }
 /* Manutenção — família azul */
 /* ─── Tag de feriado vinculado na célula CO ─── */
 .co-holiday-tag {
@@ -3079,6 +3079,51 @@ td.code-dom { background: #fff7e6; color: #b45309; }
   min-width: 80px;
 }
 
+/* Folga trabalhada (FT) — Termo Aditivo CCT 2026/2027, cl. 7ª (desde 2026-12-01) */
+.ft-report {
+  margin-top: 18px;
+}
+
+.ft-report h4 {
+  margin: 0 0 4px;
+  color: #133169;
+}
+
+.ft-report-note,
+.ft-report-empty {
+  margin: 4px 0 8px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.ft-report-table .ft-dates {
+  white-space: normal;
+  min-width: 160px;
+}
+
+.ft-report-table .ft-status {
+  font-weight: 600;
+}
+
+.ft-report-table .ft-confere .ft-status { color: #15803d; }
+.ft-report-table .ft-diverge .ft-status,
+.ft-report-table .ft-nao-lancado .ft-status { color: #c2410c; }
+
+.ft-pendencias {
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border-left: 4px solid #f4a77a;
+  border-radius: 6px;
+  background: #fde3cf;
+  color: #133169;
+  font-size: 0.85rem;
+}
+
+.ft-pendencias ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+
 .btn-icon {
   background: none;
   border: none;
@@ -4091,8 +4136,8 @@ body {
   .scale-table-v2 td.code-ferias .scale-cell-code { color: #ffffff; font-size: 0.66rem; }
   .scale-table-v2 td.code-co { background: #facc15; }
   .scale-table-v2 td.code-co .scale-cell-code { color: #422006; }
-  .scale-table-v2 td.code-fp { background: #f4a77a; }
-  .scale-table-v2 td.code-fp .scale-cell-code { color: #133169; font-weight: 700; }
+  .scale-table-v2 td.code-ft, .scale-table-v2 td.code-fp { background: #f4a77a; }
+  .scale-table-v2 td.code-ft .scale-cell-code, .scale-table-v2 td.code-fp .scale-cell-code { color: #133169; font-weight: 700; }
   .scale-table-v2 td.code-atestado { background: #7c3aed; }
   .scale-table-v2 td.code-atestado .scale-cell-code { color: #ffffff; font-size: 0.6rem; }
   .scale-table-v2 td.code-licenca { background: #a78bfa; }
@@ -4224,7 +4269,7 @@ body {
   .legend-compact .legend-item.code-dom { background: #ea580c; color: #ffffff; }
   .legend-compact .legend-item.code-ferias { background: #15803d; color: #ffffff; }
   .legend-compact .legend-item.code-co { background: #facc15; color: #422006; }
-  .legend-compact .legend-item.code-fp { background: #f4a77a; color: #133169; }
+  .legend-compact .legend-item.code-ft { background: #f4a77a; color: #133169; }
   .legend-compact .legend-item.code-atestado { background: #7c3aed; color: #ffffff; }
   .legend-compact .legend-item.code-falta { background: #dc2626; color: #ffffff; }
   .legend-compact .legend-item.code-suspensao { background: #7f1d1d; color: #ffffff; }
