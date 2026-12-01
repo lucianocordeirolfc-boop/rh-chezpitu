@@ -7,6 +7,13 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-12-01 (8) — Aprovação da versão .04
+
+Usuário aprovou ("tudo certo aprovado") a `20261201.04` (Escala: dia
+devolvido ao "Automático" não volta na sincronização — caso André Justo
+22/12). Só documentação; sem deploy. Pendente de decisão: geração automática
+pelo cadastro dá 8 folgas em alguns meses de 31 dias (termo pede 9).
+
 ## 2026-12-01 (7) — Escala: folga retirada voltava ao abrir (caso André Justo)
 
 Pedido: "foi alterado as folgas do andre justo em 22-12 neste computador, e

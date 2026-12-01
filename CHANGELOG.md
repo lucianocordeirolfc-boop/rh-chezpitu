@@ -1,3 +1,5 @@
+2026-12-01 (8) - Aprovacao: 20261201.04 aprovada pelo usuario ("tudo certo aprovado")
+
 2026-12-01 (7) - Escala: folga retirada nao volta ao abrir (20261201.04)
 - [CORRECAO] Dia devolvido ao "Automatico" (ou "Limpar mes") guarda marca de exclusao; a sincronizacao nao traz mais a folga antiga de volta (caso Andre Justo 22/12)
 - [TESTE] scripts/verify-escala-automatico-sync.mjs

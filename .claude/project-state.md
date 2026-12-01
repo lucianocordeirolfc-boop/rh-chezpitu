@@ -39,7 +39,7 @@
   Anteriores `.05`–`.07` aprovadas em 2026-11-29. Pendente: decidir
   compensações da Cinthia (Pengold) em dias de férias (01/07 e 03/07). Pendente do usuário: configurar Jéssica (Folga fixa Sábado + 2ª folga fixa Domingo) no Cadastro.
 
-## ▶ 2026-12-01 — `20261201.04` em produção (aguardando aprovação): "folga retirada voltava" (André Justo 22/12)
+## ▶ 2026-12-01 — `20261201.04` em produção — **aprovada pelo usuário em 2026-12-01**: "folga retirada voltava" (André Justo 22/12)
 
 - Commit `c89bae2` (+ carimbo), deploy e push feitos: marca de
   exclusão na escala manual (`stampMapMeta` markDeletion + `mergeTimestampedMap`
