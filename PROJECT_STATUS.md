@@ -9,14 +9,18 @@ Cursor: OK
 
 ## Status Geral
 
-**Versão:** 20261201.01 (Escala — Termo Aditivo CCT 2026/2027, cl. 6ª e 7ª)
+**Versão:** 20261201.02 (Contador — folga trabalhada FT; antes .01: Escala — Termo Aditivo CCT 2026/2027, cl. 6ª e 7ª)
 **Data:** 2026-12-01
 **Status:** ✅ Publicado em Produção (Firebase Hosting) — aguardando aprovação do usuário. `.07`, `.08` e `.09` (2026-11-30) aprovadas.
 
 ## Último Deploy
 
 Data: 01/12/2026
-Versão: 20261201.01 (Firebase Hosting — chez-pitu-rh), commit `acc5c91` (+ carimbo),
+Versão: 20261201.02 (Firebase Hosting — chez-pitu-rh), commit `058b0d2` (+ carimbo),
+push em `origin/main`. Código FP renomeado para FT (FP aceito como sinônimo);
+Informações Contador com "Folga Trabalhada (dias)" em Lançamentos/Resumo/PDF,
+sugestão pela Escala e relatório "Folgas trabalhadas (FT)".
+Anterior: 20261201.01 (Firebase Hosting — chez-pitu-rh), commit `acc5c91` (+ carimbo),
 push em `origin/main`. Escala segue o Termo Aditivo à CCT 2026/2027 (cl. 6ª e
 7ª): de 01/12/2026 a 31/03/2027 folgas contadas no mês (9; 8 em fevereiro,
 cobrado desde jan/2027), máximo de 6 dias seguidos, código FP (folga paga).

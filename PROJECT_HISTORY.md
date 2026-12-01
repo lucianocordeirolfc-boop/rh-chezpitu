@@ -30,7 +30,9 @@ lançamentos quanto e resumo a opção de folga trabalhada)".
   `verify-print-escala-cores` (amostra FT) atualizados. `npm test` 47/47;
   `npm run validate` 52/52. Capturas conferidas (Lançamentos, pop-up, Resumo).
 - **Dados:** nenhum dado gravado alterado.
-- **Publicação:** pendente de autorização.
+- **Publicação:** autorizada ("sim"). Versão **`20261201.02`**, commit
+  `058b0d2` (+ carimbo), Firebase Hosting, push em `origin/main`. Aguardando
+  aprovação do usuário (junto com a `20261201.01`).
 
 ## 2026-12-01 — Escala: Termo Aditivo CCT 2026/2027 (cl. 6ª e 7ª) — folgas no mês e 6 dias seguidos
 

@@ -1,3 +1,9 @@
+2026-12-01 (2) - Contador: folga trabalhada (FT) + FP renomeado para FT (20261201.02)
+- [ALTERACAO] Codigo da folga trabalhada/paga (cl. 7a) passa a ser FT; FP continua aceito como nome antigo
+- [NOVO] Informacoes Contador: campo "Folga Trabalhada (dias)" em Lancamentos, pop-up, Resumo e PDF
+- [NOVO] Pop-up mostra as FT da Escala e sugere a quantidade; aviso "FT a conferir" na aba Lancamentos
+- [NOVO] Relatorio "Folgas trabalhadas (FT)" no Resumo e no PDF: Escala x lancado, situacao e totais
+
 2026-12-01 - Escala: Termo Aditivo CCT 2026/2027 (cl. 6a e 7a) (20261201.01)
 - [REGRA] De 01/12/2026 a 31/03/2027 as folgas sao contadas no mes: 9 (meses de 30/31 dias) e 8 (fevereiro), cobrado desde jan/2027; CO nao conta; dispensa proporcional
 - [REGRA] Maximo de 6 dias seguidos sem folga na vigencia do termo (5 fora dela)
