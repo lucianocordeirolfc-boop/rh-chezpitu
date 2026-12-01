@@ -1,3 +1,5 @@
+2026-12-01 (3) - Aprovacao: 20261201.01 e 20261201.02 aprovadas pelo usuario ("tudo certo, aprovado")
+
 2026-12-01 (2) - Contador: folga trabalhada (FT) + FP renomeado para FT (20261201.02)
 - [ALTERACAO] Codigo da folga trabalhada/paga (cl. 7a) passa a ser FT; FP continua aceito como nome antigo
 - [NOVO] Informacoes Contador: campo "Folga Trabalhada (dias)" em Lancamentos, pop-up, Resumo e PDF

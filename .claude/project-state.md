@@ -12,9 +12,9 @@
 - **Branch atual:** `main` — sincronizado com `origin/main`
 - **Último commit de código:** `058b0d2` — feat(contador): folga trabalhada (FT)
   no Informações Contador + FP renomeado para FT (+ carimbo) — **`20261201.02`
-  em produção, aguardando aprovação**. Antes: `acc5c91` — feat(escala): Termo Aditivo CCT
+  em produção, aprovada pelo usuário em 2026-12-01**. Antes: `acc5c91` — feat(escala): Termo Aditivo CCT
   2026/2027 (cl. 6ª e 7ª) — folgas no mês (9/8), 6 dias seguidos, código FP
-  (+ carimbo) — **`20261201.01` em produção, aguardando aprovação**. Antes:
+  (+ carimbo) — **`20261201.01` aprovada em 2026-12-01**. Antes:
   `b3687db` — fix(feriados): data única de
   compensação também na sincronização (+ carimbo). Antes: `c268174` (`.08`,
   operador e data da compensação). `.07` (`c7f19a2`, hotfix
