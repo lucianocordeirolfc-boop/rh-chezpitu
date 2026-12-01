@@ -39,6 +39,14 @@
   Anteriores `.05`–`.07` aprovadas em 2026-11-29. Pendente: decidir
   compensações da Cinthia (Pengold) em dias de férias (01/07 e 03/07). Pendente do usuário: configurar Jéssica (Folga fixa Sábado + 2ª folga fixa Domingo) no Cadastro.
 
+## 🏁 Sessão 2026-12-01 (2ª) encerrada (após a `20261201.04`)
+
+- Concluído e aprovado: `.04` (marca de exclusão na escala manual).
+- Decisão do usuário: complementa ele mesmo as folgas do termo aditivo na
+  grade (jan/mar 2027 com 8 de 9) — não mexer na geração automática.
+- Pendente do usuário: Automático em 22/12 do André; pendências anteriores
+  seguem (Claudiana, Rosana 20–27/12, coberturas dez/2026, etc.).
+
 ## ▶ 2026-12-01 — `20261201.04` em produção — **aprovada pelo usuário em 2026-12-01**: "folga retirada voltava" (André Justo 22/12)
 
 - Commit `c89bae2` (+ carimbo), deploy e push feitos: marca de

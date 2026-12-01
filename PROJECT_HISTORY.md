@@ -7,6 +7,16 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-12-01 (9) — Encerramento da sessão (2ª)
+
+Sessão encerrada a pedido do usuário. Entregue e aprovado: `20261201.04`
+(Escala: dia devolvido ao "Automático" não volta na sincronização — caso André
+Justo 22/12). Verificação das regras da escala nas 2 empresas registrada em
+(7). Decisão do usuário: ele mesmo vai completar as folgas na grade para
+cumprir o termo aditivo (9/8 no mês) — NÃO alterar a geração automática.
+Pendente do usuário: refazer "Automático" em 22/12 do André, se ainda não
+feito. Só documentação; sem deploy.
+
 ## 2026-12-01 (8) — Aprovação da versão .04
 
 Usuário aprovou ("tudo certo aprovado") a `20261201.04` (Escala: dia
