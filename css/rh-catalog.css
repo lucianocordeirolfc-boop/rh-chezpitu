@@ -334,6 +334,33 @@
   font-size: 13px;
 }
 
+/* Tipo da vaga (Fixo / Temporário) ao lado do status (2026-12-01). */
+.vaga-type-pill {
+  border: 1px solid transparent;
+  font-weight: 800;
+}
+.vaga-type-fixo {
+  background: #e7edf8;
+  border-color: #b9c8e6;
+  color: #133169;
+}
+.vaga-type-temp {
+  background: #fff1e4;
+  border-color: #ffbc7d;
+  color: #8a4b12;
+}
+.vaga-type-outro {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #334155;
+}
+.vaga-type-vazio {
+  background: #fff;
+  border: 1px dashed #cbd5e1;
+  color: var(--muted);
+  font-weight: 600;
+}
+
 /* Etiqueta "Entrevista agendada" no espaço livre do topo do cartão. */
 .vaga-card-interviews {
   display: flex;

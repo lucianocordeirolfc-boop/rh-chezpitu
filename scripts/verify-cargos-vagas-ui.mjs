@@ -359,6 +359,35 @@ try {
   assert(s.includes("Garçom") && s.includes("CBO 5134-05") && s.includes("Urgente") && s.includes("Entrevistas") && s.includes("Ensino médio completo"), "vaga em cartão com CBO, prioridade, status e escolaridade");
   assert(["Atribuições do cargo", "Requisitos obrigatórios", "Requisitos desejáveis", "Requisitos diferenciais", "Observações / próxima ação"].every((t) => s.includes(t)), "cartão mostra atribuições, requisitos e observações em blocos");
 
+  // Tipo da vaga (Fixo / Temporário) ao lado do status (2026-12-01).
+  const typePill = () => $eval(() => {
+    const t = document.querySelector(".vaga-card-title");
+    const p = t.querySelector(".vaga-type-pill");
+    const pills = [...t.querySelectorAll(".rh-pill")].map((e) => e.textContent.trim());
+    return { text: p?.textContent.trim(), cls: p?.className || "", order: pills.join("|") };
+  });
+  s = await typePill();
+  assert(s.text === "Temporário" && /vaga-type-temp/.test(s.cls) && s.order === "Urgente|Entrevistas|Temporário", `cartão mostra o tipo ao lado de prioridade e status (${s.order})`);
+  for (const [type, label, cls] of [["CLT (fixo)", "Fixo", "vaga-type-fixo"], ["Estágio", "Estágio", "vaga-type-outro"], ["", "Tipo não informado", "vaga-type-vazio"]]) {
+    await $eval((t) => {
+      AppData.getCompanyData("Chez Pitu").vagas[0].contractType = t;
+      window.__render("quadro-vagas", "QuadroVagasModule");
+    }, type);
+    s = await typePill();
+    assert(s.text === label && s.cls.includes(cls), `tipo "${type || "(vazio)"}" aparece como "${label}"`);
+  }
+  await $eval(() => {
+    AppData.getCompanyData("Chez Pitu").vagas[0].contractType = "Temporário";
+    window.__render("quadro-vagas", "QuadroVagasModule");
+  });
+  s = await $eval(() => {
+    document.querySelector("[data-edit-vaga]").click();
+    const req = document.querySelector("#vagasForm [name='contractType']").required;
+    document.querySelector("#vagasPopup [data-close]").click();
+    return req;
+  });
+  assert(s === true, "formulário exige o tipo de contrato (vagas futuras sempre com tipo)");
+
   // Fases do processo seletivo (2026-12-01): datas no "Editar" da vaga.
   s = await $eval(() => [...document.querySelectorAll("[data-vaga-phases] .adm-step-label")].map((e) => e.textContent.trim()).join("|"));
   assert(s === "Divulgada|Entrevistas|Selecionado|ASO|Contabilidade", `cartão mostra as 5 fases do processo seletivo (${s})`);

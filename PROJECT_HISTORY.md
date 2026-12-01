@@ -7,6 +7,30 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-12-01 (19) — Quadro de Vagas: tipo Fixo / Temporário no cartão
+
+Pedido: "ao lado de cada vaga onde aparece urgente, aberta, colocar o tipo se
+fixo ou temporário, aplicar a todas as vagas existentes e futuras."
+
+- **js/quadro-vagas.js:** `contractPill` — etiqueta ao lado da prioridade e
+  do status, lida do campo "Tipo de contrato": "CLT (fixo)" → **Fixo**,
+  "Temporário" → **Temporário**, outros tipos com o próprio nome, vazio →
+  "Tipo não informado". "Tipo de contrato" passa a ser obrigatório no
+  formulário da vaga (vagas futuras sempre com tipo).
+- **css/rh-catalog.css:** cores da etiqueta (Fixo navy, Temporário pêssego).
+- **Existentes (produção, leitura):** 6 vagas, todas com tipo (Chez Pitu 3
+  CLT (fixo); Pengold 3 Temporário) — exibição automática, nenhum dado
+  alterado.
+- **Testes:** `verify-cargos-vagas-ui.mjs` +5 (103). `npm test` 47/47;
+  `npm run validate` 55/55. Captura conferida.
+- **Publicação:** pendente de autorização.
+
+## 2026-12-01 (18) — Aprovação da versão .08
+
+Usuário aprovou ("tudo certo, aprovado") a `20261201.08` (escala impressa:
+nome maior, folha mais alta, sem Instruções, legenda menor). Só
+documentação; sem deploy.
+
 ## 2026-12-01 (17) — Aprovação da versão .07
 
 Usuário aprovou ("esta aprovado o processo seletivo") a `20261201.07`

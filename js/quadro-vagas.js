@@ -208,6 +208,22 @@
       </div>`;
   }
 
+  /**
+   * Tipo da vaga ao lado da prioridade/status (2026-12-01): vem do campo
+   * "Tipo de contrato" — "CLT (fixo)" aparece como Fixo. Só exibição: vale
+   * para todas as vagas, existentes e futuras, sem alterar dado gravado.
+   */
+  const CONTRACT_PILL = {
+    "CLT (fixo)": { label: "Fixo", cls: "vaga-type-fixo" },
+    "Temporário": { label: "Temporário", cls: "vaga-type-temp" }
+  };
+
+  function contractPill(v) {
+    const type = String(v.contractType || "").trim();
+    const info = CONTRACT_PILL[type] || (type ? { label: type, cls: "vaga-type-outro" } : { label: "Tipo não informado", cls: "vaga-type-vazio" });
+    return `<span class="pill rh-pill vaga-type-pill ${info.cls}" title="Tipo de contrato: ${esc(type || "não informado")}">${esc(info.label)}</span>`;
+  }
+
   /** Bloco de texto do perfil (atribuições, requisitos, observações). */
   function perfilBlock(label, text, cls = "") {
     if (!String(text || "").trim()) return "";
@@ -248,7 +264,7 @@
               <div class="vaga-card-title">
                 <h3>${esc(v.role)}</h3>
                 ${cargo?.cbo ? `<span class="vaga-card-cbo">CBO ${esc(cargo.cbo)}</span>` : ""}
-                ${v.priority ? `<span class="vaga-card-priority">${pill(v.priority)}</span>` : ""} ${pill(v.status)}
+                ${v.priority ? `<span class="vaga-card-priority">${pill(v.priority)}</span>` : ""} ${pill(v.status)} ${contractPill(v)}
               </div>
               ${interviewBadgeHTML(co, v.id)}
               <div class="vaga-card-actions">
@@ -293,7 +309,8 @@
         <label>Quantidade<input name="quantity" type="number" min="1" value="${esc(v?.quantity || 1)}"></label>
       </div>
       <div class="func-form-row cols-3">
-        <label>Tipo de contrato<select name="contractType">${options(RhCatalog.CONTRACT_TYPES, v?.contractType)}</select></label>
+        <label>Tipo de contrato<select name="contractType" required>${options(RhCatalog.CONTRACT_TYPES, v?.contractType)}</select>
+          <small class="help-text">Aparece no cartão da vaga (Fixo / Temporário).</small></label>
         <label>Motivo da abertura<select name="reason">${options(RhCatalog.VAGA_REASONS, v?.reason)}</select></label>
         <label>Data de abertura<input type="date" name="openDate" value="${esc(v?.openDate || AppData.todayISO())}"></label>
       </div>
