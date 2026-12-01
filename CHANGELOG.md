@@ -1,3 +1,9 @@
+2026-12-01 (15) - Quadro de Vagas: fases do processo seletivo (20261201.07)
+- [NOVO] Cada vaga registra a data de: divulgada, realizacao de entrevistas, candidato selecionado (com nome), encaminhado para ASO e registro na contabilidade
+- [NOVO] Linha do tempo no cartao da vaga, Painel RH por fase e coluna "Fase do processo" no relatorio PDF
+- [REGRA] So acompanhamento: Status da vaga continua manual; Admissoes inalteradas
+- [TESTE] verify-quadro-vagas.mjs e verify-cargos-vagas-ui.mjs
+
 2026-12-01 (13) - Aprovacao: 20261201.06 aprovada pelo usuario ("tudo certo")
 
 2026-12-01 (12) - Escala impressa: nome completo + "Folgas: X de 9" (20261201.06)

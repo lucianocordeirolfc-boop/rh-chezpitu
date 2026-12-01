@@ -8,7 +8,7 @@
 ## Identificação
 
 - **Projeto:** RH Chez Pitu — Sistema de Gestão de Pessoal (SPA web)
-- **Versão atual:** `20261201.06` (exibida como `v2026.12.01.06`) — fonte: `js/version.js`
+- **Versão atual:** `20261201.07` (exibida como `v2026.12.01.07`) — fonte: `js/version.js`
 - **Branch atual:** `main` — sincronizado com `origin/main`
 - **Último commit de código:** `9064193` — feat(escala): contador "Folgas: X de 9"
   na linha do funcionário (+ carimbo) — **`20261201.03` em produção, aprovada pelo
@@ -38,6 +38,10 @@
   datas de compensação da Raquel (perdidas em 07/08), se o usuário as obtiver.
   Anteriores `.05`–`.07` aprovadas em 2026-11-29. Pendente: decidir
   compensações da Cinthia (Pengold) em dias de férias (01/07 e 03/07). Pendente do usuário: configurar Jéssica (Folga fixa Sábado + 2ª folga fixa Domingo) no Cadastro.
+
+## ▶ 2026-12-01 — `20261201.07` em produção — aguardando aprovação: Quadro de Vagas com fases do processo seletivo
+
+- Commit `91bd8ed` (+ carimbo), deploy e push. `VAGA_PHASES`/`vagaPhaseProgress` (rh-catalog.js), linha do tempo no cartão, Painel e PDF. Ver PROJECT_HISTORY 2026-12-01 (15).
 
 ## 🏁 Sessão 2026-12-01 (3ª) encerrada (após a `20261201.06`)
 

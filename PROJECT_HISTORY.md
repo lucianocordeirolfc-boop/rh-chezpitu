@@ -32,7 +32,9 @@ ASO, Registro contabilidade."
   `npm test` 47/47; `npm run validate` 55/55.
 - **Dados:** nenhum dado alterado (campos novos e opcionais; persistência,
   merge e Firebase cobertos por teste).
-- **Publicação:** pendente de autorização.
+- **Publicação:** autorizada ("sim"). Versão **`20261201.07`**, commit
+  `91bd8ed` (+ carimbo), Firebase Hosting, push em `origin/main`. Encerramento
+  anterior commitado em `342606b`. Aguardando aprovação do usuário.
 
 ## 2026-12-01 (14) — Encerramento da sessão (3ª)
 
