@@ -39,6 +39,15 @@
   Anteriores `.05`–`.07` aprovadas em 2026-11-29. Pendente: decidir
   compensações da Cinthia (Pengold) em dias de férias (01/07 e 03/07). Pendente do usuário: configurar Jéssica (Folga fixa Sábado + 2ª folga fixa Domingo) no Cadastro.
 
+## ▶ Em andamento 2026-12-01 — correção "folga retirada voltava" (André Justo 22/12)
+
+- Implementado e testado, **publicação pendente de autorização**: marca de
+  exclusão na escala manual (`stampMapMeta` markDeletion + `mergeTimestampedMap`
+  deletions) em js/data.js; teste `scripts/verify-escala-automatico-sync.mjs`
+  (no validate). Ver PROJECT_HISTORY 2026-12-01 (7).
+- Depois do deploy: usuário refaz Automático em 22/12 do André e recarrega os
+  outros PCs/abas.
+
 ## 🏁 Sessão 2026-12-01 encerrada (após a `20261201.03`)
 
 - Concluído e aprovado: `.01` (Escala segue o Termo Aditivo CCT 2026/2027,

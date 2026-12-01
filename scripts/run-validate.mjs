@@ -63,6 +63,7 @@ const SUITES = [
   { name: "Feriados — alerta 'Escala indica folga'", script: "scripts/verify-feriados-escala-folga.mjs" },
   { name: "Tombstones em todos os módulos", script: "scripts/verify-tombstones-sync.mjs" },
   { name: "Sincronização newer-wins", script: "scripts/verify-sync-newer-wins.mjs" },
+  { name: "Escala — Automático não volta na sincronização", script: "scripts/verify-escala-automatico-sync.mjs" },
   { name: "Sincronização — chaves, payload e relógio", script: "scripts/verify-sync-chaves.mjs" },
   { name: "Exclusão de funcionário em 24h", script: "scripts/verify-exclusao-24h.mjs" },
   { name: "Funcionário inativo na escala", script: "scripts/verify-inativo-escala.mjs" },

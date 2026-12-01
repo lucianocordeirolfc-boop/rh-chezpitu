@@ -7,6 +7,46 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-12-01 (7) — Escala: folga retirada voltava ao abrir (caso André Justo)
+
+Pedido: "foi alterado as folgas do andre justo em 22-12 neste computador, e
+salvo a escala. ao abrir o sistema, a folga sempre volta. Corrija essa
+inconsistência e faça uma verificação das regras da escala de folga para as 2
+empresas."
+
+- **Diagnóstico (produção, só leitura):** `escalas/Chez Pitu` ainda tem
+  `func-mpd4ntn5-0pqlq|2026-12-22 = FOLGA` com carimbo de 29/11/2026 17:12;
+  a FOLGA de 28/12 (01/12 11:33) chegou. Ou seja: a troca 22/12 → 28/12 foi
+  salva, mas a RETIRADA de 22/12 se perdeu.
+- **Causa raiz:** voltar o dia ao "Automático" (e "Limpar mês") apagava a chave
+  de `manualScale` E o carimbo em `manualScaleMeta` (`stampMapMeta`). O merge
+  com o Firebase/outro PC (`mergeTimestampedMap`, união) não tinha como saber
+  que houve exclusão e trazia a FOLGA antiga de volta — na abertura
+  (`bootstrap` → merge → reenvio) ou por outro computador/aba aberto com a
+  base antiga. Atingia qualquer funcionário e as 2 empresas.
+- **Correção (js/data.js):** marca de exclusão — "Automático" grava o carimbo
+  sem valor (`stampMapMeta(..., { markDeletion })`); `mergeTimestampedMap`
+  com `{ deletions: true }` (só na escala manual) faz a exclusão mais recente
+  vencer o valor antigo, e um lançamento posterior vencer a marca. Empate
+  mantém o local; VT inalterado; CO sem feriado continua sem marca.
+- **Testes:** novo `scripts/verify-escala-automatico-sync.mjs` (22; o código
+  antigo falha em 8 — reproduz o caso). `npm test` 47/47; `npm run validate`
+  54/54.
+- **Dados:** nenhum dado de produção alterado. Após a publicação o usuário
+  precisa refazer a retirada da FOLGA de 22/12 do André (Editar escala →
+  Automático → Salvar), com os outros computadores/abas recarregados na versão
+  nova (versão antiga em outro PC ainda pode devolver a folga).
+- **Verificação das regras (cópia da produção em memória, dez/2026–mar/2027):**
+  Chez Pitu — dez: Claudiana 9 dias seguidos (23–31/12, já pendente), Rosana
+  domingos 20/12 e 27/12 trabalhados, 8 coberturas sem código, 2 dias com 3 de
+  folga no setor; jan: 4 com 8 de 9 folgas (Catherina, Claudiana, Renan,
+  Verônica), Claudiana 12 dias e Rosana 7 dias seguidos na virada; mar: 3 com 8
+  de 9 (Jéssica, Rosiane, Tatiane). Pengold — sem dias seguidos/cobertura;
+  jan: 3 com 8 de 9 (Aliciane, Ana Paula, Gabriel); mar: 2 (Cleyton, Hyorram).
+  Fevereiro ok nas duas. Compensação sem CO: 0. Regras aplicadas pelo mesmo
+  código nas 2 empresas (postos de cobertura só existem na Chez Pitu).
+- **Publicação:** pendente de autorização.
+
 ## 2026-12-01 (6) — Encerramento da sessão
 
 Sessão encerrada a pedido do usuário. Entregue e aprovado: `20261201.01`

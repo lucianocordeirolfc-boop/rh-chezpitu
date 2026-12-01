@@ -524,6 +524,19 @@ Vigente desde 2026-11-17, a pedido do usuário (EC 141/2026, art. 7º, XV).
 
 Cobertura: `scripts/verify-escala-5x2.mjs`, `scripts/verify-escala-editar-salvar.mjs`.
 
+### "Automático" propaga entre computadores (REGRA FIXA desde 2026-12-01)
+
+Caso André Justo (FOLGA de 22/12/2026 que voltava ao abrir). Voltar um dia ao
+"Automático" (ou "Limpar mês") é exclusão do usuário: a chave sai de
+`manualScale`, mas o carimbo FICA em `manualScaleMeta` (meta sem valor = marca
+de exclusão). No merge (`mergeTimestampedMap` com `{ deletions: true }`, só na
+escala manual) a exclusão mais recente vence o lançamento antigo do outro lado;
+lançamento posterior vence a marca; empate mantém o local. Proibido apagar o
+carimbo ao remover lançamento manual por ação do usuário — o merge (união)
+ressuscitaria o valor do Firebase. Rotinas automáticas não deixam marca.
+
+Cobertura: `scripts/verify-escala-automatico-sync.mjs`.
+
 ### Folga no 6º dia — máx. 5 dias seguidos (ALERTA, desde 2026-11-29)
 
 > Desde 2026-12-01, na vigência do Termo Aditivo (01/12/2026 a 31/03/2027) o

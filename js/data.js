@@ -1129,18 +1129,33 @@
    *  - chave nova em apenas um lado → propaga (união);
    *  - chave nos dois lados → vence o `updatedAt` maior (newer-wins);
    *  - empate ou sem meta (dados legados) → mantém o LOCAL (sem regressão).
-   * Retorna { values, meta } já mesclados. Exclusões não são propagadas (mesma
-   * política dos demais merges); metadados órfãos são ignorados no cálculo.
+   * Retorna { values, meta } já mesclados. Sem `options.deletions`, exclusões
+   * não são propagadas e metadados órfãos são ignorados (VT).
+   *
+   * Com `options.deletions` (escala manual, desde 2026-12-01): meta SEM valor é
+   * a MARCA DE EXCLUSÃO gravada quando o usuário volta o dia ao "Automático"
+   * (ou "Limpar mês"). A exclusão vence o valor do outro lado quando é mais
+   * recente; um lançamento posterior à exclusão vence a marca. Antes, a união
+   * ressuscitava o lançamento antigo do Firebase na abertura (caso André Justo,
+   * FOLGA de 22/12/2026 que "sempre voltava").
    */
-  function mergeTimestampedMap(localMap = {}, remoteMap = {}, localMeta = {}, remoteMeta = {}) {
+  function mergeTimestampedMap(localMap = {}, remoteMap = {}, localMeta = {}, remoteMeta = {}, options = {}) {
     const values = { ...remoteMap, ...localMap };
     const meta = {};
-    Object.keys(values).forEach((key) => {
-      const lt = Number(localMeta[key]) || 0;
-      const rt = Number(remoteMeta[key]) || 0;
+    const keys = options.deletions
+      ? new Set([...Object.keys(values), ...Object.keys(localMeta || {}), ...Object.keys(remoteMeta || {})])
+      : new Set(Object.keys(values));
+    keys.forEach((key) => {
+      const lt = Number(localMeta?.[key]) || 0;
+      const rt = Number(remoteMeta?.[key]) || 0;
       const hasLocal = Object.prototype.hasOwnProperty.call(localMap, key);
       const hasRemote = Object.prototype.hasOwnProperty.call(remoteMap, key);
       if (hasLocal && hasRemote && rt > lt) values[key] = remoteMap[key];
+      if (options.deletions) {
+        // Marca de exclusão (meta sem valor) mais recente que o valor do outro lado.
+        if (hasLocal && !hasRemote && rt > lt) delete values[key];
+        if (!hasLocal && hasRemote && lt > rt) delete values[key];
+      }
       const winner = Math.max(lt, rt);
       if (winner) meta[key] = winner;
     });
@@ -2507,12 +2522,14 @@
       merged.valeTransporte.discountValues[company] = discountMerge.values;
       merged.valeTransporte.discountValuesMeta[company] = discountMerge.meta;
 
-      // Escala manual: newer-wins por chave (employeeId|data) via manualScaleMeta.
+      // Escala manual: newer-wins por chave (employeeId|data) via manualScaleMeta,
+      // com marca de exclusão (volta ao Automático propaga entre PCs).
       const manualScaleMerge = mergeTimestampedMap(
         localCo.manualScale || {},
         remoteCo.manualScale || {},
         localCo.manualScaleMeta || {},
-        remoteCo.manualScaleMeta || {}
+        remoteCo.manualScaleMeta || {},
+        { deletions: true }
       );
 
       merged.companies[company] = {
@@ -5871,9 +5888,14 @@
    * conforme a chave exista ou não no mapa de valores. Usado para resolução
    * newer-wins por chave (escala manual e VT) na sincronização entre PCs.
    */
-  function stampMapMeta(metaMap, valueMap, key) {
+  /**
+   * Carimba a chave alterada. `options.markDeletion`: chave removida por ação do
+   * usuário guarda o carimbo SEM valor (marca de exclusão — ver
+   * mergeTimestampedMap); sem a opção, chave removida perde o carimbo.
+   */
+  function stampMapMeta(metaMap, valueMap, key, options = {}) {
     if (!metaMap) return;
-    if (Object.prototype.hasOwnProperty.call(valueMap || {}, key)) {
+    if (Object.prototype.hasOwnProperty.call(valueMap || {}, key) || options.markDeletion) {
       metaMap[key] = now();
     } else {
       delete metaMap[key];
@@ -5961,7 +5983,9 @@
       }
     }
 
-    stampMapMeta(data.manualScaleMeta, data.manualScale, key);
+    // "Automático" (e "Limpar mês") é exclusão do usuário: fica a marca para o
+    // merge com o Firebase/outros PCs não trazer o lançamento antigo de volta.
+    stampMapMeta(data.manualScaleMeta, data.manualScale, key, { markDeletion: code === "__AUTO__" });
     return { coWarning };
   }
 
