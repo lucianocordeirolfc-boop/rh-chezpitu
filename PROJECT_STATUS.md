@@ -9,14 +9,17 @@ Cursor: OK
 
 ## Status Geral
 
-**Versão:** 20261201.02 (Contador — folga trabalhada FT; antes .01: Escala — Termo Aditivo CCT 2026/2027, cl. 6ª e 7ª)
+**Versão:** 20261201.03 (Escala — contador "Folgas: X de 9" na linha; .02: Contador — folga trabalhada FT; .01: Escala — Termo Aditivo CCT 2026/2027)
 **Data:** 2026-12-01
-**Status:** ✅ Publicado em Produção (Firebase Hosting) — **aprovado pelo usuário** em 2026-12-01 (`20261201.01` e `.02`).
+**Status:** ✅ Publicado em Produção (Firebase Hosting) — `20261201.03` aguardando aprovação do usuário. `20261201.01` e `.02` aprovadas em 2026-12-01.
 
 ## Último Deploy
 
 Data: 01/12/2026
-Versão: 20261201.02 (Firebase Hosting — chez-pitu-rh), commit `058b0d2` (+ carimbo),
+Versão: 20261201.03 (Firebase Hosting — chez-pitu-rh), commit `9064193` (+ carimbo),
+push em `origin/main`. Escala mostra "Folgas: X de 9" na linha de cada
+funcionário nos meses do Termo Aditivo (só exibição).
+Anterior: 20261201.02 (Firebase Hosting — chez-pitu-rh), commit `058b0d2` (+ carimbo),
 push em `origin/main`. Código FP renomeado para FT (FP aceito como sinônimo);
 Informações Contador com "Folga Trabalhada (dias)" em Lançamentos/Resumo/PDF,
 sugestão pela Escala e relatório "Folgas trabalhadas (FT)".

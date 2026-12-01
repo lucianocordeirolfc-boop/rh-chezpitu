@@ -1,3 +1,8 @@
+2026-12-01 (4) - Escala: contador "Folgas: X de 9" na linha do funcionario (20261201.03)
+- [NOVO] Meses do Termo Aditivo (dez/2026 a mar/2027): cada funcionario mostra as folgas do mes contra o minimo (9; 8 em fevereiro; proporcional com ferias)
+- [VISUAL] Verde = cumprido, vermelho = falta, azul = dez/2026 (transicao); dica detalha F/D, FT e o que falta
+- [REGRA] So exibicao; acompanha o rascunho da edicao; fora do termo volta a marca semanal 5x2
+
 2026-12-01 (3) - Aprovacao: 20261201.01 e 20261201.02 aprovadas pelo usuario ("tudo certo, aprovado")
 
 2026-12-01 (2) - Contador: folga trabalhada (FT) + FP renomeado para FT (20261201.02)

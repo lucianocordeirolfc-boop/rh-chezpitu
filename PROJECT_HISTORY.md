@@ -23,7 +23,9 @@ escala).
   incluído no validate). `npm test` 47/47; `npm run validate` 53/53. Captura
   conferida.
 - **Dados:** nenhum dado alterado (só exibição).
-- **Publicação:** pendente de autorização.
+- **Publicação:** autorizada ("sim"). Versão **`20261201.03`**, commit
+  `9064193` (+ carimbo), Firebase Hosting, push em `origin/main`. Aguardando
+  aprovação do usuário. Aprovação da `.01`/`.02` commitada em `fc7c786`.
 
 ## 2026-12-01 (3) — Aprovação das versões .01 e .02
 
