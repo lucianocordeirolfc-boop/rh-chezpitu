@@ -37,8 +37,11 @@ padrão.
 - **Dados:** nenhum dado gravado alterado; geração automática pelo cadastro
   não mudou.
 - Docs: PROJECT_RULES.md ("Termo Aditivo à CCT 2026/2027"), CLAUDE.md.
-- Pendências: sem commit/deploy (aguarda autorização); Termo de Concordância
-  por funcionário não é controlado pelo sistema.
+- **Publicação:** autorizada ("sim, pode fazer o commit, deploy e push").
+  Versão **`20261201.01`**, commit `acc5c91` (+ carimbo), Firebase Hosting,
+  push em `origin/main`. Aguardando aprovação do usuário.
+- Pendência: Termo de Concordância por funcionário não é controlado pelo
+  sistema.
 
 ## 2026-11-30 (16) — Encerramento da sessão (3ª)
 

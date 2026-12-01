@@ -1,3 +1,9 @@
+2026-12-01 - Escala: Termo Aditivo CCT 2026/2027 (cl. 6a e 7a) (20261201.01)
+- [REGRA] De 01/12/2026 a 31/03/2027 as folgas sao contadas no mes: 9 (meses de 30/31 dias) e 8 (fevereiro), cobrado desde jan/2027; CO nao conta; dispensa proporcional
+- [REGRA] Maximo de 6 dias seguidos sem folga na vigencia do termo (5 fora dela)
+- [NOVO] Codigo FP (folga paga, cl. 7a): dia trabalhado que conta no total do mes na Alta Temporada, 1 por semana
+- [ALERTA] Faixa "Folgas do mes" na Escala e aviso no Salvar (nada bloqueia); fora do termo volta a 5x2 semanal
+
 2026-11-30 (15) - Aprovacao: 20261130.08 e 20261130.09 aprovadas pelo usuario ("tudo certo")
 
 2026-11-30 (14) - Feriados: data unica de compensacao tambem na sincronizacao (20261130.09)

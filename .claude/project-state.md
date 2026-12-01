@@ -8,9 +8,12 @@
 ## Identificação
 
 - **Projeto:** RH Chez Pitu — Sistema de Gestão de Pessoal (SPA web)
-- **Versão atual:** `20261130.09` (exibida como `v2026.11.30.09`) — fonte: `js/version.js`
+- **Versão atual:** `20261201.01` (exibida como `v2026.12.01.01`) — fonte: `js/version.js`
 - **Branch atual:** `main` — sincronizado com `origin/main`
-- **Último commit de código:** `b3687db` — fix(feriados): data única de
+- **Último commit de código:** `acc5c91` — feat(escala): Termo Aditivo CCT
+  2026/2027 (cl. 6ª e 7ª) — folgas no mês (9/8), 6 dias seguidos, código FP
+  (+ carimbo) — **`20261201.01` em produção, aguardando aprovação**. Antes:
+  `b3687db` — fix(feriados): data única de
   compensação também na sincronização (+ carimbo). Antes: `c268174` (`.08`,
   operador e data da compensação). `.07` (`c7f19a2`, hotfix
   abertura lenta) e `.06` (`31ef4de`, feriados futuros) **aprovadas** em 2026-11-30.

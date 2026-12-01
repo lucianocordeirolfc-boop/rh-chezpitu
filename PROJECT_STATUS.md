@@ -9,14 +9,18 @@ Cursor: OK
 
 ## Status Geral
 
-**Versão:** 20261130.09 (Feriados — data única de compensação também na sincronização)
-**Data:** 2026-11-30
-**Status:** ✅ Publicado em Produção (Firebase Hosting) — **aprovado pelo usuário** em 2026-11-30 (`.07`, `.08` e `.09`).
+**Versão:** 20261201.01 (Escala — Termo Aditivo CCT 2026/2027, cl. 6ª e 7ª)
+**Data:** 2026-12-01
+**Status:** ✅ Publicado em Produção (Firebase Hosting) — aguardando aprovação do usuário. `.07`, `.08` e `.09` (2026-11-30) aprovadas.
 
 ## Último Deploy
 
-Data: 30/11/2026
-Versão: 20261130.09 (Firebase Hosting — chez-pitu-rh), commit `b3687db` (+ carimbo),
+Data: 01/12/2026
+Versão: 20261201.01 (Firebase Hosting — chez-pitu-rh), commit `acc5c91` (+ carimbo),
+push em `origin/main`. Escala segue o Termo Aditivo à CCT 2026/2027 (cl. 6ª e
+7ª): de 01/12/2026 a 31/03/2027 folgas contadas no mês (9; 8 em fevereiro,
+cobrado desde jan/2027), máximo de 6 dias seguidos, código FP (folga paga).
+Só alerta. Anterior: 20261130.09 (Firebase Hosting — chez-pitu-rh), commit `b3687db` (+ carimbo),
 push em `origin/main`. Merge entre PCs: a data de compensação informada por
 último vence (não ressuscita data apagada/trocada); aviso "Mesma data de
 compensação em 2 feriados" no Controle de Feriados. Dado: Evania corrigida
