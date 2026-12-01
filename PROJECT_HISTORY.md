@@ -37,7 +37,9 @@ podem ser menores."
   `verify-escala-observacoes.mjs` (400 caracteres cabem) ok;
   `verify-print-escala.mjs` 128. `npm test` 47/47; `npm run validate` 55/55.
 - **Dados:** nenhum dado alterado.
-- **Publicação:** pendente de autorização.
+- **Publicação:** autorizada ("sim"). Versão **`20261201.08`**, commit
+  `d1f3f63` (+ carimbo), Firebase Hosting, push em `origin/main`. Aprovação
+  da `.07` em `3940af1`. Aguardando aprovação do usuário.
 
 ## 2026-12-01 (15) — Quadro de Vagas: fases do processo seletivo
 

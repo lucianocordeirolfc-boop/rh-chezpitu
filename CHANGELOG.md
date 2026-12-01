@@ -1,3 +1,9 @@
+2026-12-01 (16) - Escala impressa: nome maior e folha mais alta (20261201.08)
+- [VISUAL] Nome do funcionario maior (coluna 40mm, 6,6pt); cabecalho, observacoes/assinatura e legenda compactos
+- [REMOVIDO] Quadro "Instrucoes" da folha impressa
+- [NOVO] Linhas crescem para ocupar a folha quando sobra altura (max. 9mm)
+- [TESTE] verify-escala-folgas-mes.mjs (folha real)
+
 2026-12-01 (17) - Aprovacao: 20261201.07 aprovada pelo usuario ("esta aprovado o processo seletivo")
 
 2026-12-01 (15) - Quadro de Vagas: fases do processo seletivo (20261201.07)
