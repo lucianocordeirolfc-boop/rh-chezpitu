@@ -1,3 +1,5 @@
+2026-12-01 (18) - Aprovacao: 20261201.08 aprovada pelo usuario ("tudo certo, aprovado")
+
 2026-12-01 (16) - Escala impressa: nome maior e folha mais alta (20261201.08)
 - [VISUAL] Nome do funcionario maior (coluna 40mm, 6,6pt); cabecalho, observacoes/assinatura e legenda compactos
 - [REMOVIDO] Quadro "Instrucoes" da folha impressa
