@@ -39,6 +39,12 @@
   Anteriores `.05`–`.07` aprovadas em 2026-11-29. Pendente: decidir
   compensações da Cinthia (Pengold) em dias de férias (01/07 e 03/07). Pendente do usuário: configurar Jéssica (Folga fixa Sábado + 2ª folga fixa Domingo) no Cadastro.
 
+## 🏁 Sessão 2026-12-01 (3ª) encerrada (após a `20261201.06`)
+
+- Concluído e aprovado: `.05` (linha das datas fixa) e `.06` (impressão com nome completo + folgas).
+- Pendente do usuário: Mariana 18/12 (manual, opcional); folgas do termo jan/mar 2027; Claudiana, Rosana 20–27/12, coberturas dez/2026.
+- Próximo passo sugerido: campo "Termo de Concordância assinado em" no cadastro.
+
 ## ▶ 2026-12-01 — `20261201.06` em produção — **aprovada pelo usuário em 2026-12-01**: escala impressa com nome completo + "Folgas: X de 9"
 
 - Commit `b76f30d` (+ carimbo), deploy e push. Coluna de nomes 34mm, fontes menores só na impressão, `printMonthlyRest`. Ver PROJECT_HISTORY 2026-12-01 (12).
