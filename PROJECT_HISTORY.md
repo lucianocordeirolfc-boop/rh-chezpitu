@@ -7,6 +7,16 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-12-01 (21) — Encerramento da sessão (4ª)
+
+Sessão encerrada a pedido do usuário. Entregue e aprovado: `20261201.07`
+(Quadro de Vagas: fases do processo seletivo), `.08` (escala impressa: nome
+maior, folha mais alta, sem Instruções, legenda menor) e `.09` (Quadro de
+Vagas: tipo Fixo/Temporário no cartão). Pendente do usuário: folga manual da
+Mariana em 18/12 (opcional); folgas do termo jan/mar 2027; Claudiana, Rosana
+20–27/12, coberturas dez/2026. Sugestão: campo "Termo de Concordância
+assinado em" no cadastro. Só documentação; sem deploy.
+
 ## 2026-12-01 (20) — Aprovação da versão .09
 
 Usuário aprovou ("tudo aprovado") a `20261201.09` (Quadro de Vagas: tipo
