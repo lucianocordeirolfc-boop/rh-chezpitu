@@ -7,6 +7,15 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-12-01 (6) — Encerramento da sessão
+
+Sessão encerrada a pedido do usuário. Entregue e aprovado: `20261201.01`
+(Escala — Termo Aditivo CCT 2026/2027, cl. 6ª e 7ª), `.02` (FT + folga
+trabalhada no Informações Contador) e `.03` ("Folgas: X de 9" na linha da
+Escala). Leitura de produção só para conferir que não havia FP lançado.
+Pendente (sugestão): "Termo de Concordância assinado em" no cadastro.
+Só documentação; sem deploy.
+
 ## 2026-12-01 (5) — Aprovação da versão .03
 
 Usuário aprovou ("tudo certo, aprovado") a `20261201.03` (contador "Folgas: X

@@ -39,6 +39,20 @@
   Anteriores `.05`–`.07` aprovadas em 2026-11-29. Pendente: decidir
   compensações da Cinthia (Pengold) em dias de férias (01/07 e 03/07). Pendente do usuário: configurar Jéssica (Folga fixa Sábado + 2ª folga fixa Domingo) no Cadastro.
 
+## 🏁 Sessão 2026-12-01 encerrada (após a `20261201.03`)
+
+- Concluído e aprovado: `.01` (Escala segue o Termo Aditivo CCT 2026/2027,
+  cl. 6ª e 7ª — 9/8 folgas no mês desde jan/2027, máx. 6 dias seguidos,
+  vigência 01/12/2026–31/03/2027 em `Scale5x2.FLEX_END`), `.02` (código FT —
+  "FP" aceito como sinônimo; folga trabalhada no Informações Contador +
+  relatório), `.03` ("Folgas: X de 9" na linha da Escala). Git limpo e
+  sincronizado com `origin/main`. Nenhum dado de produção alterado.
+- Pendente (sugestão): campo "Termo de Concordância assinado em" no
+  cadastro + aviso de FT sem termo. Prorrogação do termo → mudar `FLEX_END`
+  e `HIGH_SEASON_END`. Pendências anteriores do usuário seguem (Evania CO
+  03/12, 17 datas repetidas, Claudiana, Trabalhador 2027, Raquel, Cinthia,
+  Jéssica, coberturas dez/2026).
+
 ## 🏁 Sessão 2026-11-30 (3ª) encerrada (após a `20261130.09`)
 
 - Concluído e aprovado: `.06` (feriados futuros: auto-vínculo pelo padrão do
