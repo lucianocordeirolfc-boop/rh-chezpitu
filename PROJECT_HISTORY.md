@@ -7,6 +7,44 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-12-01 (15) — Quadro de Vagas: fases do processo seletivo
+
+Pedido: "em quadro de vagas, crie controles por fase do processo seletivo:
+divulgada, realização de entrevistas, candidato selecionado, encaminhado para
+ASO, Registro contabilidade."
+
+- **js/rh-catalog.js:** `VAGA_PHASES` (divulgada, entrevistas, selecionado,
+  aso, contabilidade) e `vagaPhaseProgress` (fase atual = última com data,
+  próxima, concluído). `saveVaga` grava `phases` {chave: data ISO} e
+  `selectedCandidate` (nome); campo ausente preserva o gravado; data
+  inválida é recusada; vaga sem fase não grava campos vazios.
+  `computePanel.byPhase` (vagas em andamento por fase atual).
+- **js/quadro-vagas.js:** "Fases do processo seletivo" no Editar da vaga (5
+  datas + nome do selecionado); linha do tempo no cartão (mesmo visual das
+  etapas da Admissão); Painel RH "Por fase do processo seletivo"; instrução.
+- **js/rh-reports.js:** coluna "Fase do processo" (fase atual + datas +
+  selecionado) e tabela por fase no Painel do PDF.
+- **Regra:** só acompanhamento — o Status da vaga continua manual; Admissões
+  inalteradas. Vagas antigas aparecem como "Sem fase".
+- **Manual:** js/manual.js e MANUAL_USUARIO.md.
+- **Testes:** `verify-quadro-vagas.mjs` +14 (71) e
+  `verify-cargos-vagas-ui.mjs` +8 (98, navegador, captura conferida).
+  `npm test` 47/47; `npm run validate` 55/55.
+- **Dados:** nenhum dado alterado (campos novos e opcionais; persistência,
+  merge e Firebase cobertos por teste).
+- **Publicação:** pendente de autorização.
+
+## 2026-12-01 (14) — Encerramento da sessão (3ª)
+
+Sessão encerrada a pedido do usuário. Entregue e aprovado: `20261201.05`
+(Escala: linha das datas sempre visível ao rolar) e `.06` (escala impressa:
+nome completo, "Folgas: X de 9", letras/células menores). Esclarecido: os
+cadastros da Pengold estão corretos para a 5x2 (Mariana 18/12 antes de 21/12;
+25/12 semana com DOM 27). Pendente do usuário: folga manual da Mariana em
+18/12 (se quiser); completar folgas do termo (jan/mar 2027); pendências
+anteriores (Claudiana, Rosana 20–27/12, coberturas dez/2026). Só
+documentação; sem deploy.
+
 ## 2026-12-01 (13) — Aprovação da versão .06
 
 Usuário aprovou ("tudo certo") a `20261201.06` (escala impressa: nome

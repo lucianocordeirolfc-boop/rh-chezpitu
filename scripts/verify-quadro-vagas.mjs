@@ -189,6 +189,52 @@ assert(payload.ferias[CO].__rh.vagas.length === 4 && payload.ferias[CO].__rh.can
 const back = FirebaseSync.firebaseToState(JSON.parse(JSON.stringify(payload)));
 assert(back.companies[CO].vagas.length === 4 && back.companies[PG].vagas.length === 1, "ida e volta do Firebase preservam as duas empresas");
 
+console.log("[6b] Fases do processo seletivo (2026-12-01)");
+{
+  const keys = RhCatalog.VAGA_PHASES.map((p) => p.key).join("|");
+  assert(keys === "divulgada|entrevistas|selecionado|aso|contabilidade", `5 fases na ordem pedida (${keys})`);
+  const vf = RhCatalog.saveVaga(CO, { cargoId: manut.id, department: "Manutenção", quantity: 1, status: "Aberta", phase_divulgada: "2026-12-01" });
+  let pr = RhCatalog.vagaPhaseProgress(vf);
+  assert(vf.phases.divulgada === "2026-12-01" && pr.currentLabel === "Divulgada" && pr.next.key === "entrevistas" && pr.doneCount === 1, "divulgada → fase atual Divulgada, próxima Entrevistas");
+  const statusAntes = vf.status;
+  const vf2 = RhCatalog.saveVaga(CO, { ...vf, phase_entrevistas: "2026-12-03", phase_selecionado: "2026-12-05", selectedCandidate: " Maria  Teste " });
+  pr = RhCatalog.vagaPhaseProgress(vf2);
+  assert(vf2.id === vf.id && vf2.phases.divulgada === "2026-12-01" && pr.currentLabel === "Selecionado" && vf2.selectedCandidate === "Maria Teste", "editar acrescenta fases, mantém as anteriores e grava o selecionado");
+  assert(vf2.status === statusAntes, "fase não altera o Status da vaga (continua manual)");
+  const vf3 = RhCatalog.saveVaga(CO, { ...vf2, status: "Admissão" });
+  assert(vf3.phases.selecionado === "2026-12-05" && vf3.selectedCandidate === "Maria Teste", "salvar sem campos de fase preserva as fases gravadas");
+  const vf4 = RhCatalog.saveVaga(CO, { ...vf3, phase_aso: "2026-12-08", phase_contabilidade: "2026-12-10" });
+  pr = RhCatalog.vagaPhaseProgress(vf4);
+  assert(pr.complete && pr.currentLabel === "Contabilidade" && pr.next === null, "5 fases com data → processo concluído (Contabilidade)");
+  const vf5 = RhCatalog.saveVaga(CO, { ...vf4, phase_contabilidade: "" });
+  assert(!("contabilidade" in vf5.phases) && RhCatalog.vagaPhaseProgress(vf5).currentLabel === "ASO", "apagar a data volta a fase (ASO)");
+  let bad = false;
+  try { RhCatalog.saveVaga(CO, { ...vf5, phase_aso: "08/12/2026" }); } catch (e) { bad = /Data inválida/.test(e.message); }
+  assert(bad, "data fora do padrão é recusada");
+  assert(RhCatalog.listRecords(CO, "vagas").find((v) => v.id === vf.id).phases.aso === "2026-12-08", "recusa não grava nada");
+  const semFase = RhCatalog.saveVaga(CO, { cargoId: manut.id, quantity: 1 });
+  assert(!("phases" in semFase) && !("selectedCandidate" in semFase) && RhCatalog.vagaPhaseProgress(semFase).currentLabel === "Sem fase", "vaga sem fase não grava campos vazios (Sem fase)");
+  const legacy = RhCatalog.vagaPhaseProgress({ id: "x", role: "Antiga" });
+  assert(legacy.doneCount === 0 && legacy.currentLabel === "Sem fase", "vaga antiga (sem phases) continua funcionando");
+  const panel = RhCatalog.computePanel(CO);
+  const ph = Object.fromEntries(panel.byPhase.map((r) => [r.phase, r.total]));
+  assert(ph.ASO === 1 && ph["Sem fase"] >= 1 && !("Contabilidade" in ph), `Painel: vagas em andamento por fase atual (${JSON.stringify(ph)})`);
+  const fbBack = FirebaseSync.firebaseToState(JSON.parse(JSON.stringify(FirebaseSync.stateToFirebase(AppData.state))));
+  const fbV = fbBack.companies[CO].vagas.find((v) => v.id === vf.id);
+  assert(fbV.phases.aso === "2026-12-08" && fbV.selectedCandidate === "Maria Teste", "fases e selecionado vão e voltam do Firebase");
+  const loc = clone(AppData.state);
+  const rem = clone(AppData.state);
+  const rv = rem.companies[CO].vagas.find((v) => v.id === vf.id);
+  rv.phases = { ...rv.phases, contabilidade: "2026-12-11" };
+  rv.updatedAt = AppData.now() + 1000;
+  const mg = AppData.mergeRemoteIntoLocal(loc, rem);
+  assert(mg.companies[CO].vagas.find((v) => v.id === vf.id).phases.contabilidade === "2026-12-11", "merge: fase lançada em outro PC (mais nova) chega");
+  RhCatalog.removeVaga(CO, semFase.id);
+  RhCatalog.removeVaga(CO, vf.id);
+  const arch = AppData.listDeletedArchive({ kinds: ["vaga"], company: CO }).find((e) => e.payload?.record?.id === vf.id);
+  assert(arch && arch.payload.record.phases.aso === "2026-12-08", "excluir vaga guarda as fases na Lixeira");
+}
+
 console.log("[7] Imutabilidade");
 assert(JSON.stringify(AppData.getCompanyData(CO).employees) === employeesBefore, "Quadro de Vagas não altera o cadastro de funcionários");
 

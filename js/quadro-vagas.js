@@ -34,7 +34,13 @@
     Standby: "muted",
     Iniciou: "success",
     "Pronta para cadastro": "success",
-    "ASO liberado": "success"
+    "ASO liberado": "success",
+    // Fases do processo seletivo (2026-12-01); "Entrevistas" já está acima.
+    Divulgada: "info",
+    Selecionado: "warning",
+    ASO: "warning",
+    Contabilidade: "success",
+    "Sem fase": "muted"
   };
 
   function esc(value) {
@@ -176,6 +182,32 @@
       </span>`;
   }
 
+  /**
+   * Linha do tempo das fases do processo seletivo no cartão da vaga
+   * (2026-12-01): Divulgada → Entrevistas → Selecionado → ASO → Contabilidade.
+   */
+  function vagaPhasesHTML(v) {
+    const progress = RhCatalog.vagaPhaseProgress(v);
+    const closed = RhCatalog.VAGA_STATUS_CLOSED.includes(v.status);
+    const steps = progress.steps
+      .map(
+        (s) => `<li class="adm-step ${s.done ? "is-done" : !closed && progress.next?.key === s.key ? "is-next" : ""}" data-phase="${s.key}">
+          <span class="adm-step-dot" aria-hidden="true">${s.done ? "✓" : ""}</span>
+          <span class="adm-step-label">${esc(s.short)}</span>
+          <span class="adm-step-date">${s.done ? esc(AppData.formatDateBR(s.date)) : "—"}</span>
+        </li>`
+      )
+      .join("");
+    const summary = progress.complete
+      ? "Processo seletivo concluído (registrado na contabilidade)."
+      : `Fase ${progress.doneCount} de ${progress.total}${progress.current ? ` — atual: <strong>${esc(progress.current.short)}</strong>` : ""}. Próxima: <strong>${esc(progress.next?.short || "")}</strong>.`;
+    return `
+      <div class="vaga-phases" data-vaga-phases="${esc(v.id)}">
+        <ol class="adm-steps">${steps}</ol>
+        <p class="adm-footer help-text">${summary}${v.selectedCandidate ? ` Selecionado(a): <strong>${esc(v.selectedCandidate)}</strong>.` : ""}</p>
+      </div>`;
+  }
+
   /** Bloco de texto do perfil (atribuições, requisitos, observações). */
   function perfilBlock(label, text, cls = "") {
     if (!String(text || "").trim()) return "";
@@ -224,6 +256,7 @@
                 <button type="button" class="link-button danger-link" data-remove-vaga="${esc(v.id)}">Excluir</button>
               </div>
             </header>
+            ${vagaPhasesHTML(v)}
             <dl class="vaga-card-meta">${meta.map(([k, val]) => `<div><dt title="${esc(k)}">${esc(k)}</dt><dd>${esc(val)}</dd></div>`).join("")}</dl>
             ${perfil || notes ? `<div class="vaga-perfil-grid">${perfil}${notes}</div>` : ""}
           </article>`;
@@ -280,6 +313,14 @@
         <label class="full">${esc(f.label)}<textarea name="${f.key}" rows="3" placeholder="Um item por linha">${esc(v?.[f.key] || "")}</textarea></label>
       </div>`
       ).join("")}
+      <p class="eyebrow adm-form-title">Fases do processo seletivo</p>
+      <p class="help-text">Informe a data em que cada fase aconteceu. Só acompanhamento — o Status da vaga continua sendo escolhido acima.</p>
+      <div class="func-form-row cols-3">
+        ${RhCatalog.VAGA_PHASES.map(
+          (p) => `<label>${esc(p.label)}<input type="date" name="phase_${p.key}" value="${esc(v?.phases?.[p.key] || "")}"></label>`
+        ).join("")}
+        <label>Nome do candidato selecionado<input name="selectedCandidate" value="${esc(v?.selectedCandidate || "")}" autocomplete="off"></label>
+      </div>
       <div class="func-form-row">
         <label class="full">Observações / próxima ação (horário, andamento)<textarea name="notes" rows="2">${esc(v?.notes || "")}</textarea></label>
       </div>`, (payload) => {
@@ -338,6 +379,9 @@
         <article class="card"><p class="eyebrow">Vagas</p><h2>Por status</h2>
           ${table(p.byStatus.map((r) => `<tr><td>${pill(r.status)}</td><td class="rh-num">${r.total}</td></tr>`), "Status", "Vagas", "Nenhuma vaga cadastrada.")}
         </article>
+        <article class="card"><p class="eyebrow">Em andamento</p><h2>Por fase do processo seletivo</h2>
+          ${table(p.byPhase.map((r) => `<tr><td>${pill(r.phase)}</td><td class="rh-num">${r.total}</td></tr>`), "Fase atual", "Vagas", "Nenhuma vaga em andamento.")}
+        </article>
         <article class="card"><p class="eyebrow">Em andamento</p><h2>Posições por setor</h2>
           ${table(p.bySector.map((r) => `<tr><td>${esc(r.department)}</td><td class="rh-num">${r.total}</td></tr>`), "Setor", "Posições", "Nenhuma vaga em andamento.")}
         </article>
@@ -347,6 +391,7 @@
             <li>Use as listas de setor, contrato, motivo, prioridade e status.</li>
             <li>Quantidade = posições autorizadas; admitidos = admissões da vaga com situação "Iniciou".</li>
             <li>Atualize o status e a próxima ação a cada movimentação.</li>
+            <li>Em "Editar" da vaga, registre a data de cada fase: divulgada, entrevistas, candidato selecionado, encaminhado para ASO e registro na contabilidade.</li>
             <li>Candidatos ficam em "Recrutamento e Seleção"; dados pessoais só o necessário (LGPD).</li>
             <li>Os indicadores são calculados das tabelas — nada aqui é digitado.</li>
           </ol>

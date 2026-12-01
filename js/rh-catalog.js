@@ -8,7 +8,9 @@
  *   cargos     [{ id, name, cbo, salary, commissions[], notes, salaryHistory[] }]
  *   comissoes  [{ id, name, description }]   (só o que o usuário editou/criou)
  *   vagas      [{ id, cargoId, role, department, quantity, contractType, reason,
- *                 openDate, priority, deadline, status, manager, notes }]
+ *                 openDate, priority, deadline, status, manager, notes,
+ *                 phases?: { divulgada, entrevistas, selecionado, aso,
+ *                 contabilidade } (datas ISO), selectedCandidate? }]
  *   candidatos [{ id, vagaId, vagaLabel, name, contact, situation, date,
  *                 parecer, feedbackSent, notes }]
  *   admissoes  [{ id, name, contact, cargoId, role, vagaId, date, situation, notes }]
@@ -90,6 +92,39 @@
     { key: "inicio", label: "Início do funcionário", short: "Início", situation: "Pronta para cadastro" }
   ];
   const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+  /**
+   * Fases do processo seletivo da VAGA (2026-12-01), cada uma com a sua data.
+   * Só acompanhamento: não muda o Status da vaga (continua manual) nem a
+   * Admissão. Fase atual = última fase com data.
+   */
+  const VAGA_PHASES = [
+    { key: "divulgada", label: "Vaga divulgada em", short: "Divulgada" },
+    { key: "entrevistas", label: "Realização de entrevistas (início)", short: "Entrevistas" },
+    { key: "selecionado", label: "Candidato selecionado em", short: "Selecionado" },
+    { key: "aso", label: "Encaminhado para ASO em", short: "ASO" },
+    { key: "contabilidade", label: "Registro na contabilidade em", short: "Contabilidade" }
+  ];
+  const VAGA_NO_PHASE = "Sem fase";
+
+  /** Fases da vaga com data/feito, fase atual (última com data) e próxima. */
+  function vagaPhaseProgress(vaga) {
+    const steps = VAGA_PHASES.map((phase) => {
+      const date = String(vaga?.phases?.[phase.key] || "");
+      return { ...phase, date, done: ISO_DATE.test(date) };
+    });
+    const done = steps.filter((s) => s.done);
+    const current = done.length ? done[done.length - 1] : null;
+    return {
+      steps,
+      doneCount: done.length,
+      total: steps.length,
+      current,
+      currentLabel: current ? current.short : VAGA_NO_PHASE,
+      next: steps.find((s) => !s.done) || null,
+      complete: done.length === steps.length
+    };
+  }
 
   /** Etapas da admissão com data/feito, contagem e se está pronta para cadastro. */
   function admissionProgress(adm) {
@@ -589,6 +624,20 @@
     if (!role) throw new Error("Informe o cargo / função da vaga.");
     const quantity = Math.max(1, parseInt(input.quantity, 10) || 1);
     const status = VAGA_STATUS.includes(input.status) ? input.status : "Aberta";
+    const previous = input.id ? data(company).vagas.find((row) => row.id === input.id) : null;
+    // Fases: campo do formulário (phase_<key>) > input.phases > gravado antes.
+    const phases = {};
+    VAGA_PHASES.forEach((phase) => {
+      const raw = Object.prototype.hasOwnProperty.call(input, `phase_${phase.key}`)
+        ? input[`phase_${phase.key}`]
+        : input.phases?.[phase.key] ?? previous?.phases?.[phase.key];
+      const value = clean(raw);
+      if (value && !ISO_DATE.test(value)) throw new Error(`Data inválida em "${phase.label}".`);
+      if (value) phases[phase.key] = value;
+    });
+    const selectedCandidate = clean(
+      Object.prototype.hasOwnProperty.call(input, "selectedCandidate") ? input.selectedCandidate : previous?.selectedCandidate
+    );
     return upsertRecord(company, "vagas", {
       id: input.id || "",
       cargoId: cargo?.id || "",
@@ -605,7 +654,9 @@
       // Escolaridade fora da lista (valor antigo) é mantida como veio.
       escolaridade: clean(input.escolaridade),
       ...Object.fromEntries(VAGA_PERFIL_FIELDS.map((f) => [f.key, String(input[f.key] || "").trim()])),
-      notes: String(input.notes || "").trim()
+      notes: String(input.notes || "").trim(),
+      phases: Object.keys(phases).length ? phases : undefined,
+      selectedCandidate: selectedCandidate || undefined
     });
   }
 
@@ -770,6 +821,10 @@
     );
     const byStatus = VAGA_STATUS.map((status) => ({ status, total: vagas.filter((v) => v.status === status).length }))
       .filter((row) => row.total);
+    // Vagas em andamento por fase do processo seletivo (fase atual).
+    const byPhase = [...VAGA_PHASES.map((p) => p.short), VAGA_NO_PHASE]
+      .map((phase) => ({ phase, total: active.filter((v) => vagaPhaseProgress(v).currentLabel === phase).length }))
+      .filter((row) => row.total);
     const sectors = new Map();
     active.forEach((v) => {
       const k = v.department || "Sem setor";
@@ -788,6 +843,7 @@
       admissoesEmAndamento: admissoes.filter((a) => a.situation !== ADMISSION_DONE && a.situation !== "Cancelada").length,
       admitidos: admitted,
       byStatus,
+      byPhase,
       bySector: [...sectors.entries()].map(([department, total]) => ({ department, total })).sort((a, b) => b.total - a.total)
     };
   }
@@ -796,6 +852,9 @@
     COMMISSION_DEFAULTS,
     VAGA_STATUS,
     VAGA_STATUS_CLOSED,
+    VAGA_PHASES,
+    VAGA_NO_PHASE,
+    vagaPhaseProgress,
     CONTRACT_TYPES,
     VAGA_REASONS,
     VAGA_PRIORITIES,

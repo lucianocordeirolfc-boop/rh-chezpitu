@@ -249,6 +249,7 @@
     return `<section><h2>Painel RH</h2>
       <div class="kpis">${kpis.map(([l, v]) => `<div class="kpi"><span>${esc(l)}</span><b>${v}</b></div>`).join("")}</div>
       <h3>Vagas por status</h3>${small(p.byStatus.map((r) => `<tr><td>${esc(r.status)}</td><td class="num">${r.total}</td></tr>`), "Status", "Vagas")}
+      <h3>Vagas em andamento por fase do processo seletivo</h3>${small(p.byPhase.map((r) => `<tr><td>${esc(r.phase)}</td><td class="num">${r.total}</td></tr>`), "Fase atual", "Vagas")}
       <h3>Posições em andamento por setor</h3>${small(p.bySector.map((r) => `<tr><td>${esc(r.department)}</td><td class="num">${r.total}</td></tr>`), "Setor", "Posições")}
     </section>`;
   }
@@ -258,7 +259,14 @@
     const parts = RhCatalog.VAGA_PERFIL_FIELDS.filter((f) => String(v[f.key] || "").trim()).map(
       (f) => `<div class="perfil"><b>${esc(f.label)}</b><p class="notes">${esc(v[f.key])}</p></div>`
     );
-    return parts.length ? `<tr class="perfil-row"><td colspan="11"><div class="perfil-grid">${parts.join("")}</div></td></tr>` : "";
+    return parts.length ? `<tr class="perfil-row"><td colspan="12"><div class="perfil-grid">${parts.join("")}</div></td></tr>` : "";
+  }
+
+  /** Fase atual do processo seletivo + datas das fases cumpridas (2026-12-01). */
+  function phaseCell(v) {
+    const progress = RhCatalog.vagaPhaseProgress(v);
+    const done = progress.steps.filter((s) => s.done).map((s) => `${esc(s.short)} ${fmtDate(s.date)}`);
+    return `${pill(progress.currentLabel)}${done.length ? `<small>${done.join("<br>")}</small>` : ""}${v.selectedCandidate ? `<small>Selecionado(a): ${esc(v.selectedCandidate)}</small>` : ""}`;
   }
 
   function vagasHTML(company, includeClosed) {
@@ -272,11 +280,12 @@
           <td class="num">${esc(v.quantity)}<small>${RhCatalog.admittedForVaga(company, v.id)} admitido(s)</small></td>
           <td>${esc(v.contractType || "—")}</td><td>${esc(v.reason || "—")}</td><td>${fmtDate(v.openDate)}</td>
           <td>${pill(v.priority)}${v.deadline ? `<small>até ${fmtDate(v.deadline)}</small>` : ""}</td><td>${pill(v.status)}</td>
+          <td>${phaseCell(v)}</td>
           <td>${esc(v.manager || "—")}</td><td>${esc(v.escolaridade || "—")}</td><td class="notes">${esc(v.notes || "")}</td></tr>${perfilRow(v)}`;
       })
       .join("");
     return `<section><h2>Vagas<small>${includeClosed ? "todas" : "em andamento"} · ${vagas.length}</small></h2>
-      ${vagas.length ? `<table><thead><tr><th>Função</th><th>Setor</th><th class="num">Qtd.</th><th>Contrato</th><th>Motivo</th><th>Abertura</th><th>Prazo</th><th>Status</th><th>Gestor</th><th>Escolaridade</th><th style="width:20%">Observações / próxima ação</th></tr></thead><tbody>${rows}</tbody></table>` : `<p class="empty">Nenhuma vaga.</p>`}
+      ${vagas.length ? `<table><thead><tr><th>Função</th><th>Setor</th><th class="num">Qtd.</th><th>Contrato</th><th>Motivo</th><th>Abertura</th><th>Prazo</th><th>Status</th><th>Fase do processo</th><th>Gestor</th><th>Escolaridade</th><th style="width:20%">Observações / próxima ação</th></tr></thead><tbody>${rows}</tbody></table>` : `<p class="empty">Nenhuma vaga.</p>`}
     </section>`;
   }
 

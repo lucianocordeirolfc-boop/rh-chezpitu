@@ -358,6 +358,37 @@ try {
   s = await $eval(() => document.querySelector("#quadro-vagas .vaga-card-list").textContent);
   assert(s.includes("Garçom") && s.includes("CBO 5134-05") && s.includes("Urgente") && s.includes("Entrevistas") && s.includes("Ensino médio completo"), "vaga em cartão com CBO, prioridade, status e escolaridade");
   assert(["Atribuições do cargo", "Requisitos obrigatórios", "Requisitos desejáveis", "Requisitos diferenciais", "Observações / próxima ação"].every((t) => s.includes(t)), "cartão mostra atribuições, requisitos e observações em blocos");
+
+  // Fases do processo seletivo (2026-12-01): datas no "Editar" da vaga.
+  s = await $eval(() => [...document.querySelectorAll("[data-vaga-phases] .adm-step-label")].map((e) => e.textContent.trim()).join("|"));
+  assert(s === "Divulgada|Entrevistas|Selecionado|ASO|Contabilidade", `cartão mostra as 5 fases do processo seletivo (${s})`);
+  s = await $eval(() => document.querySelector("[data-vaga-phases]").textContent);
+  assert(/Fase 0 de 5/.test(s) && /Próxima: Divulgada/.test(s), "vaga nova: fase 0 de 5, próxima Divulgada");
+  await $eval(() => document.querySelector("[data-edit-vaga]").click());
+  s = await $eval(() => ["divulgada", "entrevistas", "selecionado", "aso", "contabilidade"].every((k) => document.querySelector(`#vagasForm [name='phase_${k}']`)?.type === "date") && Boolean(document.querySelector("#vagasForm [name='selectedCandidate']")));
+  assert(s, "formulário da vaga tem as 5 datas de fase e o nome do selecionado");
+  await $eval(() => {
+    const f = document.getElementById("vagasForm");
+    f.elements.phase_divulgada.value = "2026-12-01";
+    f.elements.phase_entrevistas.value = "2026-12-03";
+    f.elements.phase_selecionado.value = "2026-12-05";
+    f.elements.selectedCandidate.value = "Carla Selecionada";
+    f.requestSubmit();
+  });
+  s = await $eval(() => {
+    const v = AppData.getCompanyData("Chez Pitu").vagas[0];
+    const box = document.querySelector("[data-vaga-phases]");
+    return {
+      phases: v.phases, sel: v.selectedCandidate, status: v.status,
+      done: [...box.querySelectorAll(".adm-step.is-done")].map((e) => e.dataset.phase).join("|"),
+      next: box.querySelector(".adm-step.is-next")?.dataset.phase,
+      text: box.textContent
+    };
+  });
+  assert(s.phases.divulgada === "2026-12-01" && s.phases.selecionado === "2026-12-05" && s.sel === "Carla Selecionada" && s.status === "Entrevistas", "datas das fases gravadas; Status da vaga não muda");
+  assert(s.done === "divulgada|entrevistas|selecionado" && s.next === "aso", `linha do tempo: 3 fases feitas, próxima ASO (${s.done} → ${s.next})`);
+  assert(/05\/12\/2026/.test(s.text) && /Carla Selecionada/.test(s.text) && /atual: Selecionado/.test(s.text), "cartão mostra datas, fase atual e o selecionado");
+  if (process.env.RH_SHOT_DIR) await page.screenshot({ path: path.join(process.env.RH_SHOT_DIR, "vaga-fases.png"), fullPage: true });
   s = await $eval(() => {
     const card = document.querySelector(".vaga-card");
     const r = (el) => el.getBoundingClientRect();
@@ -580,6 +611,8 @@ try {
   await $eval(() => document.querySelector('[data-vagas-tab="painel"]').click());
   s = await $eval(() => Object.fromEntries([...document.querySelectorAll(".rh-kpi")].map((k) => [k.querySelector("span").textContent, k.querySelector("strong").textContent])));
   assert(s["Vagas em andamento"] === "1" && s["Posições previstas"] === "2" && s["Posições em aberto"] === "1" && s["Admitidos (iniciaram)"] === "1" && s["Vagas urgentes"] === "1", `Painel RH calculado: ${JSON.stringify(s)}`);
+  s = await $eval(() => [...document.querySelectorAll(".rh-panel-grid .card")].find((c) => /Por fase do processo seletivo/.test(c.textContent))?.textContent || "");
+  assert(/Selecionado/.test(s) && /1/.test(s), "Painel RH: vagas em andamento por fase atual");
   await page.screenshot({ path: path.join(tmp, "painel.png") });
   await $eval(() => {
     window.__printed = [];
@@ -592,6 +625,7 @@ try {
   s = await $eval(() => window.__printed[0]);
   assert(s && s.html.includes("Mariana Admitida") && s.html.includes("Jorge Candidato") && !s.html.includes("<h2>Painel RH</h2>"), "Relatório PDF do Quadro de Vagas respeita as seções escolhidas");
   assert(s.html.includes("Ensino médio completo") && s.html.includes("Requisitos obrigatórios") && s.html.includes("Experiência em hotel"), "relatório traz escolaridade, atribuições e requisitos");
+  assert(s.html.includes("Fase do processo") && s.html.includes("Selecionado 05/12/2026") && s.html.includes("Carla Selecionada"), "relatório traz a fase do processo seletivo com datas e o selecionado");
   const vPage = await browser.newPage();
   await vPage.setContent(s.html, { waitUntil: "load" });
   const vPdf = await vPage.pdf({ preferCSSPageSize: true, printBackground: true });
