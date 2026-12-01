@@ -7,6 +7,33 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-12-01 (4) — Escala: "Folgas: X de 9" na linha do funcionário
+
+Pedido: "implemente a melhoria 2" (contador "folgas no mês: X de 9" na linha da
+escala).
+
+- **js/escala.js:** `monthlyRestBadge` — nos meses do Termo Aditivo (dez/2026 a
+  mar/2027) a linha mostra "Folgas: X de N" (F/D + FT que contam, "(n FT)",
+  "*" proporcional), verde/vermelho/azul (dez/2026 transição) e dica com o
+  detalhe. Usa `Scale5x2.evaluateFlexMonth` com os dados da empresa do
+  funcionário e o rascunho. Substitui a marca "falta folga no mês"; fora do
+  termo nada muda.
+- **css/style.css:** `.scale-month-rest` (pílula).
+- **Testes:** novo `scripts/verify-escala-folgas-mes.mjs` (16, navegador,
+  incluído no validate). `npm test` 47/47; `npm run validate` 53/53. Captura
+  conferida.
+- **Dados:** nenhum dado alterado (só exibição).
+- **Publicação:** pendente de autorização.
+
+## 2026-12-01 (3) — Aprovação das versões .01 e .02
+
+Usuário aprovou ("tudo certo, aprovado") a `20261201.01` (Escala segue o
+Termo Aditivo à CCT 2026/2027, cl. 6ª e 7ª: folgas no mês 9/8, máximo de 6
+dias seguidos) e a `20261201.02` (FP renomeado para FT; folga trabalhada no
+Informações Contador com relatório). Só documentação; sem deploy.
+Pendências sugeridas: campo "Termo de Concordância assinado em" no cadastro;
+contador "folgas no mês: X de 9" na linha da escala.
+
 ## 2026-12-01 (2) — FP vira FT + folga trabalhada no Informações Contador
 
 Pedido: "mude para FT, pode implementar a melhoria do relatório de folga

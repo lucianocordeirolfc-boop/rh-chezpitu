@@ -468,6 +468,14 @@ bloqueia o Salvar.
   `ignoredPaidFolgas`), mas continua sendo folga trabalhada a pagar. O
   pagamento em dobro (Súmula 146/TST) vai para o Contador (ver "Folga
   trabalhada no Contador").
+- **Contador na linha (desde 2026-12-01, pedido do usuário):** nos meses do
+  termo cada funcionário mostra "Folgas: X de 9" abaixo do nome (F/D + FT
+  que contam; "(2 FT)" quando houver; "*" = mínimo proporcional). Verde =
+  cumprido, vermelho = falta, azul = dez/2026 (transição, não cobrado),
+  "dispensado" = mês sem dia elegível. Dica (title) detalha. Mesma fonte do
+  aviso (`evaluateFlexMonth`), lê o rascunho; substitui a marca "falta folga
+  no mês". Fora do termo não aparece (volta a marca semanal). Só exibição; não
+  vai para a impressão. Cobertura: `scripts/verify-escala-folgas-mes.mjs`.
 - **Fora da vigência** (abr/2027 em diante, salvo prorrogação) voltam a 5x2
   semanal e o limite de 5 dias; semanas que começam dentro da vigência ficam
   no total mensal (sem cobrança dupla).

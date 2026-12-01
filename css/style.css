@@ -4208,6 +4208,23 @@ body {
     letter-spacing: 0;
   }
 
+  /* "Folgas: X de 9" — Termo Aditivo CCT 2026/2027 (desde 2026-12-01). */
+  .scale-month-rest {
+    display: inline-block;
+    margin-top: 2px;
+    padding: 0 6px;
+    border-radius: 999px;
+    font-size: 0.66rem;
+    font-weight: 800;
+    letter-spacing: 0;
+    white-space: nowrap;
+    width: fit-content;
+    align-self: flex-start;
+  }
+  .scale-month-rest-ok { background: #dcfce7; color: #15803d; }
+  .scale-month-rest-bad { background: #fee2e2; color: #b91c1c; }
+  .scale-month-rest-info { background: #e8eefb; color: #133169; }
+
   /* Barra de ações da edição. */
   .scale-actions-editing {
     padding: 8px 10px;

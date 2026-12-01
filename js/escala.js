@@ -843,9 +843,14 @@
               : "";
 
             const rowViolations = violationsByEmployee.get(`${scaleCompany}|${employee.id}`) || [];
-            const violationFlag = rowViolations.length
-              ? `<small class="scale-5x2-flag" title="${esc(rowViolations.map((item) => item.message).join(" | "))}">${rowViolations[0]?.yearMonth ? "⚠ falta folga no mês" : "⚠ falta folga (5x2)"}</small>`
-              : "";
+            // Meses do termo aditivo: o contador "Folgas: X de 9" substitui a
+            // marca "falta folga no mês" (vermelho quando falta).
+            const monthBadge = monthlyRestBadge(employee, employeeData);
+            const violationFlag = monthBadge
+              ? monthBadge
+              : rowViolations.length
+                ? `<small class="scale-5x2-flag" title="${esc(rowViolations.map((item) => item.message).join(" | "))}">${rowViolations[0]?.yearMonth ? "⚠ falta folga no mês" : "⚠ falta folga (5x2)"}</small>`
+                : "";
 
             return `
               <tr class="${employee._isInactive ? "scale-row-inactive" : ""}${lockRow ? " scale-row-locked" : ""}${rowViolations.length ? " scale-row-5x2-violation" : ""}">
@@ -1106,6 +1111,41 @@
       employees: employeesFor5x2(data),
       getCode: (employee, date) => effectiveScaleCode(employee, date, data)
     });
+  }
+
+  /**
+   * "Folgas no mês: X de 9" na linha do funcionário (desde 2026-12-01, pedido do
+   * usuário). Só nos meses do Termo Aditivo CCT 2026/2027 (dez/2026 a
+   * mar/2027). Mesma fonte do aviso mensal (Scale5x2.evaluateFlexMonth) e lê o
+   * RASCUNHO — muda enquanto se edita. Só exibição: nada é gravado.
+   */
+  function monthlyRestBadge(employee, data) {
+    const S = window.Scale5x2;
+    if (!S?.evaluateFlexMonth || !S.isFlexMonth(scaleState.yearMonth)) return "";
+    const getCode = (emp, date) => effectiveScaleCode(emp, date, data);
+    let result;
+    try {
+      result = S.evaluateFlexMonth(employee, scaleState.yearMonth, getCode);
+    } catch (error) {
+      return "";
+    }
+    if (result.exempt) {
+      return `<small class="scale-month-rest scale-month-rest-info" title="Folgas no mês: dispensado (${esc(result.reason)})">Folgas: dispensado</small>`;
+    }
+    const total = result.restDays + result.paidFolgas;
+    const enforced = S.isMonthlyEnforced(scaleState.yearMonth);
+    const state = !enforced ? "info" : result.missing ? "bad" : "ok";
+    const ft = result.paidFolgas ? ` (${result.paidFolgas} FT)` : "";
+    const proportional = result.required !== result.base;
+    const parts = [
+      `Folgas no mês: ${total} de ${result.required}`,
+      `${result.restDays} F/D` + (result.paidFolgas ? ` + ${result.paidFolgas} folga(s) trabalhada(s) (FT)` : ""),
+      proportional ? `mínimo proporcional a ${result.eligibleDays} dia(s) elegível(is) (cheio: ${result.base})` : "",
+      result.ignoredPaidFolgas.length ? `${result.ignoredPaidFolgas.length} FT fora da regra da cl. 7ª (não conta)` : "",
+      !enforced ? "dezembro/2026: mês de transição, não cobrado" : result.missing ? `falta(m) ${result.missing}` : "mínimo cumprido",
+      "Termo Aditivo CCT 2026/2027, cl. 6ª"
+    ].filter(Boolean);
+    return `<small class="scale-month-rest scale-month-rest-${state}" title="${esc(parts.join(" · "))}">Folgas: ${total} de ${result.required}${proportional ? "*" : ""}${ft}</small>`;
   }
 
   function groupViolations(result) {

@@ -38,6 +38,7 @@ const SUITES = [
   { name: "Escala — folga no 6º dia (só alerta)", script: "scripts/verify-folga-sexto-dia.mjs" },
   { name: "Escala — Termo Aditivo CCT 2026/2027 (cl. 6ª e 7ª)", script: "scripts/verify-termo-aditivo-folgas.mjs" },
   { name: "Contador — folga trabalhada (FT) da Escala (navegador)", script: "scripts/verify-contador-folga-trabalhada.mjs" },
+  { name: "Escala — Folgas no mês X de 9 (navegador)", script: "scripts/verify-escala-folgas-mes.mjs" },
   { name: "Escala — Editar/Salvar com 5x2 (navegador)", script: "scripts/verify-escala-editar-salvar.mjs" },
   { name: "Escala — 2ª folga semanal (5x2)", script: "scripts/verify-segunda-folga.mjs" },
   { name: "Escala — domingo adicional só com Domingos alternados", script: "scripts/verify-domingo-extra-sem-alternado.mjs" },
