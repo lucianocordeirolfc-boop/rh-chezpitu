@@ -1,3 +1,5 @@
+2026-12-01 (5) - Aprovacao: 20261201.03 aprovada pelo usuario ("tudo certo, aprovado")
+
 2026-12-01 (4) - Escala: contador "Folgas: X de 9" na linha do funcionario (20261201.03)
 - [NOVO] Meses do Termo Aditivo (dez/2026 a mar/2027): cada funcionario mostra as folgas do mes contra o minimo (9; 8 em fevereiro; proporcional com ferias)
 - [VISUAL] Verde = cumprido, vermelho = falta, azul = dez/2026 (transicao); dica detalha F/D, FT e o que falta

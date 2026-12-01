@@ -11,8 +11,8 @@
 - **Versão atual:** `20261201.03` (exibida como `v2026.12.01.03`) — fonte: `js/version.js`
 - **Branch atual:** `main` — sincronizado com `origin/main`
 - **Último commit de código:** `9064193` — feat(escala): contador "Folgas: X de 9"
-  na linha do funcionário (+ carimbo) — **`20261201.03` em produção, aguardando
-  aprovação**. Antes: `058b0d2` — feat(contador): folga trabalhada (FT)
+  na linha do funcionário (+ carimbo) — **`20261201.03` em produção, aprovada pelo
+  usuário em 2026-12-01**. Antes: `058b0d2` — feat(contador): folga trabalhada (FT)
   no Informações Contador + FP renomeado para FT (+ carimbo) — **`20261201.02`
   em produção, aprovada pelo usuário em 2026-12-01**. Antes: `acc5c91` — feat(escala): Termo Aditivo CCT
   2026/2027 (cl. 6ª e 7ª) — folgas no mês (9/8), 6 dias seguidos, código FP

@@ -7,6 +7,13 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-12-01 (5) — Aprovação da versão .03
+
+Usuário aprovou ("tudo certo, aprovado") a `20261201.03` (contador "Folgas: X
+de 9" na linha da Escala). Só documentação; sem deploy. Melhoria sugerida
+ainda pendente: campo "Termo de Concordância assinado em" no cadastro, com
+aviso quando houver FT sem termo.
+
 ## 2026-12-01 (4) — Escala: "Folgas: X de 9" na linha do funcionário
 
 Pedido: "implemente a melhoria 2" (contador "folgas no mês: X de 9" na linha da

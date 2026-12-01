@@ -11,7 +11,7 @@ Cursor: OK
 
 **Versão:** 20261201.03 (Escala — contador "Folgas: X de 9" na linha; .02: Contador — folga trabalhada FT; .01: Escala — Termo Aditivo CCT 2026/2027)
 **Data:** 2026-12-01
-**Status:** ✅ Publicado em Produção (Firebase Hosting) — `20261201.03` aguardando aprovação do usuário. `20261201.01` e `.02` aprovadas em 2026-12-01.
+**Status:** ✅ Publicado em Produção (Firebase Hosting) — **aprovado pelo usuário** em 2026-12-01 (`20261201.01`, `.02` e `.03`).
 
 ## Último Deploy
 
