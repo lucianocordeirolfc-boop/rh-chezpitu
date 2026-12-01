@@ -23,7 +23,9 @@ fixo ou temporário, aplicar a todas as vagas existentes e futuras."
   alterado.
 - **Testes:** `verify-cargos-vagas-ui.mjs` +5 (103). `npm test` 47/47;
   `npm run validate` 55/55. Captura conferida.
-- **Publicação:** pendente de autorização.
+- **Publicação:** autorizada ("sim"). Versão **`20261201.09`**, commit
+  `211ab1c` (+ carimbo), Firebase Hosting, push em `origin/main`. Aprovação
+  da `.08` em `b935f13`. Aguardando aprovação do usuário.
 
 ## 2026-12-01 (18) — Aprovação da versão .08
 

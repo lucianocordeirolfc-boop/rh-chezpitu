@@ -1,3 +1,8 @@
+2026-12-01 (19) - Quadro de Vagas: tipo Fixo / Temporario no cartao (20261201.09)
+- [NOVO] Etiqueta do tipo ao lado da prioridade e do status (CLT (fixo) = Fixo; Temporario), vagas existentes e futuras
+- [REGRA] Tipo de contrato obrigatorio no formulario da vaga
+- [TESTE] verify-cargos-vagas-ui.mjs
+
 2026-12-01 (18) - Aprovacao: 20261201.08 aprovada pelo usuario ("tudo certo, aprovado")
 
 2026-12-01 (16) - Escala impressa: nome maior e folha mais alta (20261201.08)
