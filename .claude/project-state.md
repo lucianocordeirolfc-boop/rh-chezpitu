@@ -8,7 +8,7 @@
 ## Identificação
 
 - **Projeto:** RH Chez Pitu — Sistema de Gestão de Pessoal (SPA web)
-- **Versão atual:** `20261201.04` (exibida como `v2026.12.01.04`) — fonte: `js/version.js`
+- **Versão atual:** `20261201.05` (exibida como `v2026.12.01.05`) — fonte: `js/version.js`
 - **Branch atual:** `main` — sincronizado com `origin/main`
 - **Último commit de código:** `9064193` — feat(escala): contador "Folgas: X de 9"
   na linha do funcionário (+ carimbo) — **`20261201.03` em produção, aprovada pelo
@@ -38,6 +38,11 @@
   datas de compensação da Raquel (perdidas em 07/08), se o usuário as obtiver.
   Anteriores `.05`–`.07` aprovadas em 2026-11-29. Pendente: decidir
   compensações da Cinthia (Pengold) em dias de férias (01/07 e 03/07). Pendente do usuário: configurar Jéssica (Folga fixa Sábado + 2ª folga fixa Domingo) no Cadastro.
+
+## ▶ 2026-12-01 — `20261201.05` em produção — aguardando aprovação: linha das datas sempre visível
+
+- Commit `9996224` (+ carimbo), deploy e push. `bindStickyScaleHeader` em js/escala.js + css; teste `scripts/verify-escala-cabecalho-fixo.mjs`. Ver PROJECT_HISTORY 2026-12-01 (10).
+- Mariana (Pengold): cadastro correto (5x2); 18/12 antes de 21/12 e 25/12 semana com DOM 27 — usuário lança manualmente se quiser. Nenhum dado alterado.
 
 ## 🏁 Sessão 2026-12-01 (2ª) encerrada (após a `20261201.04`)
 

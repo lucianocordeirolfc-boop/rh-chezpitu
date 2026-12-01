@@ -1,3 +1,7 @@
+2026-12-01 (10) - Escala: linha das datas sempre visivel (20261201.05)
+- [VISUAL] Ao rolar a pagina ou a escala, a linha das datas fica no topo ate a ultima linha da escala e depois sai junto
+- [TESTE] scripts/verify-escala-cabecalho-fixo.mjs
+
 2026-12-01 (8) - Aprovacao: 20261201.04 aprovada pelo usuario ("tudo certo aprovado")
 
 2026-12-01 (7) - Escala: folga retirada nao volta ao abrir (20261201.04)

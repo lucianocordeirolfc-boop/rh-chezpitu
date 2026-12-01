@@ -32,7 +32,12 @@ baixo [...] até chegar à última linha da escala, depois some."
 - **Testes:** novo `scripts/verify-escala-cabecalho-fixo.mjs` (15, navegador,
   no validate). `npm test` 47/47; `npm run validate` 55/55. Captura conferida.
 - **Dados:** nenhum dado alterado.
-- **Publicação:** pendente de autorização.
+- **Esclarecimento ao usuário:** cadastros da Pengold estão corretos para a
+  5x2 (folga fixa + domingos + 2ª folga semanal 5x2; "2ª folga fixa" só para
+  exceções — com ela, semanas de domingo de folga teriam 3 folgas). Nada alterado.
+- **Publicação:** autorizada ("sim"). Versão **`20261201.05`**, commit
+  `9996224` (+ carimbo), Firebase Hosting, push em `origin/main`. Aguardando
+  aprovação do usuário.
 
 ## 2026-12-01 (9) — Encerramento da sessão (2ª)
 
