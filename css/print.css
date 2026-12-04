@@ -605,49 +605,77 @@
     max-height: 15mm !important;
   }
 
-  /* ── Líquidos dos Contracheques: A4 retrato, fluxo normal (pagina se crescer) ── */
+  /* ── Líquidos dos Contracheques e Relação de VT: A4 retrato, bloco
+        (cabeçalho + tabela) centralizado na horizontal; fluxo normal
+        (pagina se crescer) ── */
+  /* Área útil da A4 retrato com @page margin 10mm = 190mm. html e body ficam
+     exatamente nessa largura: com 210mm o Chrome reduzia a página (~90%) e o
+     centro do bloco caía ~9mm à esquerda do centro da folha. */
+  html:has(> body.printing-contador-portrait),
   body.printing-contador.printing-contador-portrait {
-    width: auto !important;
+    width: 190mm !important;
     height: auto !important;
   }
 
-  body.printing-contador .liquidos-print-area {
+  body.printing-contador .liquidos-print-area,
+  body.printing-contador .vt-relacao-print-area {
     position: static !important;
-    width: 100% !important;
+    width: fit-content !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
     padding: 0 !important;
   }
 
-  body.printing-contador .liquidos-print-table {
+  body.printing-contador .liquidos-print-table,
+  body.printing-contador .vt-relacao-print-table {
     table-layout: auto !important;
     width: auto !important;
     min-width: 120mm;
   }
 
   body.printing-contador .liquidos-print-table th,
-  body.printing-contador .liquidos-print-table td {
+  body.printing-contador .liquidos-print-table td,
+  body.printing-contador .vt-relacao-print-table th,
+  body.printing-contador .vt-relacao-print-table td {
     padding: 1.4mm 2mm !important;
     font-size: 9pt !important;
   }
 
-  body.printing-contador .liquidos-print-table .resumo-print-name {
+  body.printing-contador .vt-relacao-print-table th,
+  body.printing-contador .vt-relacao-print-table td {
+    word-break: normal !important;
+  }
+
+  body.printing-contador .vt-relacao-print-table .resumo-print-name,
+  body.printing-contador .vt-relacao-print-table .vt-relacao-cargo,
+  body.printing-contador .vt-relacao-print-table .vt-relacao-num {
+    white-space: nowrap;
+  }
+
+  body.printing-contador .liquidos-print-table .resumo-print-name,
+  body.printing-contador .vt-relacao-print-table .resumo-print-name {
     width: auto !important;
     font-size: 9pt !important;
   }
 
-  body.printing-contador .liquidos-print-table thead {
+  body.printing-contador .liquidos-print-table thead,
+  body.printing-contador .vt-relacao-print-table thead {
     display: table-header-group;
   }
 
-  body.printing-contador .liquidos-print-table tr {
+  body.printing-contador .liquidos-print-table tr,
+  body.printing-contador .vt-relacao-print-table tr {
     page-break-inside: avoid;
   }
 
-  body.printing-contador .liquidos-print-table .liquido-print-valor {
+  body.printing-contador .liquidos-print-table .liquido-print-valor,
+  body.printing-contador .vt-relacao-print-table .vt-relacao-num {
     text-align: right !important;
     white-space: nowrap;
   }
 
-  body.printing-contador .liquidos-print-table .resumo-print-total td {
+  body.printing-contador .liquidos-print-table .resumo-print-total td,
+  body.printing-contador .vt-relacao-print-table .resumo-print-total td {
     font-weight: 700 !important;
   }
 }

@@ -7,6 +7,30 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-12-04 (6) — Líquidos centralizados na A4 + Relação de VT
+
+Pedido: "na versão impressa, da planilha liquido dos contracheques,
+centralizar na folha a4 na horizontal. Depois na aba recibo de vales
+transporte, crie opção para imprimir a relação de valores por funcionários."
+
+- **Causa (Líquidos à esquerda):** o bloco ocupava 100% com a tabela
+  alinhada à esquerda; e `html, body { width: 210mm }` numa área útil de
+  190mm (A4 retrato, margem 10mm) fazia o Chrome reduzir a página (~90%),
+  deslocando o centro ~9mm para a esquerda.
+- **css/print.css:** no modo retrato do Contador `html`/`body` = 190mm e o
+  bloco (cabeçalho + tabela) com `width: fit-content; margin: 0 auto`.
+  Mesmas regras para a relação de VT (`.vt-relacao-print-*`).
+- **js/vale-transporte.js:** botão "Imprimir relação" ao lado do mês;
+  `relacaoPrintHTML` (#, Funcionário, Cargo, Dias trab., Desc. (dias), Dias
+  efetivos, VT/dia, Total + total geral), A4 retrato. Mesmos cálculos da
+  tabela da tela; somente leitura; não exige CPF/CTPS (isso é dos recibos).
+- **js/contador.js:** `ContadorModule.printArea` exposto (motor de impressão
+  reaproveitado, sem duplicar código).
+- **Testes:** novo `scripts/verify-vt-relacao.mjs` (24), incluído no
+  `run-validate`. `npm test` 47/47; `npm run validate` 57/57. PDFs reais
+  gerados e conferidos (1 página, centralizados). Nenhum dado alterado.
+- **Publicação:** pendente de autorização.
+
 ## 2026-12-04 (5) — Encerramento da sessão
 
 Sessão encerrada a pedido do usuário. Entregue e aprovado: `20261204.01`

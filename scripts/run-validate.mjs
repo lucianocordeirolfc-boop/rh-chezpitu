@@ -79,6 +79,7 @@ const SUITES = [
   { name: "Contador — sincronização", script: "scripts/verify-contador-sync.mjs" },
   { name: "Contador — pop-up + Lançamento", script: "scripts/verify-contador-lancamento-popup.mjs" },
   { name: "Contador — Líquidos dos Contracheques (navegador + sync)", script: "scripts/verify-contador-liquidos.mjs" },
+  { name: "Vale-transporte — Imprimir relação + Líquidos centralizados (navegador)", script: "scripts/verify-vt-relacao.mjs" },
   { name: "Auditoria de status", script: "scripts/verify-auditoria-status.mjs" },
   { name: "Impressão da escala", script: "scripts/verify-print-escala.mjs" },
   { name: "Escala — observações da impressão", script: "scripts/verify-escala-observacoes.mjs" },

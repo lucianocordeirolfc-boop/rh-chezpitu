@@ -1052,6 +1052,8 @@
     liquidoRows: liquidoRows,
     isOnPayrollForMonth: isOnPayrollForMonth,
     parseMoneyInput: parseMoneyInput,
-    LANCAMENTO_FIELDS: LANCAMENTO_FIELDS
+    LANCAMENTO_FIELDS: LANCAMENTO_FIELDS,
+    // Motor de impressão (A4) reaproveitado pela Relação de Vale-transporte.
+    printArea: printContadorArea
   };
 })();

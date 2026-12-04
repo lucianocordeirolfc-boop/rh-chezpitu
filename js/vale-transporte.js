@@ -279,6 +279,47 @@
       .join("");
   }
 
+  // Relação de valores por funcionário (impressão A4 retrato, centralizada).
+  // Somente leitura: usa os mesmos cálculos da tabela da tela e não grava nada.
+  function relacaoPrintHTML(receipts, yearMonth, data, company) {
+    const info = getCompanyInfo(data, company);
+    const cnpj = info.cnpjDisplay || info.cnpj;
+    const logoHTML = info.logoDataUrl ? `<img src="${info.logoDataUrl}" alt="Logo" class="resumo-print-logo">` : "";
+    const total = receipts.reduce((sum, receipt) => sum + receipt.total, 0);
+    const body = receipts.length
+      ? receipts.map((receipt, index) => `<tr>
+          <td>${index + 1}</td>
+          <td class="resumo-print-name">${esc(receipt.employee.name)}</td>
+          <td class="vt-relacao-cargo">${esc(receipt.employee.role || "—")}</td>
+          <td class="vt-relacao-num">${receipt.workedDays}</td>
+          <td class="vt-relacao-num">${receipt.deductDays > 0 ? `− ${receipt.deductDays}` : "—"}</td>
+          <td class="vt-relacao-num">${receipt.effectiveDays}</td>
+          <td class="vt-relacao-num">${formatCurrency(receipt.dailyValue)}</td>
+          <td class="vt-relacao-num">${formatCurrency(receipt.total)}</td>
+        </tr>`).join("")
+      : `<tr><td colspan="8">Nenhum funcionário ativo para cálculo.</td></tr>`;
+    return `<div class="resumo-print-area vt-relacao-print-area">
+      <div class="resumo-print-header">
+        <div class="resumo-print-left">
+          <span class="resumo-print-title">Relação de Vale-transporte por Funcionário</span>
+          <p class="resumo-print-month">Mês: ${esc(formatMonthYear(yearMonth))}</p>
+          <p class="resumo-print-company">${esc(info.legalName)}</p>
+          ${cnpj ? `<p class="resumo-print-cnpj">CNPJ: ${esc(cnpj)}</p>` : ""}
+        </div>
+        <div class="resumo-print-right">${logoHTML}</div>
+      </div>
+      <table class="resumo-print-table vt-relacao-print-table">
+        <thead><tr><th>#</th><th class="resumo-print-name">Funcionário</th><th>Cargo</th>
+          <th>Dias trab.</th><th>Desc. (dias)</th><th>Dias efetivos</th><th>VT/dia</th><th>Total</th></tr></thead>
+        <tbody>${body}</tbody>
+        <tfoot><tr class="resumo-print-total"><td></td>
+          <td class="resumo-print-name resumo-print-total-label">Total (${receipts.length} funcionários)</td>
+          <td></td><td></td><td></td><td></td><td></td>
+          <td class="vt-relacao-num">${formatCurrency(total)}</td></tr></tfoot>
+      </table>
+    </div>`;
+  }
+
   function buildReceipts(yearMonth, data, company) {
     const activeEmployees = AppData.sortEmployeesByName(
       (data.employees || []).filter((employee) => AppData.isEmployeeActive(employee))
@@ -458,6 +499,19 @@
       window.setTimeout(go, 2000);
     });
 
+    container.querySelector("#printVtRelacao")?.addEventListener("click", () => {
+      // Grava o que estiver sendo digitado antes de montar a relação.
+      flushAllDeductionInputs(container);
+      const { receipts } = refreshVtCalculations(container, yearMonth);
+      const company = AppData.getPrimaryPageCompany("vale-transporte");
+      const data = AppData.getCompanyData(company);
+      if (!window.ContadorModule?.printArea) {
+        window.App?.toast?.("Impressão indisponível. Recarregue a página.", "warning");
+        return;
+      }
+      window.ContadorModule.printArea(relacaoPrintHTML(receipts, yearMonth, data, company), "A4 portrait");
+    });
+
     bindDeductionInputs(container, yearMonth);
   }
 
@@ -486,7 +540,10 @@
             <p class="eyebrow">Competência</p>
             <h2>Vale-transporte</h2>
           </div>
-          <label class="inline-control compact-control">Mês<input id="vtMonth" type="month" value="${esc(resolvedMonth)}"></label>
+          <div class="print-actions">
+            <label class="inline-control compact-control">Mês<input id="vtMonth" type="month" value="${esc(resolvedMonth)}"></label>
+            <button id="printVtRelacao" class="primary btn-sm" type="button" title="Imprime a relação de valores de VT por funcionário (A4)">Imprimir relação</button>
+          </div>
         </div>
         <div class="summary-strip summary-strip-compact">
           <span>Total estimado VT</span>
@@ -598,6 +655,9 @@
     render,
     softRefreshFromSync,
     getActiveYearMonth,
-    flushPersist
+    flushPersist,
+    // Exposto para testes (somente leitura).
+    relacaoPrintHTML,
+    buildReceipts
   };
 })();
