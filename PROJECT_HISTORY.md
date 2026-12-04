@@ -29,7 +29,9 @@ transporte, crie opção para imprimir a relação de valores por funcionários.
 - **Testes:** novo `scripts/verify-vt-relacao.mjs` (24), incluído no
   `run-validate`. `npm test` 47/47; `npm run validate` 57/57. PDFs reais
   gerados e conferidos (1 página, centralizados). Nenhum dado alterado.
-- **Publicação:** pendente de autorização.
+- **Publicação:** autorizada ("sim"). Versão **`20261204.03`**, commit
+  `77892c1` (+ carimbo), Firebase Hosting, push em `origin/main`. Produção
+  conferida (somente leitura). Aguardando aprovação do usuário.
 
 ## 2026-12-04 (5) — Encerramento da sessão
 

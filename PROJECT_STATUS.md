@@ -9,14 +9,16 @@ Cursor: OK
 
 ## Status Geral
 
-**Versão:** 20261204.02 (Contador — Líquidos: colunas mais próximas; .01: Contador — Líquidos dos Contracheques; .09 de 01/12: Quadro de Vagas — tipo Fixo/Temporário no cartão; .08: Escala impressa — nome maior e folha mais alta; .07: Quadro de Vagas — fases do processo seletivo; .06: Escala impressa — nome completo + "Folgas: X de 9"; .05: Escala — linha das datas sempre visível; .04: Escala — "Automático" não volta na sincronização; .03: Escala — contador "Folgas: X de 9" na linha; .02: Contador — folga trabalhada FT; .01: Escala — Termo Aditivo CCT 2026/2027)
+**Versão:** 20261204.03 (Vale-transporte — Imprimir relação + Líquidos centralizados na A4; .02: Contador — Líquidos: colunas mais próximas; .01: Contador — Líquidos dos Contracheques; .09 de 01/12: Quadro de Vagas — tipo Fixo/Temporário no cartão; .08: Escala impressa — nome maior e folha mais alta; .07: Quadro de Vagas — fases do processo seletivo; .06: Escala impressa — nome completo + "Folgas: X de 9"; .05: Escala — linha das datas sempre visível; .04: Escala — "Automático" não volta na sincronização; .03: Escala — contador "Folgas: X de 9" na linha; .02: Contador — folga trabalhada FT; .01: Escala — Termo Aditivo CCT 2026/2027)
 **Data:** 2026-12-04
 **Status:** ✅ Publicado em Produção (Firebase Hosting) — **aprovado pelo usuário** em 2026-12-01 (`20261201.01` a `.04`).
 
 ## Último Deploy
 
 Data: 04/12/2026
-Versão: 20261204.02 (Firebase Hosting — chez-pitu-rh), commit `433dcb1` (+ carimbo),
+Versão: 20261204.03 (Firebase Hosting — chez-pitu-rh), commit `77892c1` (+ carimbo),
+push em `origin/main`. Vale-transporte: Imprimir relação; Líquidos centralizados.
+Anterior: 20261204.02 (Firebase Hosting — chez-pitu-rh), commit `433dcb1` (+ carimbo),
 push em `origin/main`. Contador: tabela de Líquidos compacta.
 Anterior: 20261204.01 (Firebase Hosting — chez-pitu-rh), commit `2e4e67d` (+ carimbo),
 push em `origin/main`. Contador: sub-aba Líquidos dos Contracheques.

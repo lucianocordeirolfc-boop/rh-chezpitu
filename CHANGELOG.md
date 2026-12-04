@@ -1,3 +1,8 @@
+2026-12-04 (6) - Vale-transporte: Imprimir relacao + Liquidos centralizados (20261204.03)
+- [NOVO] Botao "Imprimir relacao" no Vale-transporte: valores de VT por funcionario + total (A4 retrato)
+- [AJUSTE] Impressao dos Liquidos dos Contracheques centralizada na horizontal da A4
+- [TESTE] verify-vt-relacao.mjs
+
 2026-12-04 (4) - Aprovacao: 20261204.02 aprovada pelo usuario ("ok aprovado")
 
 2026-12-04 (3) - Contador/Liquidos: colunas mais proximas (20261204.02)
