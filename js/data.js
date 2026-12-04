@@ -874,6 +874,8 @@
       manualScale: {},
       manualScaleMeta: {},
       contadorLancamentos: {},
+      // Líquidos dos contracheques por mês: { "aaaa-mm": [{ employeeId, valor, updatedAt }] }.
+      contadorLiquidos: {},
       // Observações da Escala de Folga impressa, por mês: { "aaaa-mm": { text, updatedAt } }.
       scaleNotes: {},
       cargos: [],
@@ -2551,6 +2553,11 @@
           localCo.contadorLancamentos || {},
           remoteCo.contadorLancamentos || {}
         ),
+        // Mesmo formato dos lançamentos: união por funcionário, newer-wins.
+        contadorLiquidos: mergeLancamentosMaps(
+          localCo.contadorLiquidos || {},
+          remoteCo.contadorLiquidos || {}
+        ),
         scaleNotes: mergeScaleNotes(localCo.scaleNotes, remoteCo.scaleNotes),
         // Cargos e Salários / Quadro de Vagas: união por id, newer-wins.
         ...Object.fromEntries(
@@ -3044,6 +3051,10 @@
       block.manualScaleMeta && typeof block.manualScaleMeta === "object" ? block.manualScaleMeta : {};
     block.contadorLancamentos =
       block.contadorLancamentos && typeof block.contadorLancamentos === "object" ? block.contadorLancamentos : {};
+    block.contadorLiquidos =
+      block.contadorLiquidos && typeof block.contadorLiquidos === "object" && !Array.isArray(block.contadorLiquidos)
+        ? block.contadorLiquidos
+        : {};
     block.scaleNotes =
       block.scaleNotes && typeof block.scaleNotes === "object" && !Array.isArray(block.scaleNotes) ? block.scaleNotes : {};
     RH_COLLECTIONS.forEach((col) => {

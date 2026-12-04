@@ -588,6 +588,244 @@
     });
   }
 
+  // ── Líquidos do contracheque (desde 2026-12-04) ─────────────────────────────
+  // Valor líquido de cada funcionário no mês, por empresa:
+  // companies[x].contadorLiquidos = { "aaaa-mm": [{ employeeId, valor, updatedAt }] }.
+  // Mesmo formato de contadorLancamentos (merge newer-wins por funcionário).
+  // Valor apagado vira 0 com carimbo novo (nunca some o registro nem vai null).
+
+  // Data ISO (aaaa-mm-dd) ou dd/mm/aaaa → "aaaa-mm"; vazio quando não lê.
+  function monthOfDate(value) {
+    var s = String(value || "").trim();
+    var iso = s.match(/^(\d{4})-(\d{2})/);
+    if (iso) return iso[1] + "-" + iso[2];
+    var br = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+    if (br) return br[3] + "-" + String(br[2]).padStart(2, "0");
+    return "";
+  }
+
+  // Funcionário entra na folha do mês quando: admissão até o mês (admitido
+  // depois não aparece) e, se inativo, desligado no próprio mês ou depois
+  // (mesma regra da Escala: legado sem data usa o mês corrente como limite).
+  function isOnPayrollForMonth(emp, yearMonth) {
+    if (!emp) return false;
+    var adm = monthOfDate(emp.admissionDate);
+    if (adm && adm > yearMonth) return false;
+    if (AppData.isEmployeeActive(emp)) return true;
+    var limit = monthOfDate(emp.deactivatedAt) || AppData.todayISO().slice(0, 7);
+    return yearMonth <= limit;
+  }
+
+  function getLiquidosList(company, yearMonth) {
+    var data = AppData.getCompanyData(company);
+    var map = data && data.contadorLiquidos;
+    return map && Array.isArray(map[yearMonth]) ? map[yearMonth] : [];
+  }
+
+  function buildLiquidoMap(company, yearMonth) {
+    var map = {};
+    getLiquidosList(company, yearMonth).forEach(function (l) {
+      if (l && l.employeeId) map[l.employeeId] = l;
+    });
+    return map;
+  }
+
+  // Grava só o funcionário informado; os demais do mês não são tocados.
+  function saveLiquido(company, yearMonth, employeeId, valor) {
+    var data = AppData.getCompanyData(company);
+    if (!data || !employeeId || !/^\d{4}-\d{2}$/.test(String(yearMonth))) return false;
+    if (!data.contadorLiquidos || typeof data.contadorLiquidos !== "object") data.contadorLiquidos = {};
+    if (!Array.isArray(data.contadorLiquidos[yearMonth])) data.contadorLiquidos[yearMonth] = [];
+    var list = data.contadorLiquidos[yearMonth];
+    var n = Math.round((Number(valor) || 0) * 100) / 100;
+    if (!isFinite(n) || n < 0) n = 0;
+    var idx = list.findIndex(function (l) { return l && l.employeeId === employeeId; });
+    if (idx >= 0 && (Number(list[idx].valor) || 0) === n) return false;
+    var record = Object.assign({}, idx >= 0 ? list[idx] : {}, {
+      employeeId: employeeId,
+      valor: n,
+      updatedAt: AppData.now()
+    });
+    if (idx >= 0) list[idx] = record; else list.push(record);
+    AppData.saveState();
+    return true;
+  }
+
+  // Linhas do mês: quem está na folha do mês + quem já tem valor gravado
+  // (valor registrado nunca some da tela, mesmo fora da regra).
+  function liquidoRows(company, yearMonth) {
+    var data = AppData.getCompanyData(company);
+    var employees = (data && data.employees) || [];
+    var valMap = buildLiquidoMap(company, yearMonth);
+    return employees.filter(function (emp) {
+      if (isOnPayrollForMonth(emp, yearMonth)) return true;
+      return Boolean(valMap[emp.id] && Number(valMap[emp.id].valor));
+    }).map(function (emp) {
+      var l = valMap[emp.id];
+      return {
+        employeeId: emp.id,
+        name: emp.name || emp.id,
+        role: emp.role || "",
+        valor: l ? Number(l.valor) || 0 : 0,
+        foraDaRegra: !isOnPayrollForMonth(emp, yearMonth),
+        inativo: !AppData.isEmployeeActive(emp)
+      };
+    }).sort(function (a, b) { return String(a.name).localeCompare(String(b.name), "pt-BR"); });
+  }
+
+  function liquidoTotal(rows) {
+    return Math.round(rows.reduce(function (acc, r) { return acc + (Number(r.valor) || 0); }, 0) * 100) / 100;
+  }
+
+  function formatBRL(n) {
+    return "R$ " + (Number(n) || 0).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  // Aceita "1.234,56", "1234,56", "1234.56" e "1234". Vazio = 0. Inválido = null.
+  function parseMoneyInput(raw) {
+    var s = String(raw == null ? "" : raw).trim().replace(/^R\$\s*/i, "");
+    if (!s) return 0;
+    if (s.indexOf(",") >= 0) s = s.replace(/\./g, "").replace(",", ".");
+    if (!/^\d+(\.\d{1,2})?$/.test(s)) return null;
+    return Number(s);
+  }
+
+  function moneyInputValue(n) {
+    var v = Number(n) || 0;
+    return v ? v.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : "";
+  }
+
+  function renderLiquidosTabContent(company, yearMonth) {
+    var rows = liquidoRows(company, yearMonth);
+    if (!rows.length) {
+      return '<div class="empty-state"><strong>Nenhum funcionário na folha de ' + getMonthName(yearMonth) +
+        ' em ' + App.escapeHTML(company) + '.</strong></div>';
+    }
+    var lancados = rows.filter(function (r) { return r.valor; }).length;
+    var body = rows.map(function (r) {
+      var marca = r.foraDaRegra
+        ? ' <span class="liquido-tag" title="Fora da folha deste mês pela admissão/desligamento; aparece porque já tem valor gravado">fora do mês</span>'
+        : (r.inativo ? ' <span class="liquido-tag">inativo</span>' : "");
+      return '<tr data-liquido-row="' + App.escapeHTML(r.employeeId) + '">' +
+        '<td class="cell-name">' + App.escapeHTML(App.formatDisplayName(r.name)) + marca + '</td>' +
+        '<td>' + App.escapeHTML(r.role || "—") + '</td>' +
+        '<td class="cell-number">' +
+          '<input type="text" inputmode="decimal" class="liquido-input" data-liquido-input="' + App.escapeHTML(r.employeeId) + '"' +
+          ' value="' + moneyInputValue(r.valor) + '" placeholder="0,00" autocomplete="off" aria-label="Valor líquido de ' + App.escapeHTML(r.name) + '">' +
+        '</td>' +
+      '</tr>';
+    }).join("");
+    return '<p class="help-text liquidos-help">Valor líquido do contracheque de ' + getMonthName(yearMonth) +
+      '. Aparecem só os funcionários admitidos até o mês (e não desligados antes dele). Cada valor é salvo ao sair do campo.</p>' +
+      '<div class="table-scroll"><table class="data-table contador-table liquidos-table">' +
+        '<thead><tr><th>Funcionário</th><th>Função</th><th class="cell-number">Valor líquido (R$)</th></tr></thead>' +
+        '<tbody>' + body + '</tbody>' +
+        '<tfoot><tr class="resumo-total-row"><td>Total (' + rows.length + ' funcionários; ' +
+          '<span id="liquidosLancados">' + lancados + '</span> lançados)</td><td></td>' +
+          '<td class="cell-number" id="liquidosTotal">' + formatBRL(liquidoTotal(rows)) + '</td></tr></tfoot>' +
+      '</table></div>';
+  }
+
+  function renderLiquidosPrintArea(company, yearMonth) {
+    var rows = liquidoRows(company, yearMonth);
+    var info = getCompanyInfo(company);
+    var legalName = info.legalName || company;
+    var cnpj = info.cnpj || "";
+    var logoHTML = info.logoDataUrl ? '<img src="' + info.logoDataUrl + '" alt="Logo" class="resumo-print-logo">' : "";
+    var body = rows.map(function (r, i) {
+      return '<tr><td>' + (i + 1) + '</td>' +
+        '<td class="resumo-print-name">' + App.escapeHTML(App.formatDisplayName(r.name)) + '</td>' +
+        '<td>' + App.escapeHTML(r.role || "—") + '</td>' +
+        '<td class="liquido-print-valor">' + (r.valor ? formatBRL(r.valor) : "—") + '</td></tr>';
+    }).join("");
+    return '<div class="resumo-print-area liquidos-print-area">' +
+      '<div class="resumo-print-header">' +
+        '<div class="resumo-print-left">' +
+          '<span class="resumo-print-title">Valores Líquidos dos Contracheques</span>' +
+          '<p class="resumo-print-month">Mês: ' + getMonthName(yearMonth) + '</p>' +
+          '<p class="resumo-print-company">' + App.escapeHTML(legalName) + '</p>' +
+          (cnpj ? '<p class="resumo-print-cnpj">CNPJ: ' + App.escapeHTML(cnpj) + '</p>' : '') +
+        '</div>' +
+        '<div class="resumo-print-right">' + logoHTML + '</div>' +
+      '</div>' +
+      '<table class="resumo-print-table liquidos-print-table">' +
+        '<thead><tr><th>#</th><th class="resumo-print-name">Funcionário</th><th>Função</th><th>Valor líquido</th></tr></thead>' +
+        '<tbody>' + body + '</tbody>' +
+        '<tfoot><tr class="resumo-print-total"><td></td><td class="resumo-print-name resumo-print-total-label">Total (' + rows.length + ' funcionários)</td><td></td>' +
+          '<td class="liquido-print-valor">' + formatBRL(liquidoTotal(rows)) + '</td></tr></tfoot>' +
+      '</table>' +
+    '</div>';
+  }
+
+  function bindLiquidosEvents(container, company, yearMonth) {
+    container.querySelectorAll("[data-liquido-input]").forEach(function (input) {
+      input.addEventListener("change", function () {
+        var parsed = parseMoneyInput(input.value);
+        if (parsed === null) {
+          App.toast("Valor inválido. Use o formato 1.234,56.", "warning");
+          input.classList.add("is-invalid");
+          return;
+        }
+        input.classList.remove("is-invalid");
+        var changed = saveLiquido(company, yearMonth, input.dataset.liquidoInput, parsed);
+        input.value = moneyInputValue(parsed);
+        var rows = liquidoRows(company, yearMonth);
+        var totalEl = document.getElementById("liquidosTotal");
+        if (totalEl) totalEl.textContent = formatBRL(liquidoTotal(rows));
+        var lancEl = document.getElementById("liquidosLancados");
+        if (lancEl) lancEl.textContent = String(rows.filter(function (r) { return r.valor; }).length);
+        if (changed) App.toast("Valor líquido salvo.", "success");
+      });
+      input.addEventListener("keydown", function (e) {
+        if (e.key !== "Enter") return;
+        e.preventDefault();
+        var inputs = Array.prototype.slice.call(container.querySelectorAll("[data-liquido-input]"));
+        var next = inputs[inputs.indexOf(input) + 1];
+        if (next) next.focus(); else input.blur();
+      });
+    });
+
+    var printBtn = document.getElementById("btnPrintLiquidos");
+    if (printBtn) {
+      printBtn.addEventListener("click", function () {
+        printContadorArea(renderLiquidosPrintArea(company, yearMonth), "A4 portrait");
+      });
+    }
+  }
+
+  // Impressão / PDF do Contador: mesmo contêiner e CSS do Resumo.
+  function printContadorArea(html, pageSize) {
+    var existing = document.getElementById("resumoPrintContainer");
+    if (existing) existing.remove();
+    var printContainer = document.createElement("div");
+    printContainer.id = "resumoPrintContainer";
+    printContainer.innerHTML = html;
+    document.body.appendChild(printContainer);
+
+    var pageStyle = document.createElement("style");
+    pageStyle.id = "contador-page-override";
+    pageStyle.textContent = pageSize === "A4 portrait"
+      ? "@page { size: A4 portrait; margin: 10mm; }"
+      : "@page { size: A4 landscape; margin: 5mm; }";
+    document.head.appendChild(pageStyle);
+    document.body.classList.add("printing-contador");
+    if (pageSize === "A4 portrait") document.body.classList.add("printing-contador-portrait");
+
+    function cleanupPrint() {
+      document.body.classList.remove("printing-contador", "printing-contador-portrait");
+      var pc = document.getElementById("resumoPrintContainer");
+      if (pc) pc.remove();
+      var s = document.getElementById("contador-page-override");
+      if (s) s.remove();
+      window.removeEventListener("afterprint", cleanupPrint);
+    }
+    window.addEventListener("afterprint", cleanupPrint);
+    setTimeout(function () {
+      window.print();
+      cleanupPrint();
+    }, 200);
+  }
+
   function getCompanyInfo(company) {
     var data = AppData.getCompanyData(company);
     return data && data.companyInfo ? data.companyInfo : {};
@@ -724,37 +962,7 @@
     if (printBtn) {
       printBtn.addEventListener("click", function () {
         var company = AppData.getPrimaryPageCompany("contador");
-
-        var existing = document.getElementById("resumoPrintContainer");
-        if (existing) existing.remove();
-
-        var printContainer = document.createElement("div");
-        printContainer.id = "resumoPrintContainer";
-        printContainer.innerHTML = renderResumoPrintArea(company, yearMonth);
-        document.body.appendChild(printContainer);
-
-        var pageStyle = document.createElement("style");
-        pageStyle.id = "contador-page-override";
-        pageStyle.textContent = "@page { size: A4 landscape; margin: 5mm; }";
-        document.head.appendChild(pageStyle);
-
-        document.body.classList.add("printing-contador");
-
-        function cleanupPrint() {
-          document.body.classList.remove("printing-contador");
-          var pc = document.getElementById("resumoPrintContainer");
-          if (pc) pc.remove();
-          var s = document.getElementById("contador-page-override");
-          if (s) s.remove();
-          window.removeEventListener("afterprint", cleanupPrint);
-        }
-
-        window.addEventListener("afterprint", cleanupPrint);
-
-        setTimeout(function () {
-          window.print();
-          cleanupPrint();
-        }, 200);
+        printContadorArea(renderResumoPrintArea(company, yearMonth), "A4 landscape");
       });
     }
   }
@@ -767,6 +975,8 @@
     if (activeTab === "lancamentos") {
       toolbarRight = '<button class="btn btn-primary" id="btnLancamento">+ Lançamento</button>' +
         '<span class="contador-toolbar-note">Somente funcionários com lançamentos no mês</span>';
+    } else if (activeTab === "liquidos") {
+      toolbarRight = '<button class="btn btn-primary btn-sm" id="btnPrintLiquidos">Imprimir / PDF</button>';
     } else {
       toolbarRight = '<button class="btn btn-primary btn-sm" id="btnPrintResumo">Imprimir / PDF</button>';
     }
@@ -778,6 +988,7 @@
       '<div class="contador-tabs">' +
         '<button class="contador-tab' + (activeTab === "lancamentos" ? " active" : "") + '" data-tab="lancamentos">Lançamentos</button>' +
         '<button class="contador-tab' + (activeTab === "resumo" ? " active" : "") + '" data-tab="resumo">Resumo</button>' +
+        '<button class="contador-tab' + (activeTab === "liquidos" ? " active" : "") + '" data-tab="liquidos">Líquidos dos Contracheques</button>' +
       '</div>' +
       '<div class="contador-toolbar">' +
         renderMonthSelector(yearMonth) +
@@ -786,7 +997,9 @@
       '<div id="contadorTabContent">' +
         (activeTab === "lancamentos"
           ? renderFolgaTrabalhadaPendencias(company, yearMonth) + renderLancamentosTable(company, yearMonth)
-          : renderResumoTabContent(container, yearMonth)) +
+          : activeTab === "liquidos"
+            ? renderLiquidosTabContent(company, yearMonth)
+            : renderResumoTabContent(container, yearMonth)) +
       '</div>';
 
     container.innerHTML = html;
@@ -794,6 +1007,9 @@
 
     if (activeTab === "resumo") {
       bindResumoEvents(container, yearMonth);
+    }
+    if (activeTab === "liquidos") {
+      bindLiquidosEvents(container, company, yearMonth);
     }
 
     var lancBtn = document.getElementById("btnLancamento");
@@ -833,6 +1049,9 @@
     // Exposto para relatórios/testes (somente leitura).
     getFolgasTrabalhadas: getFolgasTrabalhadas,
     folgaTrabalhadaRows: folgaTrabalhadaRows,
+    liquidoRows: liquidoRows,
+    isOnPayrollForMonth: isOnPayrollForMonth,
+    parseMoneyInput: parseMoneyInput,
     LANCAMENTO_FIELDS: LANCAMENTO_FIELDS
   };
 })();

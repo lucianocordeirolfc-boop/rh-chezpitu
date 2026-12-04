@@ -7,6 +7,30 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-12-04 — Contador: sub-aba "Líquidos dos Contracheques"
+
+Pedido: "crie na aba informações ao contador, uma sub aba para lançar os
+valores líquidos dos contracheques do mês. Deve conter nome do funcionário
+(já puxado do cadastro) e valor líquido. Deve ter opção para gerar em pdf.
+trazer o valor total. [...] ao gerar a planilha referente ao mês 11-2026,
+deve puxar apenas os funcionários [...] com data de início anterior ou até o
+mês."
+
+- **js/contador.js:** 3ª sub-aba "Líquidos dos Contracheques": funcionário,
+  função e valor líquido digitável (salva ao sair do campo), total e
+  contagem ao vivo; Imprimir / PDF (A4 retrato). Filtro do mês
+  `isOnPayrollForMonth` (admissão ≤ mês; inativo até o mês do desligamento);
+  valor já gravado nunca some (marca "fora do mês"). Impressão do Resumo
+  passa pela mesma função `printContadorArea` (CSS da página inalterado).
+- **js/data.js:** `contadorLiquidos` no bloco da empresa, normalização e merge
+  newer-wins (`mergeLancamentosMaps`).
+- **js/firebase-sync.js:** ida/volta aninhada em `ferias/<empresa>/__contadorLiquidos`.
+- **css/style.css / css/print.css:** campo de valor, etiquetas e folha retrato.
+- **Produção (leitura):** Ana Paula de Santana Pereira (Pengold) admitida
+  2026-12-03 → fora de novembro. Nenhum dado alterado.
+- **Testes:** novo `verify-contador-liquidos.mjs` (42) no `npm run validate`.
+  `npm test` 47/47; `npm run validate` 56/56.
+
 ## 2026-12-01 (21) — Encerramento da sessão (4ª)
 
 Sessão encerrada a pedido do usuário. Entregue e aprovado: `20261201.07`

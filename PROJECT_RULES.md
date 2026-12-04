@@ -1097,6 +1097,29 @@ lançamentos quanto e resumo a opção de folga trabalhada)".
 Cobertura: `scripts/verify-contador-folga-trabalhada.mjs` (navegador, módulos
 reais) e `scripts/verify-contador-lancamento-popup.mjs`.
 
+### Líquidos dos Contracheques (desde 2026-12-04)
+
+Pedido do usuário: sub-aba para lançar o valor líquido do contracheque de cada
+funcionário no mês, com total e PDF; no mês 11/2026 só entra quem foi
+admitido até o mês (ex.: Ana Paula de Santana, admitida em 03/12, não aparece
+em novembro).
+
+- Dados: `companies[x].contadorLiquidos = { "aaaa-mm": [{ employeeId, valor, updatedAt }] }`
+  — mesmo merge dos Lançamentos (`mergeLancamentosMaps`, newer-wins por
+  funcionário). No Firebase trafega aninhado em `ferias/<empresa>/__contadorLiquidos`
+  (sem nó novo de topo).
+- **Quem aparece no mês** (`ContadorModule.isOnPayrollForMonth`): admissão até
+  o mês (aceita ISO e dd/mm/aaaa) e, se inativo, desligado no próprio mês ou
+  depois (mesma regra da Escala). Quem já tem valor gravado nunca some: aparece
+  marcado "fora do mês".
+- Nome e função vêm do Cadastro (`employeeId`); só o valor é digitado. Salva
+  ao sair do campo, só do funcionário editado. Campo apagado grava 0 (nunca
+  `null`). Formatos aceitos: 1.234,56 / 1234,56 / 1234.56.
+- Total (R$) e contagem de lançados ao vivo; Imprimir / PDF em A4 retrato com
+  a mesma lista da tela e o total.
+
+Cobertura: `scripts/verify-contador-liquidos.mjs` (navegador + sync).
+
 ## Proteção de lançamentos existentes (REGRA FIXA)
 
 > Detalhamento por módulo e regras de teste: ver

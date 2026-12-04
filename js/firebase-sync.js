@@ -211,6 +211,17 @@ if (window.firebase && firebase.apps.length) {
     return [];
   }
 
+  /** { "aaaa-mm": lista } — o RTDB pode devolver cada lista como objeto indexado. */
+  function liquidosFromFirebase(value) {
+    const out = {};
+    if (!value || typeof value !== "object") return out;
+    Object.keys(value).forEach((ym) => {
+      const list = rhListFromFirebase(value[ym]).filter((row) => row.employeeId);
+      if (list.length) out[ym] = list;
+    });
+    return out;
+  }
+
   function stateToFirebase(state) {
     const empresas = {};
     const funcionarios = {};
@@ -235,7 +246,9 @@ if (window.firebase && firebase.apps.length) {
         __rh: rhBlockToFirebase(block),
         // Observações da escala impressa ({ "aaaa-mm": { text, updatedAt } }),
         // aninhadas pelo mesmo motivo do __rh.
-        __scaleNotes: block.scaleNotes || {}
+        __scaleNotes: block.scaleNotes || {},
+        // Líquidos dos contracheques (Contador), aninhados pelo mesmo motivo.
+        __contadorLiquidos: block.contadorLiquidos || {}
       };
       feriados[company] = block.holidays || [];
       vtDescontos[company] = state.valeTransporte?.deductionDays?.[company] || {};
@@ -345,6 +358,7 @@ if (window.firebase && firebase.apps.length) {
         holidays: data.feriados?.[company] || [],
         contadorLancamentos: data.contadorLancamentos?.[company] || {},
         scaleNotes: (feriasBlock && !Array.isArray(feriasBlock) && feriasBlock.__scaleNotes) || {},
+        contadorLiquidos: liquidosFromFirebase(feriasBlock && !Array.isArray(feriasBlock) ? feriasBlock.__contadorLiquidos : null),
         ...Object.fromEntries(RH_COLLECTIONS.map((col) => [col, rh[col] || []]))
       };
     });

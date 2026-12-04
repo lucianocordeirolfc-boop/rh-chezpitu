@@ -313,6 +313,12 @@ O relatório traz, para cada funcionário filtrado:
 
 Tela com os lançamentos e o resumo para envio ao contador, sempre referente à **empresa da aba ativa**. Use o botão de impressão/PDF para gerar o relatório.
 
+### Líquidos dos Contracheques
+
+Na sub-aba **Líquidos dos Contracheques**, escolha o mês e digite o valor líquido de cada funcionário (ex.: `1.234,56`). O valor é salvo ao sair do campo; **Enter** passa para o próximo. O rodapé mostra o **total** e quantos já foram lançados. **Imprimir / PDF** gera a lista com o total (A4 em pé).
+
+Só aparecem os funcionários **admitidos até o mês** escolhido (quem foi admitido em 03/12 não aparece em novembro) e, no caso de inativos, até o mês do desligamento.
+
 ---
 
 ## 10. Versão do sistema

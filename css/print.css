@@ -604,4 +604,48 @@
     max-width: 25mm !important;
     max-height: 15mm !important;
   }
+
+  /* ── Líquidos dos Contracheques: A4 retrato, fluxo normal (pagina se crescer) ── */
+  body.printing-contador.printing-contador-portrait {
+    width: auto !important;
+    height: auto !important;
+  }
+
+  body.printing-contador .liquidos-print-area {
+    position: static !important;
+    width: 100% !important;
+    padding: 0 !important;
+  }
+
+  body.printing-contador .liquidos-print-table {
+    table-layout: auto !important;
+  }
+
+  body.printing-contador .liquidos-print-table th,
+  body.printing-contador .liquidos-print-table td {
+    padding: 1.4mm 2mm !important;
+    font-size: 9pt !important;
+  }
+
+  body.printing-contador .liquidos-print-table .resumo-print-name {
+    width: auto !important;
+    font-size: 9pt !important;
+  }
+
+  body.printing-contador .liquidos-print-table thead {
+    display: table-header-group;
+  }
+
+  body.printing-contador .liquidos-print-table tr {
+    page-break-inside: avoid;
+  }
+
+  body.printing-contador .liquidos-print-table .liquido-print-valor {
+    text-align: right !important;
+    white-space: nowrap;
+  }
+
+  body.printing-contador .liquidos-print-table .resumo-print-total td {
+    font-weight: 700 !important;
+  }
 }
