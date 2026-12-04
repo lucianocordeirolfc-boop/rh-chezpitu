@@ -7,6 +7,18 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-12-04 (7) — Nome da empresa maior na impressão (Líquidos e Relação de VT)
+
+Pedido: "na versão impressa, tanto da relação de vale transporte, quanto
+líquido contracheques, aumentar o tamanho do nome da empresa."
+
+- **css/print.css:** `.resumo-print-company` dentro de `.liquidos-print-area`
+  e `.vt-relacao-print-area` de 9pt para **13pt** em negrito. Resumo do
+  Contador (paisagem) não muda.
+- **Testes:** `verify-vt-relacao.mjs` +2 (26). PDFs reais conferidos (1
+  página cada). Nenhum dado alterado.
+- **Publicação:** pendente de autorização.
+
 ## 2026-12-04 (6) — Líquidos centralizados na A4 + Relação de VT
 
 Pedido: "na versão impressa, da planilha liquido dos contracheques,

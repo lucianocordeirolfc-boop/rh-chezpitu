@@ -626,6 +626,14 @@
     padding: 0 !important;
   }
 
+  /* Nome da empresa em destaque (pedido 2026-12-04; Resumo não muda). */
+  body.printing-contador .liquidos-print-area .resumo-print-company,
+  body.printing-contador .vt-relacao-print-area .resumo-print-company {
+    margin: 1mm 0 0.8mm !important;
+    font-size: 13pt !important;
+    font-weight: 700 !important;
+  }
+
   body.printing-contador .liquidos-print-table,
   body.printing-contador .vt-relacao-print-table {
     table-layout: auto !important;

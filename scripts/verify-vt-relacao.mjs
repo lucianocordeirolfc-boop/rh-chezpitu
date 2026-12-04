@@ -91,6 +91,7 @@ const capturePrint = (page, trigger) => page.evaluate(async (trigger) => {
       html: pc?.innerHTML || "",
       rows: [...(pc?.querySelectorAll("tbody tr") || [])].map((tr) => [...tr.cells].map((td) => td.textContent.trim())),
       foot: (pc?.querySelector("tfoot")?.textContent || "").replace(/\s+/g, " ").trim(),
+      companyPt: (() => { const el = pc?.querySelector(".resumo-print-company"); return el ? Math.round(parseFloat(getComputedStyle(el).fontSize) * 0.75) : 0; })(),
       portrait: document.body.classList.contains("printing-contador-portrait"),
       page: document.getElementById("contador-page-override")?.textContent || "",
       left: r ? Math.round(r.left - b.left) : -1,
@@ -168,6 +169,7 @@ try {
   const norm = (t) => String(t || "").replace(/\s+/g, " ");
   assert(norm(vt.foot).includes(norm(tela.grand)) && /2 funcionários/.test(vt.foot), `Total = total da tela (${vt.foot} / ${tela.grand})`);
   assert(vt.portrait && /A4 portrait/.test(vt.page), "A4 retrato");
+  assert(vt.companyPt === 13, `Nome da empresa em destaque na relação (${vt.companyPt}pt)`);
   assert(vt.bodyMm === 190, `Body = área útil da A4 retrato (${vt.bodyMm}mm)`);
   assert(vt.width > 0 && Math.abs(vt.left - vt.right) <= 2, `Relação centralizada na horizontal (esq ${vt.left}px / dir ${vt.right}px)`);
   assert(vt.cleaned, "Área de impressão removida após imprimir");
@@ -193,6 +195,7 @@ try {
   assert(/Valores Líquidos dos Contracheques/.test(liq.html), "PDF dos Líquidos gerado");
   assert(liq.portrait && /A4 portrait/.test(liq.page), "Líquidos em A4 retrato");
   assert(liq.width > 0 && liq.width < liq.vw, `Bloco com largura pelo conteúdo (${liq.width}px de ${liq.vw}px)`);
+  assert(liq.companyPt === 13, `Nome da empresa em destaque nos Líquidos (${liq.companyPt}pt)`);
   assert(Math.abs(liq.left - liq.right) <= 2, `Líquidos centralizados na horizontal (esq ${liq.left}px / dir ${liq.right}px)`);
   assert(/R\$ 1\.500,00/.test(liq.foot), `Total dos Líquidos preservado (${liq.foot})`);
   assert(liq.cleaned, "Área de impressão removida após imprimir");
