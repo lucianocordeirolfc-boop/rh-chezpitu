@@ -19,7 +19,9 @@ afastada da função."
 - **css/print.css:** PDF também pela largura do conteúdo (mín. 120mm).
 - **Testes:** `verify-contador-liquidos.mjs` +1 (43). `npm test` 47/47;
   `npm run validate` 56/56. Captura conferida. Nenhum dado alterado.
-- **Publicação:** pendente de autorização.
+- **Publicação:** autorizada ("sim"). Versão **`20261204.02`**, commit
+  `433dcb1` (+ carimbo), Firebase Hosting, push em `origin/main`. Aguardando
+  aprovação do usuário.
 
 ## 2026-12-04 (2) — Aprovação da versão 20261204.01
 

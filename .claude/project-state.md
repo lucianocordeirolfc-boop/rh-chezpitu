@@ -8,7 +8,7 @@
 ## Identificação
 
 - **Projeto:** RH Chez Pitu — Sistema de Gestão de Pessoal (SPA web)
-- **Versão atual:** `20261204.01` (exibida como `v2026.12.04.01`) — fonte: `js/version.js`
+- **Versão atual:** `20261204.02` (exibida como `v2026.12.04.02`) — fonte: `js/version.js`
 - **Branch atual:** `main` — sincronizado com `origin/main`
 - **Último commit de código:** `9064193` — feat(escala): contador "Folgas: X de 9"
   na linha do funcionário (+ carimbo) — **`20261201.03` em produção, aprovada pelo
@@ -44,6 +44,10 @@
 - Concluído e aprovado: `.07` (fases do processo seletivo), `.08` (impressão: nome maior/folha mais alta), `.09` (tipo Fixo/Temporário na vaga).
 - Pendente do usuário: Mariana 18/12 (opcional); folgas do termo jan/mar 2027; Claudiana, Rosana 20–27/12, coberturas dez/2026.
 - Próximo passo sugerido: campo "Termo de Concordância assinado em" no cadastro.
+
+## ▶ 2026-12-04 — `20261204.02` em produção — aguardando aprovação: Líquidos com colunas mais próximas
+
+- Commit `433dcb1` (+ carimbo), deploy e push. `.liquidos-table` com largura pelo conteúdo (tela e PDF). Ver PROJECT_HISTORY 2026-12-04 (3).
 
 ## ▶ 2026-12-04 — `20261204.01` em produção — **aprovada pelo usuário em 2026-12-04**: Contador — Líquidos dos Contracheques
 

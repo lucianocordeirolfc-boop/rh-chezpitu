@@ -1,3 +1,7 @@
+2026-12-04 (3) - Contador/Liquidos: colunas mais proximas (20261204.02)
+- [AJUSTE] Tabela de Liquidos com largura pelo conteudo na tela e no PDF
+- [TESTE] verify-contador-liquidos.mjs
+
 2026-12-04 - Aprovacao: 20261204.01 aprovada pelo usuario ("ok aprovado")
 
 2026-12-04 - Contador: sub-aba Liquidos dos Contracheques (20261204.01)
