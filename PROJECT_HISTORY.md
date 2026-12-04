@@ -7,6 +7,20 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-12-04 (3) — Líquidos: colunas mais próximas
+
+Pedido: "diminua o espaço entre as colunas, a coluna valor líquido está muito
+afastada da função."
+
+- **Causa:** a regra global `table { width: 100%; min-width: 760px }` esticava
+  a tabela de 3 colunas pela tela inteira.
+- **css/style.css:** `.liquidos-table` com largura pelo conteúdo
+  (`width: auto; min-width: 0`) e espaçamento de 12px (tabela ≈ 530px).
+- **css/print.css:** PDF também pela largura do conteúdo (mín. 120mm).
+- **Testes:** `verify-contador-liquidos.mjs` +1 (43). `npm test` 47/47;
+  `npm run validate` 56/56. Captura conferida. Nenhum dado alterado.
+- **Publicação:** pendente de autorização.
+
 ## 2026-12-04 (2) — Aprovação da versão 20261204.01
 
 Usuário aprovou ("ok aprovado") a `20261204.01` (Contador: sub-aba Líquidos

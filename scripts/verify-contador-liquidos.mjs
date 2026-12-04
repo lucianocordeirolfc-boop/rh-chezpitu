@@ -144,6 +144,8 @@ try {
   assert(/Gil Fixture fora do mês/.test(nomes), "Gil (admitido 10/12) aparece só porque já tem valor gravado, marcado");
   assert(!/Hugo/.test(nomes), "Funcionário da Pengold não aparece na Chez Pitu");
   assert(s.names[0].startsWith("Bruno") && s.names[s.names.length - 1].startsWith("Gil"), `Ordem alfabética (${nomes})`);
+  const largura = await page.evaluate(() => Math.round(document.querySelector(".liquidos-table").getBoundingClientRect().width));
+  assert(largura < 700, `Tabela compacta: largura pelo conteúdo, não 100% da tela (${largura}px)`);
   assert(s.total === "R$ 100,00" && s.lancados === "1", `Total inicial R$ 100,00 / 1 lançado (${s.total}, ${s.lancados})`);
 
   // ── 2. Digitação ────────────────────────────────────────────────────────

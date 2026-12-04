@@ -619,6 +619,8 @@
 
   body.printing-contador .liquidos-print-table {
     table-layout: auto !important;
+    width: auto !important;
+    min-width: 120mm;
   }
 
   body.printing-contador .liquidos-print-table th,

@@ -3098,6 +3098,12 @@ td.code-dom { background: #fff7e6; color: #b45309; }
 /* Folga trabalhada (FT) — Termo Aditivo CCT 2026/2027, cl. 7ª (desde 2026-12-01) */
 /* Contador — Líquidos dos Contracheques */
 .liquidos-help { margin: 0 0 10px; }
+/* Largura pelo conteúdo (a regra global estica toda tabela a 100%, o que
+   afastava o valor líquido da função). */
+.liquidos-table { width: auto; min-width: 0; }
+.liquidos-table th,
+.liquidos-table td { padding-left: 12px; padding-right: 12px; }
+.liquidos-table td:nth-child(2) { min-width: 140px; }
 .liquidos-table td.cell-number,
 .liquidos-table th.cell-number { text-align: right; }
 .liquido-input {
