@@ -7,6 +7,11 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-12-04 (2) — Aprovação da versão 20261204.01
+
+Usuário aprovou ("ok aprovado") a `20261204.01` (Contador: sub-aba Líquidos
+dos Contracheques). Só documentação; sem deploy.
+
 ## 2026-12-04 — Contador: sub-aba "Líquidos dos Contracheques"
 
 Pedido: "crie na aba informações ao contador, uma sub aba para lançar os

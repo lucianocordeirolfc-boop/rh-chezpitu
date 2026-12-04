@@ -45,7 +45,7 @@
 - Pendente do usuário: Mariana 18/12 (opcional); folgas do termo jan/mar 2027; Claudiana, Rosana 20–27/12, coberturas dez/2026.
 - Próximo passo sugerido: campo "Termo de Concordância assinado em" no cadastro.
 
-## ▶ 2026-12-04 — `20261204.01` em produção — aguardando aprovação: Contador — Líquidos dos Contracheques
+## ▶ 2026-12-04 — `20261204.01` em produção — **aprovada pelo usuário em 2026-12-04**: Contador — Líquidos dos Contracheques
 
 - Commit `2e4e67d` (+ carimbo), deploy e push. Sub-aba nova em js/contador.js (`isOnPayrollForMonth`, `contadorLiquidos`, sync em `ferias/<empresa>/__contadorLiquidos`). Ver PROJECT_HISTORY 2026-12-04.
 

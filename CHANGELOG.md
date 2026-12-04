@@ -1,3 +1,5 @@
+2026-12-04 - Aprovacao: 20261204.01 aprovada pelo usuario ("ok aprovado")
+
 2026-12-04 - Contador: sub-aba Liquidos dos Contracheques (20261204.01)
 - [NOVO] Valor liquido do contracheque por funcionario/mes (nome e funcao do Cadastro), total e Imprimir/PDF (A4 retrato)
 - [REGRA] So entra quem foi admitido ate o mes; inativo ate o mes do desligamento; valor gravado nunca some
