@@ -7,6 +7,12 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-12-04 (8) — Aprovação das versões 20261204.03 e .04
+
+Usuário aprovou ("aprovado") a `20261204.03` (Vale-transporte: Imprimir
+relação; Líquidos centralizados na A4) e a `.04` (nome da empresa maior na
+impressão). Só documentação; sem deploy.
+
 ## 2026-12-04 (7) — Nome da empresa maior na impressão (Líquidos e Relação de VT)
 
 Pedido: "na versão impressa, tanto da relação de vale transporte, quanto

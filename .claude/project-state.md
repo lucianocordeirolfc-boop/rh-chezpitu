@@ -39,11 +39,11 @@
   Anteriores `.05`–`.07` aprovadas em 2026-11-29. Pendente: decidir
   compensações da Cinthia (Pengold) em dias de férias (01/07 e 03/07). Pendente do usuário: configurar Jéssica (Folga fixa Sábado + 2ª folga fixa Domingo) no Cadastro.
 
-## ▶ 2026-12-04 — `20261204.04` em produção — **aguardando aprovação do usuário**: nome da empresa maior (Líquidos e Relação de VT)
+## ▶ 2026-12-04 — `20261204.04` em produção — **aprovada pelo usuário em 2026-12-04**: nome da empresa maior (Líquidos e Relação de VT)
 
 - Commit `4a7ac6b` (+ carimbo), deploy e push. print.css: `.resumo-print-company` 13pt negrito só nas áreas retrato. Ver PROJECT_HISTORY 2026-12-04 (7).
 
-## ▶ 2026-12-04 — `20261204.03` em produção — **aguardando aprovação do usuário**: Vale-transporte — Imprimir relação + Líquidos centralizados
+## ▶ 2026-12-04 — `20261204.03` em produção — **aprovada pelo usuário em 2026-12-04**: Vale-transporte — Imprimir relação + Líquidos centralizados
 
 - Commit `77892c1` (+ carimbo), deploy e push. `relacaoPrintHTML` em js/vale-transporte.js; `ContadorModule.printArea`; print.css: html/body 190mm no retrato do Contador + bloco `fit-content; margin: 0 auto`. Teste `verify-vt-relacao.mjs`. Ver PROJECT_HISTORY 2026-12-04 (6).
 
