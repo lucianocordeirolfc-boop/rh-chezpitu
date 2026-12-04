@@ -7,6 +7,18 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-12-04 (9) — Encerramento da sessão (2ª)
+
+Sessão encerrada a pedido do usuário. Entregue e aprovado: `20261204.03`
+(Vale-transporte: botão "Imprimir relação"; Líquidos centralizados na A4 —
+html/body 190mm no retrato evita a redução ~90% do Chrome) e `.04` (nome da
+empresa 13pt nas duas impressões). Pendente do usuário (anteriores): Mariana
+18/12 (opcional); folgas do termo jan/mar 2027; Claudiana, Rosana 20–27/12,
+coberturas dez/2026. Sugestões: exportar Excel (relação de VT e Líquidos);
+"copiar do mês anterior" nos Líquidos; coluna "Desconto planilha (R$)" na
+relação de VT; campo "Termo de Concordância assinado em" no cadastro. Só
+documentação; sem deploy.
+
 ## 2026-12-04 (8) — Aprovação das versões 20261204.03 e .04
 
 Usuário aprovou ("aprovado") a `20261204.03` (Vale-transporte: Imprimir
