@@ -39,6 +39,12 @@
   Anteriores `.05`–`.07` aprovadas em 2026-11-29. Pendente: decidir
   compensações da Cinthia (Pengold) em dias de férias (01/07 e 03/07). Pendente do usuário: configurar Jéssica (Folga fixa Sábado + 2ª folga fixa Domingo) no Cadastro.
 
+## 🏁 Sessão 2026-12-04 encerrada (após a `20261204.02`)
+
+- Concluído e aprovado: `20261204.01` (Contador: sub-aba Líquidos dos Contracheques — só admitidos até o mês, total, PDF A4 retrato) e `.02` (tabela compacta na tela e no PDF).
+- Pendente do usuário (sessões anteriores): Mariana 18/12 (opcional); folgas do termo jan/mar 2027; Claudiana, Rosana 20–27/12, coberturas dez/2026.
+- Próximos passos sugeridos: Líquidos — exportar Excel, "copiar do mês anterior", conferência com Cargos e Salários; campo "Termo de Concordância assinado em" no cadastro.
+
 ## 🏁 Sessão 2026-12-01 (4ª) encerrada (após a `20261201.09`)
 
 - Concluído e aprovado: `.07` (fases do processo seletivo), `.08` (impressão: nome maior/folha mais alta), `.09` (tipo Fixo/Temporário na vaga).

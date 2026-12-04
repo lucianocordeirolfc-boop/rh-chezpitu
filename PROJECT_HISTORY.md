@@ -7,6 +7,16 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-12-04 (5) — Encerramento da sessão
+
+Sessão encerrada a pedido do usuário. Entregue e aprovado: `20261204.01`
+(Contador: sub-aba Líquidos dos Contracheques) e `.02` (colunas mais
+próximas na tela e no PDF). Pendente do usuário (anteriores): Mariana 18/12
+(opcional); folgas do termo jan/mar 2027; Claudiana, Rosana 20–27/12,
+coberturas dez/2026. Sugestões: Líquidos — exportar Excel, copiar do mês
+anterior, conferência com Cargos e Salários; campo "Termo de Concordância
+assinado em" no cadastro. Só documentação; sem deploy.
+
 ## 2026-12-04 (4) — Aprovação da versão 20261204.02
 
 Usuário aprovou ("ok aprovado") a `20261204.02` (Líquidos dos Contracheques:
