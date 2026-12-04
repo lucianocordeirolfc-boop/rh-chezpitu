@@ -17,7 +17,10 @@ líquido contracheques, aumentar o tamanho do nome da empresa."
   Contador (paisagem) não muda.
 - **Testes:** `verify-vt-relacao.mjs` +2 (26). PDFs reais conferidos (1
   página cada). Nenhum dado alterado.
-- **Publicação:** pendente de autorização.
+- **Publicação:** autorizada ("sim"). Versão **`20261204.04`**, commit
+  `4a7ac6b` (+ carimbo), Firebase Hosting, push em `origin/main`. Produção
+  conferida (somente leitura). Aguardando aprovação do usuário (junto com a
+  `.03`).
 
 ## 2026-12-04 (6) — Líquidos centralizados na A4 + Relação de VT
 

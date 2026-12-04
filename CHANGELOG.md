@@ -1,3 +1,7 @@
+2026-12-04 (7) - Impressao: nome da empresa maior nos Liquidos e na Relacao de VT (20261204.04)
+- [VISUAL] Nome da empresa 13pt em negrito (Resumo do Contador nao muda)
+- [TESTE] verify-vt-relacao.mjs
+
 2026-12-04 (6) - Vale-transporte: Imprimir relacao + Liquidos centralizados (20261204.03)
 - [NOVO] Botao "Imprimir relacao" no Vale-transporte: valores de VT por funcionario + total (A4 retrato)
 - [AJUSTE] Impressao dos Liquidos dos Contracheques centralizada na horizontal da A4
