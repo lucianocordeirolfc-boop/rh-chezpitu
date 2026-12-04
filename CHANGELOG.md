@@ -1,3 +1,8 @@
+2026-12-04 - Contador: sub-aba Liquidos dos Contracheques (20261204.01)
+- [NOVO] Valor liquido do contracheque por funcionario/mes (nome e funcao do Cadastro), total e Imprimir/PDF (A4 retrato)
+- [REGRA] So entra quem foi admitido ate o mes; inativo ate o mes do desligamento; valor gravado nunca some
+- [TESTE] verify-contador-liquidos.mjs
+
 2026-12-01 (20) - Aprovacao: 20261201.09 aprovada pelo usuario ("tudo aprovado")
 
 2026-12-01 (19) - Quadro de Vagas: tipo Fixo / Temporario no cartao (20261201.09)

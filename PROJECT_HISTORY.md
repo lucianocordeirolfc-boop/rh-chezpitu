@@ -29,7 +29,10 @@ mês."
 - **Produção (leitura):** Ana Paula de Santana Pereira (Pengold) admitida
   2026-12-03 → fora de novembro. Nenhum dado alterado.
 - **Testes:** novo `verify-contador-liquidos.mjs` (42) no `npm run validate`.
-  `npm test` 47/47; `npm run validate` 56/56.
+  `npm test` 47/47; `npm run validate` 56/56. Manual do usuário (seção 9).
+- **Publicação:** autorizada ("sim"). Versão **`20261204.01`**, commit
+  `2e4e67d` (+ carimbo), Firebase Hosting, push em `origin/main`. Aguardando
+  aprovação do usuário.
 
 ## 2026-12-01 (21) — Encerramento da sessão (4ª)
 
