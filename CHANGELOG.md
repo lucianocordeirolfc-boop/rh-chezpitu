@@ -1,3 +1,5 @@
+2026-12-04 (4) - Aprovacao: 20261204.02 aprovada pelo usuario ("ok aprovado")
+
 2026-12-04 (3) - Contador/Liquidos: colunas mais proximas (20261204.02)
 - [AJUSTE] Tabela de Liquidos com largura pelo conteudo na tela e no PDF
 - [TESTE] verify-contador-liquidos.mjs

@@ -45,7 +45,7 @@
 - Pendente do usuário: Mariana 18/12 (opcional); folgas do termo jan/mar 2027; Claudiana, Rosana 20–27/12, coberturas dez/2026.
 - Próximo passo sugerido: campo "Termo de Concordância assinado em" no cadastro.
 
-## ▶ 2026-12-04 — `20261204.02` em produção — aguardando aprovação: Líquidos com colunas mais próximas
+## ▶ 2026-12-04 — `20261204.02` em produção — **aprovada pelo usuário em 2026-12-04**: Líquidos com colunas mais próximas
 
 - Commit `433dcb1` (+ carimbo), deploy e push. `.liquidos-table` com largura pelo conteúdo (tela e PDF). Ver PROJECT_HISTORY 2026-12-04 (3).
 

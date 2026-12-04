@@ -7,6 +7,11 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-12-04 (4) — Aprovação da versão 20261204.02
+
+Usuário aprovou ("ok aprovado") a `20261204.02` (Líquidos dos Contracheques:
+colunas mais próximas na tela e no PDF). Só documentação; sem deploy.
+
 ## 2026-12-04 (3) — Líquidos: colunas mais próximas
 
 Pedido: "diminua o espaço entre as colunas, a coluna valor líquido está muito
