@@ -129,8 +129,11 @@ try {
     }, company);
 
     // Botão Imprimir real; a folha montada é recolocada para medir/gerar PDF.
-    await page.evaluate(() => document.getElementById("printScale").click());
-    await new Promise((r) => setTimeout(r, 1200));
+    // Espera o window.print() de fato acontecer: o sistema chama a impressão
+    // após 200 ms + espera da logo (até 2 s). Pausa fixa de 1,2 s deixava o
+    // teste intermitente ("Cannot read properties of null") — corrigido em 2026-12-06.
+    await page.evaluate(() => { window.__html = null; document.getElementById("printScale").click(); });
+    await page.waitForFunction(() => Boolean(window.__html), { timeout: 10000 });
     await page.evaluate(() => {
       document.getElementById("scalePrintContainer")?.remove();
       document.body.insertAdjacentHTML("beforeend", window.__html);

@@ -7,6 +7,35 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-12-06 (2) — Teste da impressão da Escala estável + correção do CO da Mariana (Pengold)
+
+Pedido: "corrija a falha na impressão da escala, depois preciso alterar o CO
+de Mariana do dia 04-12 para 09-12, não consigo via sistema."
+
+**1. Teste intermitente** (`scripts/verify-print-escala-cores.mjs`): o teste
+esperava 1,2 s fixo após clicar em Imprimir, mas `printScale` chama
+`window.print()` após 200 ms + espera da logo (até 2 s) → às vezes a folha
+ainda não existia ("Cannot read properties of null"). Agora o teste espera o
+`window.print()` acontecer (`waitForFunction`, até 10 s). Só o teste mudou;
+código do sistema intacto. 9/9 execuções aprovadas.
+
+**2. Mariana Roberta Silva dos Santos (Pengold) — correção autorizada em
+produção** (o usuário escolheu "Sim, autorizo" e "Religar a Finados 2026"):
+- Diagnóstico (só leitura): Aniversário de Búzios 12/11/2026 estava
+  "Compensado" em 04/12, mas a escala de 04/12 já estava vazia (CO retirado em
+  03/12 15:35). A REGRA IMUTÁVEL (feriado compensado) bloqueava a troca pela
+  tela. Além disso, o CO de 03/12/2026 estava ligado a **Finados 2027**
+  (feriado futuro), com Finados 2026 Pendente — ano errado no seletor.
+- Aplicado (`database:update /sistemaRH`, 7 caminhos, backup antes, fora do
+  repositório): Búzios 2026 → 09/12 (Agendado) + CO em 09/12 ligado a ele;
+  CO de 03/12 religado a Finados 2026 (Compensado); Finados 2027 sem data
+  (Pendente). Carimbo `compensationVia="Correção autorizada"` com o e-mail do
+  usuário (vence o merge de cópias antigas). `escalasMeta` carimbado.
+- Simulação antes (lógica real do app em memória): reconciliação do CO,
+  `runScaleIntegrations` e merge com cópia antiga não desfazem; sem conflito
+  CO nem data repetida; termo aditivo de dezembro sem alerta. Conferência
+  depois: diff backup × produção = só esses 7 caminhos.
+
 ## 2026-12-06 — Líquidos: 13º salário (Novembro 13 e Dezembro 13)
 
 Pedido: "Na sub aba líquidos contracheques, criar referência ao 13º primeira
