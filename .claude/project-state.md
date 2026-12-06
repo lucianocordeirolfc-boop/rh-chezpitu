@@ -39,7 +39,7 @@
   Anteriores `.05`–`.07` aprovadas em 2026-11-29. Pendente: decidir
   compensações da Cinthia (Pengold) em dias de férias (01/07 e 03/07). Pendente do usuário: configurar Jéssica (Folga fixa Sábado + 2ª folga fixa Domingo) no Cadastro.
 
-## ▶ 2026-12-06 (5) — `20261206.03` em produção — aguardando aprovação: aviso de compensação antes do feriado
+## ▶ 2026-12-06 (5) — `20261206.03` em produção — **aprovada pelo usuário em 2026-12-06**: aviso de compensação antes do feriado
 
 - Commit `2564e45` (+ carimbo), deploy e push. `AppData.compensationBeforeHolidayWarning` (fonte única) usado no seletor do CO (js/escala.js, `#coPickerWarning`) e no Controle de Feriados (`setCompensationDate`). Só aviso. Teste `verify-co-feriado-futuro.mjs` (22). Ver PROJECT_HISTORY 2026-12-06 (5).
 

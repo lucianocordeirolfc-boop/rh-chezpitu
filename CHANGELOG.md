@@ -1,3 +1,5 @@
+2026-12-06 (6) - Aprovacao: 20261206.03 aprovada pelo usuario ("aprovado")
+
 2026-12-06 (5) - Escala/Feriados: aviso de compensacao antes do feriado (20261206.03)
 - [NOVO] Seletor do CO marca "ainda nao aconteceu" e avisa quando o feriado cai depois do dia do CO (sugere o homonimo ja ocorrido)
 - [NOVO] Controle de Feriados avisa ao digitar data de compensacao anterior ao feriado

@@ -7,6 +7,12 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-12-06 (6) — Aprovação da versão 20261206.03
+
+Usuário aprovou ("aprovado") a `20261206.03` (aviso de compensação antes do
+feriado na Escala e no Controle de Feriados — só aviso). Só documentação; sem
+deploy.
+
 ## 2026-12-06 (5) — Escala: aviso de CO com feriado que ainda não aconteceu
 
 Pedido: "pode fazer o aviso apenas, não bloquear" (sugestão após o caso
