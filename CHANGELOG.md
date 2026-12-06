@@ -1,3 +1,7 @@
+2026-12-06 (3) - Contador/Liquidos: seletor de mes sem corte (20261206.02)
+- [CORRECAO] "Novembro 13" / "Dezembro 13" apareciam cortados ("Novembr") na caixa do mes
+- [TESTE] verify-contador-liquidos.mjs
+
 2026-12-06 - Contador/Liquidos: 13o salario (20261206.01)
 - [NOVO] Seletor dos Liquidos com "Novembro 13" (13o 1a parcela) e "Dezembro 13" (13o 2a parcela), todo ano a partir de 2026
 - [REGRA] Cada parcela com valores proprios; folha do mes de referencia; meses mensais intactos

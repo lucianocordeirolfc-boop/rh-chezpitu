@@ -19,7 +19,9 @@ Pedido: "a criação do mês novembro 13 e dezembro 13 não aparece".
 - **Testes:** `verify-contador-liquidos.mjs` +1 (64) — "Novembro 13" cabe
   inteiro (falha sem a correção: 87px < 97px; passa: 118px). `npm test`
   47/47; `npm run validate` aprovada. Nenhum dado alterado.
-- **Publicação:** autorizada ("sim").
+- **Publicação:** autorizada ("sim"). Versão **`20261206.02`**, commit
+  `4def654` (+ carimbo), Firebase Hosting, push em `origin/main`. Produção
+  conferida (somente leitura). Aguardando aprovação do usuário.
 
 ## 2026-12-06 (2) — Teste da impressão da Escala estável + correção do CO da Mariana (Pengold)
 

@@ -9,14 +9,16 @@ Cursor: OK
 
 ## Status Geral
 
-**Versão:** 20261206.01 (Contador — Líquidos: 13º salário, Novembro 13 e Dezembro 13; .04 de 04/12: Impressão — nome da empresa maior nos Líquidos e na Relação de VT; .03: Vale-transporte — Imprimir relação + Líquidos centralizados na A4; .02: Contador — Líquidos: colunas mais próximas; .01: Contador — Líquidos dos Contracheques; .09 de 01/12: Quadro de Vagas — tipo Fixo/Temporário no cartão; .08: Escala impressa — nome maior e folha mais alta; .07: Quadro de Vagas — fases do processo seletivo; .06: Escala impressa — nome completo + "Folgas: X de 9"; .05: Escala — linha das datas sempre visível; .04: Escala — "Automático" não volta na sincronização; .03: Escala — contador "Folgas: X de 9" na linha; .02: Contador — folga trabalhada FT; .01: Escala — Termo Aditivo CCT 2026/2027)
+**Versão:** 20261206.02 (Contador — seletor de mês mostra "Novembro 13"/"Dezembro 13" inteiros; .01: Contador — Líquidos: 13º salário, Novembro 13 e Dezembro 13; .04 de 04/12: Impressão — nome da empresa maior nos Líquidos e na Relação de VT; .03: Vale-transporte — Imprimir relação + Líquidos centralizados na A4; .02: Contador — Líquidos: colunas mais próximas; .01: Contador — Líquidos dos Contracheques; .09 de 01/12: Quadro de Vagas — tipo Fixo/Temporário no cartão; .08: Escala impressa — nome maior e folha mais alta; .07: Quadro de Vagas — fases do processo seletivo; .06: Escala impressa — nome completo + "Folgas: X de 9"; .05: Escala — linha das datas sempre visível; .04: Escala — "Automático" não volta na sincronização; .03: Escala — contador "Folgas: X de 9" na linha; .02: Contador — folga trabalhada FT; .01: Escala — Termo Aditivo CCT 2026/2027)
 **Data:** 2026-12-06
 **Status:** ✅ Publicado em Produção (Firebase Hosting) — **aprovado pelo usuário** em 2026-12-01 (`20261201.01` a `.04`).
 
 ## Último Deploy
 
 Data: 06/12/2026
-Versão: 20261206.01 (Firebase Hosting — chez-pitu-rh), commit `7a05097` (+ carimbo),
+Versão: 20261206.02 (Firebase Hosting — chez-pitu-rh), commit `4def654` (+ carimbo),
+push em `origin/main`. Seletor de mês dos Líquidos com largura pelo texto.
+Anterior: 20261206.01 (Firebase Hosting — chez-pitu-rh), commit `7a05097` (+ carimbo),
 push em `origin/main`. Contador: 13º salário nos Líquidos (Novembro 13 / Dezembro 13).
 Anterior: 20261204.04 (Firebase Hosting — chez-pitu-rh), commit `4a7ac6b` (+ carimbo),
 push em `origin/main`. Nome da empresa maior nas impressões de Líquidos e Relação de VT.
