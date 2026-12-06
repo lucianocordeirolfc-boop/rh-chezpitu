@@ -7,6 +7,13 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-12-06 (4) — Aprovação das versões 20261206.01 e .02 + correção da Mariana
+
+Usuário aprovou ("aprovado") a `20261206.01` (Líquidos: 13º salário —
+Novembro 13 / Dezembro 13) e a `.02` (seletor de mês sem corte). Correção do
+CO da Mariana (Pengold) confirmada pelo usuário ("mariana corrigido"). Só
+documentação; sem deploy.
+
 ## 2026-12-06 (3) — Líquidos: "Novembro 13" / "Dezembro 13" cortados no seletor
 
 Pedido: "a criação do mês novembro 13 e dezembro 13 não aparece".

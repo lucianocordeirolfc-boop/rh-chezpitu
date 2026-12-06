@@ -1,3 +1,5 @@
+2026-12-06 (4) - Aprovacao: 20261206.01 e .02 aprovadas pelo usuario ("aprovado"); correcao do CO da Mariana confirmada
+
 2026-12-06 (3) - Contador/Liquidos: seletor de mes sem corte (20261206.02)
 - [CORRECAO] "Novembro 13" / "Dezembro 13" apareciam cortados ("Novembr") na caixa do mes
 - [TESTE] verify-contador-liquidos.mjs

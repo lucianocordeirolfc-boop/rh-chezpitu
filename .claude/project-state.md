@@ -39,7 +39,7 @@
   Anteriores `.05`–`.07` aprovadas em 2026-11-29. Pendente: decidir
   compensações da Cinthia (Pengold) em dias de férias (01/07 e 03/07). Pendente do usuário: configurar Jéssica (Folga fixa Sábado + 2ª folga fixa Domingo) no Cadastro.
 
-## ▶ 2026-12-06 (3) — `20261206.02` em produção — aguardando aprovação: seletor de mês sem corte
+## ▶ 2026-12-06 (3) — `20261206.02` em produção — **aprovada pelo usuário em 2026-12-06**: seletor de mês sem corte
 
 - Commit `4def654` (+ carimbo), deploy e push. css/style.css: `.contador-period select { width: auto; flex: none; }` ("Novembro 13" aparecia "Novembr"). Ver PROJECT_HISTORY 2026-12-06 (3).
 
@@ -47,7 +47,7 @@
 
 - `verify-print-escala-cores.mjs` espera o `window.print()` (fim do intermitente). Mariana (Pengold): Búzios 2026 → 09/12 (CO na escala); CO 03/12 religado a Finados 2026; Finados 2027 voltou a Pendente. Ver PROJECT_HISTORY 2026-12-06 (2).
 
-## ▶ 2026-12-06 — `20261206.01` em produção — aguardando aprovação: Líquidos com 13º salário
+## ▶ 2026-12-06 — `20261206.01` em produção — **aprovada pelo usuário em 2026-12-06**: Líquidos com 13º salário
 
 - Commit `7a05097` (+ carimbo), deploy e push. js/contador.js: períodos `aaaa-13-1` ("Novembro 13", 1ª parcela) e `aaaa-13-2` ("Dezembro 13", 2ª) a partir de 2026, só na sub-aba Líquidos. Teste `verify-contador-liquidos.mjs` (63). Ver PROJECT_HISTORY 2026-12-06.
 
