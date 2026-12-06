@@ -311,19 +311,32 @@
     return formatMoney(val);
   }
 
-  function renderMonthSelector(selectedYM) {
+  // withDecimo: só na sub-aba Líquidos, a partir de DECIMO_INICIO_ANO, inclui
+  // "Novembro 13" (13º 1ª parcela) e "Dezembro 13" (2ª parcela) após o mês.
+  function renderMonthSelector(selectedYM, withDecimo) {
     var parts = selectedYM.split("-");
     var year = parseInt(parts[0]);
-    var month = parseInt(parts[1]);
+    var selectedVal = parts.slice(1).join("-");
 
     var months = [
       "Janeiro","Fevereiro","Março","Abril","Maio","Junho",
       "Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"
     ];
 
+    function opt(val, label, title) {
+      return '<option value="' + val + '"' + (val === selectedVal ? " selected" : "") +
+        (title ? ' title="' + title + '"' : "") + '>' + label + '</option>';
+    }
     var monthOpts = months.map(function (m, i) {
       var val = String(i + 1).padStart(2, "0");
-      return '<option value="' + val + '"' + (i + 1 === month ? " selected" : "") + '>' + m + '</option>';
+      var html = opt(val, m);
+      if (withDecimo && year >= DECIMO_INICIO_ANO) {
+        Object.keys(DECIMO_PERIODOS).forEach(function (key) {
+          var d = DECIMO_PERIODOS[key];
+          if (d.mes === val) html += opt(key, d.label, "13º salário — " + d.parcela);
+        });
+      }
+      return html;
     }).join("");
 
     var yearOpts = "";
@@ -594,6 +607,34 @@
   // Mesmo formato de contadorLancamentos (merge newer-wins por funcionário).
   // Valor apagado vira 0 com carimbo novo (nunca some o registro nem vai null).
 
+  // 13º salário (desde 2026-12-06): a partir de 2026, cada ano ganha dois
+  // períodos próprios nos Líquidos, gravados no mesmo mapa contadorLiquidos:
+  //   "aaaa-13-1" = 1ª parcela, exibida como "Novembro 13";
+  //   "aaaa-13-2" = 2ª parcela, exibida como "Dezembro 13".
+  // Não colidem com "aaaa-mm" (meses normais ficam intactos). A folha do
+  // período segue a do mês de referência (novembro / dezembro).
+  var DECIMO_INICIO_ANO = 2026;
+  var DECIMO_PERIODOS = {
+    "13-1": { mes: "11", label: "Novembro 13", parcela: "1ª parcela" },
+    "13-2": { mes: "12", label: "Dezembro 13", parcela: "2ª parcela" }
+  };
+
+  function decimoInfo(period) {
+    var m = /^(\d{4})-(13-[12])$/.exec(String(period || ""));
+    if (!m || Number(m[1]) < DECIMO_INICIO_ANO) return null;
+    return Object.assign({ ano: m[1], key: m[2] }, DECIMO_PERIODOS[m[2]]);
+  }
+
+  // Período dos Líquidos → mês "aaaa-mm" que define quem está na folha.
+  function payrollMonth(period) {
+    var d = decimoInfo(period);
+    return d ? d.ano + "-" + d.mes : period;
+  }
+
+  function isLiquidoPeriod(period) {
+    return /^\d{4}-\d{2}$/.test(String(period)) || Boolean(decimoInfo(period));
+  }
+
   // Data ISO (aaaa-mm-dd) ou dd/mm/aaaa → "aaaa-mm"; vazio quando não lê.
   function monthOfDate(value) {
     var s = String(value || "").trim();
@@ -609,6 +650,7 @@
   // (mesma regra da Escala: legado sem data usa o mês corrente como limite).
   function isOnPayrollForMonth(emp, yearMonth) {
     if (!emp) return false;
+    yearMonth = payrollMonth(yearMonth);
     var adm = monthOfDate(emp.admissionDate);
     if (adm && adm > yearMonth) return false;
     if (AppData.isEmployeeActive(emp)) return true;
@@ -633,7 +675,7 @@
   // Grava só o funcionário informado; os demais do mês não são tocados.
   function saveLiquido(company, yearMonth, employeeId, valor) {
     var data = AppData.getCompanyData(company);
-    if (!data || !employeeId || !/^\d{4}-\d{2}$/.test(String(yearMonth))) return false;
+    if (!data || !employeeId || !isLiquidoPeriod(yearMonth)) return false;
     if (!data.contadorLiquidos || typeof data.contadorLiquidos !== "object") data.contadorLiquidos = {};
     if (!Array.isArray(data.contadorLiquidos[yearMonth])) data.contadorLiquidos[yearMonth] = [];
     var list = data.contadorLiquidos[yearMonth];
@@ -886,6 +928,8 @@
   }
 
   function getMonthName(ym) {
+    var d = decimoInfo(ym);
+    if (d) return d.label + " " + d.ano + " (13º salário — " + d.parcela + ")";
     var months = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho",
       "Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
     var parts = ym.split("-");
@@ -970,6 +1014,12 @@
   function renderContent(container, yearMonth) {
     var company = AppData.getPrimaryPageCompany("contador");
     var activeTab = container._contadorActiveTab || "lancamentos";
+    // Período do 13º só existe nos Líquidos: nas outras sub-abas (ou em ano
+    // anterior a 2026) volta para o mês de referência (novembro / dezembro).
+    if (/^\d{4}-13-/.test(String(yearMonth)) && (activeTab !== "liquidos" || !decimoInfo(yearMonth))) {
+      var parts13 = String(yearMonth).split("-");
+      yearMonth = parts13[0] + "-" + (parts13[2] === "1" ? "11" : "12");
+    }
 
     var toolbarRight = '';
     if (activeTab === "lancamentos") {
@@ -991,7 +1041,7 @@
         '<button class="contador-tab' + (activeTab === "liquidos" ? " active" : "") + '" data-tab="liquidos">Líquidos dos Contracheques</button>' +
       '</div>' +
       '<div class="contador-toolbar">' +
-        renderMonthSelector(yearMonth) +
+        renderMonthSelector(yearMonth, activeTab === "liquidos") +
         toolbarRight +
       '</div>' +
       '<div id="contadorTabContent">' +
@@ -1051,6 +1101,7 @@
     folgaTrabalhadaRows: folgaTrabalhadaRows,
     liquidoRows: liquidoRows,
     isOnPayrollForMonth: isOnPayrollForMonth,
+    decimoInfo: decimoInfo,
     parseMoneyInput: parseMoneyInput,
     LANCAMENTO_FIELDS: LANCAMENTO_FIELDS,
     // Motor de impressão (A4) reaproveitado pela Relação de Vale-transporte.

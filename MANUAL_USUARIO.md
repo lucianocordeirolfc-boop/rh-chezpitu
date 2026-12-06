@@ -317,6 +317,8 @@ Tela com os lançamentos e o resumo para envio ao contador, sempre referente à 
 
 Na sub-aba **Líquidos dos Contracheques**, escolha o mês e digite o valor líquido de cada funcionário (ex.: `1.234,56`). O valor é salvo ao sair do campo; **Enter** passa para o próximo. O rodapé mostra o **total** e quantos já foram lançados. **Imprimir / PDF** gera a lista com o total (A4 em pé).
 
+**13º salário:** a partir de 2026, o seletor de mês dos Líquidos traz também **Novembro 13** (13º — 1ª parcela, logo após Novembro) e **Dezembro 13** (13º — 2ª parcela, logo após Dezembro). Cada parcela tem seus próprios valores (não mistura com o líquido mensal de novembro/dezembro) e lista os funcionários da folha do mês correspondente. Essas opções existem só na sub-aba Líquidos.
+
 Só aparecem os funcionários **admitidos até o mês** escolhido (quem foi admitido em 03/12 não aparece em novembro) e, no caso de inativos, até o mês do desligamento.
 
 ---

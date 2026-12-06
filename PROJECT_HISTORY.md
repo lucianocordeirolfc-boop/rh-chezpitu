@@ -7,6 +7,28 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-12-06 — Líquidos: 13º salário (Novembro 13 e Dezembro 13)
+
+Pedido: "Na sub aba líquidos contracheques, criar referência ao 13º primeira
+parcela e 13.º segunda parcela, a cada ano a partir de dezembro de 2026.
+Colocar o mês da primeira parcela novembro 13 e segunda parcela como
+dezembro 13."
+
+- **js/contador.js:** períodos próprios do 13º no mapa `contadorLiquidos`:
+  `aaaa-13-1` (1ª parcela, "Novembro 13") e `aaaa-13-2` (2ª parcela,
+  "Dezembro 13"), a partir de 2026 (`DECIMO_INICIO_ANO`). No seletor, só na
+  sub-aba Líquidos, logo após Novembro / Dezembro. A folha da parcela segue o
+  mês de referência (`payrollMonth`). Lançamentos/Resumo não têm o 13º (voltam
+  ao mês de referência). Chaves não colidem com "aaaa-mm": meses já gravados
+  intactos; Firebase segue em `ferias/<empresa>/__contadorLiquidos` (sem nó
+  novo). Interpretação: o 13º de 2026 (inclusive Novembro 13) já aparece.
+- **Testes:** `verify-contador-liquidos.mjs` +18 (63): seletor, folha por
+  parcela, gravação separada, PDF, 2027/2025, troca de sub-aba, merge e
+  Firebase. `npm test` 47/47; `npm run validate` aprovada (falha intermitente
+  isolada em `verify-print-escala-cores.mjs`, não relacionada — passa ao
+  repetir). Nenhum dado de produção lido ou alterado.
+- **Publicação:** autorizada ("sim").
+
 ## 2026-12-04 (9) — Encerramento da sessão (2ª)
 
 Sessão encerrada a pedido do usuário. Entregue e aprovado: `20261204.03`
