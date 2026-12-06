@@ -1,3 +1,9 @@
+2026-12-06 (5) - Escala/Feriados: aviso de compensacao antes do feriado (20261206.03)
+- [NOVO] Seletor do CO marca "ainda nao aconteceu" e avisa quando o feriado cai depois do dia do CO (sugere o homonimo ja ocorrido)
+- [NOVO] Controle de Feriados avisa ao digitar data de compensacao anterior ao feriado
+- [REGRA] So aviso, nunca bloqueia
+- [TESTE] verify-co-feriado-futuro.mjs
+
 2026-12-06 (4) - Aprovacao: 20261206.01 e .02 aprovadas pelo usuario ("aprovado"); correcao do CO da Mariana confirmada
 
 2026-12-06 (3) - Contador/Liquidos: seletor de mes sem corte (20261206.02)

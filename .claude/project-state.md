@@ -8,7 +8,7 @@
 ## Identificação
 
 - **Projeto:** RH Chez Pitu — Sistema de Gestão de Pessoal (SPA web)
-- **Versão atual:** `20261206.02` (exibida como `v2026.12.06.02`) — fonte: `js/version.js`
+- **Versão atual:** `20261206.03` (exibida como `v2026.12.06.03`) — fonte: `js/version.js`
 - **Branch atual:** `main` — sincronizado com `origin/main`
 - **Último commit de código:** `9064193` — feat(escala): contador "Folgas: X de 9"
   na linha do funcionário (+ carimbo) — **`20261201.03` em produção, aprovada pelo
@@ -38,6 +38,10 @@
   datas de compensação da Raquel (perdidas em 07/08), se o usuário as obtiver.
   Anteriores `.05`–`.07` aprovadas em 2026-11-29. Pendente: decidir
   compensações da Cinthia (Pengold) em dias de férias (01/07 e 03/07). Pendente do usuário: configurar Jéssica (Folga fixa Sábado + 2ª folga fixa Domingo) no Cadastro.
+
+## ▶ 2026-12-06 (5) — `20261206.03` em produção — aguardando aprovação: aviso de compensação antes do feriado
+
+- Commit `2564e45` (+ carimbo), deploy e push. `AppData.compensationBeforeHolidayWarning` (fonte única) usado no seletor do CO (js/escala.js, `#coPickerWarning`) e no Controle de Feriados (`setCompensationDate`). Só aviso. Teste `verify-co-feriado-futuro.mjs` (22). Ver PROJECT_HISTORY 2026-12-06 (5).
 
 ## ▶ 2026-12-06 (3) — `20261206.02` em produção — **aprovada pelo usuário em 2026-12-06**: seletor de mês sem corte
 

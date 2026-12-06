@@ -28,7 +28,9 @@ Mariana: CO 03/12/2026 ligado a Finados 2027).
   Controle de Feriados), incluído em
   `run-validate.mjs`. `npm test` 47/47; `npm run validate` aprovada. Captura
   do seletor conferida. Nenhum dado alterado.
-- **Publicação:** autorizada ("sim pode fazer").
+- **Publicação:** autorizada ("sim pode fazer"). Versão **`20261206.03`**,
+  commit `2564e45` (+ carimbo), Firebase Hosting, push em `origin/main`.
+  Produção conferida (somente leitura). Aguardando aprovação do usuário.
 
 ## 2026-12-06 (4) — Aprovação das versões 20261206.01 e .02 + correção da Mariana
 
