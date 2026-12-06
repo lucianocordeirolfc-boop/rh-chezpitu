@@ -1,3 +1,8 @@
+2026-12-06 - Contador/Liquidos: 13o salario (20261206.01)
+- [NOVO] Seletor dos Liquidos com "Novembro 13" (13o 1a parcela) e "Dezembro 13" (13o 2a parcela), todo ano a partir de 2026
+- [REGRA] Cada parcela com valores proprios; folha do mes de referencia; meses mensais intactos
+- [TESTE] verify-contador-liquidos.mjs
+
 2026-12-04 (8) - Aprovacao: 20261204.03 e .04 aprovadas pelo usuario ("aprovado")
 
 2026-12-04 (7) - Impressao: nome da empresa maior nos Liquidos e na Relacao de VT (20261204.04)

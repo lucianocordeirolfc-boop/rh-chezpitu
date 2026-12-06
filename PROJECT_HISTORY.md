@@ -27,7 +27,9 @@ dezembro 13."
   Firebase. `npm test` 47/47; `npm run validate` aprovada (falha intermitente
   isolada em `verify-print-escala-cores.mjs`, não relacionada — passa ao
   repetir). Nenhum dado de produção lido ou alterado.
-- **Publicação:** autorizada ("sim").
+- **Publicação:** autorizada ("sim"). Versão **`20261206.01`**, commit
+  `7a05097` (+ carimbo), Firebase Hosting, push em `origin/main`. Produção
+  conferida (somente leitura). Aguardando aprovação do usuário.
 
 ## 2026-12-04 (9) — Encerramento da sessão (2ª)
 
