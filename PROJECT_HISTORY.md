@@ -7,6 +7,20 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-12-06 (3) — Líquidos: "Novembro 13" / "Dezembro 13" cortados no seletor
+
+Pedido: "a criação do mês novembro 13 e dezembro 13 não aparece".
+
+- **Causa (Chrome do usuário, só leitura):** a `20261206.01` estava carregada e
+  as opções existiam, mas a caixa do mês encolhia para 112px no flex
+  (`select { width: 100% }` global) e mostrava "Novembr" — o "13" sumia.
+- **css/style.css:** `.contador-period select { width: auto; flex: none; }`
+  (largura pelo texto, mês e ano).
+- **Testes:** `verify-contador-liquidos.mjs` +1 (64) — "Novembro 13" cabe
+  inteiro (falha sem a correção: 87px < 97px; passa: 118px). `npm test`
+  47/47; `npm run validate` aprovada. Nenhum dado alterado.
+- **Publicação:** autorizada ("sim").
+
 ## 2026-12-06 (2) — Teste da impressão da Escala estável + correção do CO da Mariana (Pengold)
 
 Pedido: "corrija a falha na impressão da escala, depois preciso alterar o CO

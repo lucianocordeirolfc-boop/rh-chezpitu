@@ -257,6 +257,19 @@ try {
     };
   });
   assert(s.ym === "2026-13-1" && s.sel === "13-1", `Período 2026-13-1 selecionado (${s.ym})`);
+  const corte = await page.evaluate(() => {
+    const sel = document.getElementById("contadorMonth");
+    const probe = document.createElement("span");
+    const cs = getComputedStyle(sel);
+    probe.style.cssText = `position:absolute;visibility:hidden;white-space:nowrap;font:${cs.font}`;
+    probe.textContent = "Novembro 13";
+    document.body.appendChild(probe);
+    const texto = probe.getBoundingClientRect().width;
+    probe.remove();
+    const pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
+    return { caixa: sel.clientWidth - pad, texto };
+  });
+  assert(corte.caixa >= corte.texto, `"Novembro 13" cabe inteiro na caixa do mês (${Math.round(corte.caixa)}px ≥ ${Math.round(corte.texto)}px)`);
   assert(/Novembro 13 2026 \(13º salário — 1ª parcela\)/.test(s.help), `Texto identifica a 1ª parcela (${s.help.slice(0, 90)})`);
   assert(/Bruno/.test(s.names) && /Carla Fixture inativo/.test(s.names) && !/Ana Paula/.test(s.names), "Novembro 13 usa a folha de novembro (Ana Paula fora, Carla dentro)");
   assert(!/Gil/.test(s.names), "Valor do Gil em novembro não vaza para o 13º");
