@@ -1990,6 +1990,28 @@
     return diffDays(workedDate, compensationDate) <= HOLIDAY_COMPENSATION_DAYS;
   }
 
+  // AVISO (2026-12-06, só aviso — nunca bloqueia): compensação numa data em
+  // que o feriado ainda não tinha acontecido (ex.: CO 03/12/2026 ligado a
+  // Finados 2027 — caso Mariana). Sugere, entre `candidates` (feriados que o
+  // operador poderia ter querido), o de mesmo nome (ano ignorado) já ocorrido.
+  // Fonte única para a Escala (seletor do CO) e o Controle de Feriados.
+  // context: "co" (dia do CO) | "feriados" (data de compensação). "" = sem aviso.
+  function compensationBeforeHolidayWarning(holiday, compensationDate, candidates = [], context = "co") {
+    if (!holiday || !holiday.date || !compensationDate || holiday.date <= compensationDate) return "";
+    const baseName = (name) => String(name || "").replace(/\b(19|20)\d{2}\b/g, "").replace(/\s+/g, " ").trim().toLowerCase();
+    const alt = (candidates || [])
+      .filter((h) => h && h.id !== holiday.id && h.date && h.date <= compensationDate && baseName(h.name) && baseName(h.name) === baseName(holiday.name))
+      .sort((a, b) => String(b.date).localeCompare(String(a.date)))[0];
+    const where = context === "feriados"
+      ? `na data de compensação informada (${formatDateBR(compensationDate)})`
+      : `no dia deste CO (${formatDateBR(compensationDate)})`;
+    const altText = context === "feriados" ? "Esse funcionário também tem" : "Na lista também há";
+    return `Atenção: ${holiday.name || "o feriado"} (${formatDateBR(holiday.date)}) ainda não aconteceu ${where}. ` +
+      "Confira se escolheu o feriado/ano certo." +
+      (alt ? ` ${altText} ${alt.name || "o feriado"} (${formatDateBR(alt.date)}) pendente.` : "") +
+      " É só um aviso: pode manter se estiver correto.";
+  }
+
   function getAbsenceScaleCode(absenceType) {
     return ABSENCE_TYPE_SCALE_CODES[String(absenceType || "").trim()] || "FALTA";
   }
@@ -6605,6 +6627,7 @@
     mergeRecordsById,
     getHolidayCompensationDueDate,
     isCompensationWithinDeadline,
+    compensationBeforeHolidayWarning,
     getAbsenceScaleCode,
     isPadroeiraBuziosName,
     correctPadroeiraBuziosDate,

@@ -182,6 +182,8 @@ impressão do navegador.
 
 > Só aparecem no quadro os feriados em que **aquele funcionário** está vinculado como tendo trabalhado (ver seção 7). Após vincular o CO, o feriado sai da lista.
 
+> **Aviso de feriado que ainda não aconteceu:** se o feriado escolhido cai **depois** do dia do CO (ex.: CO em 03/12/2026 ligado a Finados 02/11/2027), a opção aparece marcada "ainda não aconteceu" e o quadro mostra um aviso em amarelo — sugerindo o feriado de mesmo nome já ocorrido, se ele estiver na lista. É **só aviso**: dá para confirmar normalmente se a compensação antecipada estiver correta. O mesmo aviso aparece no **Controle de Feriados** ao digitar uma data de compensação anterior ao feriado (a data é gravada normalmente).
+
 ---
 
 ### Cobertura obrigatória e domingos intercalados (desde 01/12/2026)

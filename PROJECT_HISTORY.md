@@ -7,6 +7,29 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-12-06 (5) — Escala: aviso de CO com feriado que ainda não aconteceu
+
+Pedido: "pode fazer o aviso apenas, não bloquear" (sugestão após o caso
+Mariana: CO 03/12/2026 ligado a Finados 2027).
+
+- **js/escala.js:** no seletor de feriado do CO, opção com data posterior ao
+  dia do CO ganha "— ainda não aconteceu"; ao escolher, aviso amarelo
+  (`#coPickerWarning`, `coFutureHolidayWarning`) que sugere o feriado de mesmo
+  nome (ano ignorado) já ocorrido da lista; ao confirmar, toast de aviso.
+  **Não bloqueia** — confirmar e salvar seguem iguais.
+- **Controle de Feriados** (pedido: "acrescente lá também"): o campo "Data de
+  compensação" da linha grava normalmente e, se a data for anterior ao
+  feriado, mostra toast de aviso sugerindo o homônimo pendente do funcionário
+  (`setCompensationDate` em js/feriados.js).
+- **Fonte única do texto:** `AppData.compensationBeforeHolidayWarning`
+  (js/data.js), usado pela Escala e pelo Controle de Feriados.
+- **css/style.css:** `.co-picker-warning`.
+- **Testes:** novo `scripts/verify-co-feriado-futuro.mjs` (22: Escala +
+  Controle de Feriados), incluído em
+  `run-validate.mjs`. `npm test` 47/47; `npm run validate` aprovada. Captura
+  do seletor conferida. Nenhum dado alterado.
+- **Publicação:** autorizada ("sim pode fazer").
+
 ## 2026-12-06 (4) — Aprovação das versões 20261206.01 e .02 + correção da Mariana
 
 Usuário aprovou ("aprovado") a `20261206.01` (Líquidos: 13º salário —

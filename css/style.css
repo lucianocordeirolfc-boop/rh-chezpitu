@@ -1655,6 +1655,22 @@ small.progress-hint.progress-tone-info {
   font-size: 0.82rem;
 }
 
+/* Aviso do CO: feriado escolhido ainda não aconteceu no dia (só aviso). */
+.co-picker-warning {
+  margin: 0 0 10px;
+  padding: 8px 10px;
+  border: 1px solid #f59e0b;
+  border-radius: 6px;
+  background: #fffbeb;
+  color: #92400e;
+  font-size: 0.76rem;
+  line-height: 1.35;
+}
+
+.co-picker-warning[hidden] {
+  display: none;
+}
+
 .co-picker-actions {
   display: flex;
   gap: 8px;

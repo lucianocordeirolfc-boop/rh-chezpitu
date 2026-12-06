@@ -739,7 +739,17 @@
     AppData.syncWorkedEmployeeStatus(workedEmployee, holiday.date);
     AppData.stampWorkedCompensation(workedEmployee, previousCompensation, AppData.WORKED_VIA.feriados);
     AppData.saveState();
-    return { ok: true };
+
+    // AVISO (2026-12-06, só aviso): feriado ainda não acontecido na data
+    // informada. Sugere o homônimo pendente (sem data) deste funcionário.
+    const pendentes = (data.holidays || []).filter((h) => {
+      if (!h || h.id === holiday.id || h.isDeleted) return false;
+      const row = (h.workedEmployees || []).find((w) => w && w.employeeId === workedEmployee.employeeId);
+      return row && !AppData.workedLinkCompensationDate(row);
+    });
+    const futureWarning = AppData.compensationBeforeHolidayWarning?.(holiday, compensationDate, pendentes, "feriados");
+    if (futureWarning) window.App?.toast?.(futureWarning, "warning", 10000);
+    return { ok: true, warning: futureWarning || "" };
   }
 
   /**

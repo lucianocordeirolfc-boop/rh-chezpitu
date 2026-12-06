@@ -1651,6 +1651,12 @@
       container._scaleSearchTimer = window.setTimeout(() => renderCurrent(container), 150);
     });
 
+    // Aviso (2026-12-06, só aviso — nunca bloqueia): feriado escolhido para o
+    // CO ainda não tinha acontecido no dia. Fonte única no AppData.
+    function coFutureHolidayWarning(holiday, coDate, eligible) {
+      return AppData.compensationBeforeHolidayWarning(holiday, coDate, (eligible || []).map((opt) => opt.holiday), "co");
+    }
+
     function showCoHolidayPicker(cell, employeeId, date, scaleCompany) {
       document.getElementById("coHolidayPicker")?.remove();
 
@@ -1682,7 +1688,9 @@
               ({ holiday, status }) =>
                 `<option value="${esc(holiday.id)}" ${holiday.id === currentLinkedId ? "selected" : ""}>${esc(
                   holiday.name || holiday.date
-                )} (${esc(AppData.formatDateBR(holiday.date))}) — ${esc(status.label)}</option>`
+                )} (${esc(AppData.formatDateBR(holiday.date))}) — ${esc(status.label)}${
+                  holiday.date > date ? " — ainda não aconteceu" : ""
+                }</option>`
             )
             .join("")
         : `<option value="" disabled selected>Nenhum feriado pendente para este funcionário</option>`;
@@ -1703,6 +1711,7 @@
           ${holidayOpts}
         </select>
         ${eligible.length ? "" : `<p class="co-picker-hint">Este funcionário não possui feriados trabalhados pendentes.</p>`}
+        <p id="coPickerWarning" class="co-picker-warning" role="alert" hidden></p>
         <div class="co-picker-actions">
           <button id="coPickerCancel" class="secondary btn-sm" type="button">Cancelar CO</button>
           <button id="coPickerConfirm" class="primary btn-sm" type="button" ${eligible.length ? "" : "disabled"}>Confirmar CO</button>
@@ -1718,6 +1727,17 @@
       document.body.appendChild(backdrop);
 
       let detachOutsideClick = null;
+
+      const holidaySelect = picker.querySelector("#coHolidaySelect");
+      const warningEl = picker.querySelector("#coPickerWarning");
+      const selectedHoliday = () => (eligible.find((opt) => opt.holiday.id === holidaySelect.value) || {}).holiday || null;
+      const updateWarning = () => {
+        const msg = coFutureHolidayWarning(selectedHoliday(), date, eligible);
+        warningEl.textContent = msg;
+        warningEl.hidden = !msg;
+      };
+      holidaySelect.addEventListener("change", updateWarning);
+      updateWarning();
 
       // Edição em rascunho: cancelar/fechar só desfaz a escolha na tela; o CO
       // escolhido entra no rascunho e só vincula o feriado no "Salvar escala".
@@ -1741,10 +1761,12 @@
           return;
         }
 
+        const futureWarning = coFutureHolidayWarning(selectedHoliday(), date, eligible);
         detachOutsideClick?.();
         backdrop.remove();
         setDraftEntry(scaleCompany || getViewCompany(), resolvedEmployeeId, date, "CO", linkedId);
         renderCurrent(container);
+        if (futureWarning) window.App?.toast?.(futureWarning, "warning");
       });
 
       setTimeout(() => {

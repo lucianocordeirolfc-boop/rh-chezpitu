@@ -51,6 +51,7 @@ const SUITES = [
   { name: "Escala — cobertura obrigatória e domingos alternados", script: "scripts/verify-cobertura-domingos.mjs" },
   { name: "Escala/Cadastro — cobertura e domingos (navegador)", script: "scripts/verify-cobertura-domingos-ui.mjs" },
   { name: "Escala — compensação de feriado sem CO (alerta)", script: "scripts/verify-compensacao-sem-co.mjs" },
+  { name: "Escala — CO com feriado que ainda não aconteceu (aviso)", script: "scripts/verify-co-feriado-futuro.mjs" },
   { name: "Feriados — exclusão definitiva", script: "scripts/verify-exclusao-feriado-definitiva.mjs" },
   { name: "Feriados — vínculos retroativos", script: "scripts/verify-feriados-retroativos.mjs" },
   { name: "Feriados — auto-vínculo não nasce Vencido", script: "scripts/verify-auto-vinculo-vencido-guard.mjs" },
