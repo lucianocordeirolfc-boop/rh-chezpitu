@@ -29,7 +29,9 @@ a informação do salário" + "inclua no pdf".
   vaga, editar já abre com o salário, PDF com salário e remuneração.
   `npm test` 47/47; `npm run validate` aprovada. Capturas do formulário,
   cartão e relatório conferidas. Nenhum dado alterado.
-- **Publicação:** autorizada ("sim ... faça o deploy").
+- **Publicação:** autorizada ("sim ... faça o deploy"). Versão **`20261207.01`**,
+  commit `a5b33a1` (+ carimbo), Firebase Hosting, push em `origin/main`.
+  Produção conferida (somente leitura). Aguardando aprovação do usuário.
 
 ## 2026-12-06 (6) — Aprovação da versão 20261206.03
 

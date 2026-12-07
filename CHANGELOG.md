@@ -1,3 +1,9 @@
+2026-12-07 (1) - Quadro de Vagas: salario da funcao na vaga (20261207.01)
+- [NOVO] Formulario da vaga mostra salario, gratificacao, insalubridade e remuneracao total da funcao (somente leitura)
+- [NOVO] Cartao da vaga mostra o salario ao lado do CBO; Relatorio PDF traz salario e remuneracao
+- [REGRA] Nada e gravado na vaga: o salario vem sempre de Cargos e Salarios
+- [TESTE] verify-cargos-vagas-ui.mjs (108)
+
 2026-12-06 (6) - Aprovacao: 20261206.03 aprovada pelo usuario ("aprovado")
 
 2026-12-06 (5) - Escala/Feriados: aviso de compensacao antes do feriado (20261206.03)
