@@ -335,6 +335,22 @@ try {
   await $eval(() => document.getElementById("btnNewVaga").click());
   s = await $eval(() => [...document.querySelector("#vagasForm [name='cargoId']").options].map((o) => o.textContent));
   assert(s.includes("Garçom") && s.includes("Encarregado de Manutenção"), "cargo da vaga vem de Cargos e Salários");
+  // Salário da função no formulário da vaga (2026-12-07): somente leitura, nada gravado.
+  s = await $eval(() => {
+    const f = document.getElementById("vagasForm");
+    const pay = (k) => f.querySelector(`[data-vaga-pay="${k}"]`);
+    const before = pay("salary").value;
+    f.elements.cargoId.value = RhCatalog.findCargoByName("Chez Pitu", "Garçom").id;
+    f.elements.cargoId.dispatchEvent(new Event("change"));
+    return {
+      before,
+      salary: pay("salary").value,
+      grat: pay("gratificacao").value,
+      total: pay("total").value,
+      ro: ["salary", "gratificacao", "insalubridade", "total"].every((k) => pay(k).readOnly && !pay(k).name)
+    };
+  });
+  assert(s.before === "" && /1\.850,00/.test(s.salary) && /300,00/.test(s.grat) && /2\.150,00/.test(s.total) && s.ro, `nova vaga: ao escolher a função traz salário, gratificação e remuneração (${s.salary} / ${s.total}), somente leitura`);
   await $eval(() => {
     const f = document.getElementById("vagasForm");
     f.elements.cargoId.value = RhCatalog.findCargoByName("Chez Pitu", "Garçom").id;
@@ -358,6 +374,17 @@ try {
   s = await $eval(() => document.querySelector("#quadro-vagas .vaga-card-list").textContent);
   assert(s.includes("Garçom") && s.includes("CBO 5134-05") && s.includes("Urgente") && s.includes("Entrevistas") && s.includes("Ensino médio completo"), "vaga em cartão com CBO, prioridade, status e escolaridade");
   assert(["Atribuições do cargo", "Requisitos obrigatórios", "Requisitos desejáveis", "Requisitos diferenciais", "Observações / próxima ação"].every((t) => s.includes(t)), "cartão mostra atribuições, requisitos e observações em blocos");
+  s = await $eval(() => document.querySelector("#quadro-vagas .vaga-card-salary")?.textContent || "");
+  assert(/Salário R\$\s1\.850,00/.test(s), `cartão da vaga mostra o salário da função ao lado do CBO (${s})`);
+  s = await $eval(() => AppData.getCompanyData("Chez Pitu").vagas[0]);
+  assert(!("salary" in s) && !("gratificacao" in s) && !("total" in s), "nenhum salário gravado na vaga (vem sempre da função)");
+  s = await $eval(() => {
+    document.querySelector("[data-edit-vaga]").click();
+    const v = document.querySelector('#vagasForm [data-vaga-pay="salary"]').value;
+    document.querySelector("#vagasPopup [data-close]").click();
+    return v;
+  });
+  assert(/1\.850,00/.test(s), "editar vaga já abre com o salário da função");
 
   // Tipo da vaga (Fixo / Temporário) ao lado do status (2026-12-01).
   const typePill = () => $eval(() => {
@@ -654,6 +681,7 @@ try {
   s = await $eval(() => window.__printed[0]);
   assert(s && s.html.includes("Mariana Admitida") && s.html.includes("Jorge Candidato") && !s.html.includes("<h2>Painel RH</h2>"), "Relatório PDF do Quadro de Vagas respeita as seções escolhidas");
   assert(s.html.includes("Ensino médio completo") && s.html.includes("Requisitos obrigatórios") && s.html.includes("Experiência em hotel"), "relatório traz escolaridade, atribuições e requisitos");
+  assert(/Salário R\$\s1\.850,00/.test(s.html) && /Remuneração R\$\s2\.150,00/.test(s.html), "relatório traz o salário e a remuneração da função na vaga");
   assert(s.html.includes("Fase do processo") && s.html.includes("Selecionado 05/12/2026") && s.html.includes("Carla Selecionada"), "relatório traz a fase do processo seletivo com datas e o selecionado");
   const vPage = await browser.newPage();
   await vPage.setContent(s.html, { waitUntil: "load" });

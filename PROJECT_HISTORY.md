@@ -7,6 +7,30 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-12-07 (1) — Quadro de Vagas: salário da função na vaga
+
+Pedido: "ao criar uma nova vaga (de acordo com o quadro de vagas) deve trazer
+a informação do salário" + "inclua no pdf".
+
+- **js/quadro-vagas.js:** formulário da vaga (nova e editar) ganha linha
+  somente leitura — Salário, Gratificação, Insalubridade (% — valor; texto
+  completo no tooltip) e Remuneração total — atualizada ao trocar a função
+  (`cargoPayInfo` / `fillCargoPay`). Campos sem `name`: **nada é gravado na
+  vaga** (regra fixa de Cargos e Salários: salário vem sempre da função).
+  Cartão mostra "Salário R$ X" ao lado do CBO (fora da grade de 8 informações,
+  que precisa ficar em uma linha).
+- **js/rh-reports.js:** Relatório PDF do Quadro de Vagas mostra, sob a
+  função, Salário e (quando diferente) Remuneração.
+- **css/rh-catalog.css:** `.func-form-row.cols-4` no pop-up (2 colunas em
+  tela estreita).
+- **MANUAL_USUARIO.md:** seção 4.2 atualizada.
+- **Testes:** `verify-cargos-vagas-ui.mjs` +5 (108): salário/gratificação/
+  remuneração ao escolher a função, somente leitura, cartão, nada gravado na
+  vaga, editar já abre com o salário, PDF com salário e remuneração.
+  `npm test` 47/47; `npm run validate` aprovada. Capturas do formulário,
+  cartão e relatório conferidas. Nenhum dado alterado.
+- **Publicação:** autorizada ("sim ... faça o deploy").
+
 ## 2026-12-06 (6) — Aprovação da versão 20261206.03
 
 Usuário aprovou ("aprovado") a `20261206.03` (aviso de compensação antes do

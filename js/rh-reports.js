@@ -276,7 +276,12 @@
     const rows = vagas
       .map((v) => {
         const cargo = RhCatalog.getCargo(company, v.cargoId);
-        return `<tr><td><b>${esc(v.role)}</b>${cargo?.cbo ? `<small>CBO ${esc(cargo.cbo)}</small>` : ""}</td><td>${esc(v.department || "—")}</td>
+        // Salário da função (2026-12-07): lido de Cargos e Salários, nunca gravado na vaga.
+        const total = RhCatalog.remuneracaoCargo(cargo);
+        const pay = cargo
+          ? `<small>Salário ${esc(money(cargo.salary))}</small>${total != null && total !== cargo.salary ? `<small>Remuneração ${esc(money(total))}</small>` : ""}`
+          : "";
+        return `<tr><td><b>${esc(v.role)}</b>${cargo?.cbo ? `<small>CBO ${esc(cargo.cbo)}</small>` : ""}${pay}</td><td>${esc(v.department || "—")}</td>
           <td class="num">${esc(v.quantity)}<small>${RhCatalog.admittedForVaga(company, v.id)} admitido(s)</small></td>
           <td>${esc(v.contractType || "—")}</td><td>${esc(v.reason || "—")}</td><td>${fmtDate(v.openDate)}</td>
           <td>${pill(v.priority)}${v.deadline ? `<small>até ${fmtDate(v.deadline)}</small>` : ""}</td><td>${pill(v.status)}</td>

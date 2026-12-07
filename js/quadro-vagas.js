@@ -148,6 +148,36 @@
 
   // ── Vagas ─────────────────────────────────────────────────────────────────
 
+  /**
+   * Salário da função (2026-12-07): sempre lido de Cargos e Salários na hora,
+   * nunca gravado na vaga (REGRA FIXA de Cargos e Salários).
+   */
+  function cargoPayInfo(cargo) {
+    const money = (v) => (v != null ? RhCatalog.formatMoney(v) : "");
+    const insalValor = RhCatalog.insalubridadeValor(cargo);
+    return {
+      salary: cargo ? (cargo.salary != null ? money(cargo.salary) : "a definir") : "",
+      gratificacao: money(cargo?.gratificacao),
+      insalubridade: cargo?.insalubridade != null
+        ? `${RhCatalog.formatPercent(cargo.insalubridade)}${insalValor != null ? ` — ${money(insalValor)}` : ""}`
+        : "",
+      insalubridadeTitle: cargo?.insalubridade != null
+        ? `${RhCatalog.insalubridadeLabel(cargo.insalubridade)}${insalValor != null ? ` — ${money(insalValor)} sobre ${money(cargo.insalubridadeBase)}` : ""}`
+        : "",
+      total: money(RhCatalog.remuneracaoCargo(cargo))
+    };
+  }
+
+  function fillCargoPay(form, co) {
+    const info = cargoPayInfo(RhCatalog.getCargo(co, form.elements.cargoId.value));
+    Object.entries(info).forEach(([k, val]) => {
+      const el = form.querySelector(`[data-vaga-pay="${k}"]`);
+      if (el) el.value = val;
+    });
+    const insal = form.querySelector('[data-vaga-pay="insalubridade"]');
+    if (insal) insal.title = info.insalubridadeTitle;
+  }
+
   function shortDate(iso) {
     return iso ? AppData.formatDateBR(iso).slice(0, 5) : "";
   }
@@ -264,6 +294,7 @@
               <div class="vaga-card-title">
                 <h3>${esc(v.role)}</h3>
                 ${cargo?.cbo ? `<span class="vaga-card-cbo">CBO ${esc(cargo.cbo)}</span>` : ""}
+                ${cargo ? `<span class="vaga-card-cbo vaga-card-salary" title="Salário da função (Cargos e Salários)">Salário ${esc(cargoPayInfo(cargo).salary)}</span>` : ""}
                 ${v.priority ? `<span class="vaga-card-priority">${pill(v.priority)}</span>` : ""} ${pill(v.status)} ${contractPill(v)}
               </div>
               ${interviewBadgeHTML(co, v.id)}
@@ -308,6 +339,13 @@
           <datalist id="vagaDeptList">${departments().map((d) => `<option value="${esc(d)}">`).join("")}</datalist></label>
         <label>Quantidade<input name="quantity" type="number" min="1" value="${esc(v?.quantity || 1)}"></label>
       </div>
+      <div class="func-form-row cols-4" data-vaga-pay-row>
+        <label>Salário<input data-vaga-pay="salary" readonly tabindex="-1" class="func-readonly-input" placeholder="—"></label>
+        <label>Gratificação<input data-vaga-pay="gratificacao" readonly tabindex="-1" class="func-readonly-input" placeholder="—"></label>
+        <label>Insalubridade<input data-vaga-pay="insalubridade" readonly tabindex="-1" class="func-readonly-input" placeholder="—"></label>
+        <label>Remuneração total<input data-vaga-pay="total" readonly tabindex="-1" class="func-readonly-input" placeholder="—"></label>
+        <small class="help-text full">Valores da função em Cargos e Salários (somente leitura).</small>
+      </div>
       <div class="func-form-row cols-3">
         <label>Tipo de contrato<select name="contractType" required>${options(RhCatalog.CONTRACT_TYPES, v?.contractType)}</select>
           <small class="help-text">Aparece no cartão da vaga (Fixo / Temporário).</small></label>
@@ -346,6 +384,8 @@
       window.App?.toast?.("Vaga salva.", "success");
       render(container);
     });
+    fillCargoPay(form, co);
+    form.elements.cargoId.addEventListener("change", () => fillCargoPay(form, co));
     // Vaga nova: ao escolher a função, sugere o perfil da última vaga dela
     // (só preenche campos vazios; tudo continua editável).
     if (!v) {
