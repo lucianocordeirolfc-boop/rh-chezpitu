@@ -39,7 +39,7 @@
   Anteriores `.05`–`.07` aprovadas em 2026-11-29. Pendente: decidir
   compensações da Cinthia (Pengold) em dias de férias (01/07 e 03/07). Pendente do usuário: configurar Jéssica (Folga fixa Sábado + 2ª folga fixa Domingo) no Cadastro.
 
-## ▶ 2026-12-07 (1) — `20261207.01` em produção — aguardando aprovação: salário da função na vaga
+## ▶ 2026-12-07 (1) — `20261207.01` em produção — **aprovada pelo usuário em 2026-12-07**: salário da função na vaga
 
 - Commit `a5b33a1` (+ carimbo), deploy e push. Quadro de Vagas: formulário mostra salário/gratificação/insalubridade/remuneração da função (somente leitura, nada gravado na vaga); cartão com salário ao lado do CBO; Relatório PDF com salário e remuneração. Teste `verify-cargos-vagas-ui.mjs` (108). Ver PROJECT_HISTORY 2026-12-07 (1).
 

@@ -1,3 +1,5 @@
+2026-12-07 (2) - Aprovacao: 20261207.01 aprovada pelo usuario ("tudo aprovado")
+
 2026-12-07 (1) - Quadro de Vagas: salario da funcao na vaga (20261207.01)
 - [NOVO] Formulario da vaga mostra salario, gratificacao, insalubridade e remuneracao total da funcao (somente leitura)
 - [NOVO] Cartao da vaga mostra o salario ao lado do CBO; Relatorio PDF traz salario e remuneracao

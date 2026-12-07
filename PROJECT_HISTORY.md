@@ -7,6 +7,12 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-12-07 (2) — Aprovação da versão 20261207.01
+
+Usuário aprovou ("ok tudo aprovado") a `20261207.01` (Quadro de Vagas —
+salário da função no formulário, cartão e Relatório PDF). Só documentação;
+sem deploy.
+
 ## 2026-12-07 (1) — Quadro de Vagas: salário da função na vaga
 
 Pedido: "ao criar uma nova vaga (de acordo com o quadro de vagas) deve trazer
