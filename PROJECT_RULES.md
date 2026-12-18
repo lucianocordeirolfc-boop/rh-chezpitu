@@ -793,6 +793,12 @@ Atestado deve abater VT.
 
 Licença deve abater VT.
 
+**HO (Home Office), desde 2026-12-18:** dia **trabalhado** em todas as regras
+(feriado trabalhado, folgas, dias seguidos, cobertura), mas **sem VT** — cada HO
+tira 1 dia do vale-transporte do mês. Fonte única: `AppData.isVtScaleCode`
+(dia trabalhado menos `NO_VT_WORKED_CODES`); o cálculo de VT usa essa função,
+nunca `isWorkedScaleCode`. Cobertura: `scripts/verify-home-office.mjs`.
+
 Ausência cadastrada deve prevalecer para cálculo de VT, mesmo que exista lançamento manual conflitante na escala.
 
 ## Controle de Feriados

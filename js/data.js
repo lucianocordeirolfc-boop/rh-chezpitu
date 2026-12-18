@@ -97,6 +97,9 @@
     // no total mensal de folgas (js/scale-5x2.js) e vai para o Contador. Desde
     // 2026-12-01 ("FP" na versão 20261201.01 — ainda lido como FT, fora da lista).
     { code: "FT", label: "Folga trabalhada (paga — cl. 7ª)" },
+    // Home Office (2026-12-18): dia TRABALHADO em tudo (feriado, folgas, dias
+    // seguidos, cobertura) — só não recebe vale-transporte (NO_VT_WORKED_CODES).
+    { code: "HO", label: "Home Office (trabalhado, sem VT)" },
     { code: "MM", label: "Manhã Manutenção" },
     { code: "TM", label: "Tarde Manutenção" },
     { code: "NM", label: "Noite Manutenção" },
@@ -113,6 +116,9 @@
   ];
 
   const VT_WORKED_CODES = new Set(["", "MM", "TM", "NM", "MN", "TN", "NO", "MR", "TR", "NR", "FT", "FP"]);
+
+  /** Dia trabalhado que NÃO dá direito a vale-transporte (sem deslocamento). */
+  const NO_VT_WORKED_CODES = new Set(["HO"]);
 
   /**
    * Códigos que NUNCA contam como dia trabalhado (folga, ausência e compensação).
@@ -6192,8 +6198,13 @@
     }
 
     if (NOT_WORKED_SCALE_CODES.has(normalized)) return false;
-    if (VT_WORKED_CODES.has(normalized)) return true;
+    if (VT_WORKED_CODES.has(normalized) || NO_VT_WORKED_CODES.has(normalized)) return true;
     return false;
+  }
+
+  /** O dia dá direito a vale-transporte? Trabalhado, exceto Home Office (HO). */
+  function isVtScaleCode(code) {
+    return isWorkedScaleCode(code) && !NO_VT_WORKED_CODES.has(String(code ?? "").trim());
   }
 
   function isNotWorkedScaleCode(code) {
@@ -6673,6 +6684,8 @@
     getScaleCode,
     isWorkedScaleCode,
     isNotWorkedScaleCode,
+    isVtScaleCode,
+    NO_VT_WORKED_CODES,
     NOT_WORKED_SCALE_CODES,
     resolveCompanyForEmployeeWrite,
     exportCurrentDataJSON,

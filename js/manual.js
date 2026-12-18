@@ -99,6 +99,8 @@
     <p><strong>2ª folga fixa (2 folgas toda semana):</strong> para quem folga sempre os mesmos 2 dias, independente da 5x2
        (ex.: sábado e domingo), escolha no Cadastro a <strong>Folga fixa</strong> e a <strong>2ª folga fixa</strong>. A escala lança as duas
        toda semana (domingo como DOM), a partir do dia em que salvar; com ela, a 2ª folga da 5x2 não se aplica e a sugestão 5x2 não mexe no funcionário.</p>
+    <p><strong>Home Office (HO):</strong> lance <strong>HO</strong> no dia em que o funcionário trabalha de casa. Vale como
+       dia trabalhado em tudo (feriado, folgas, dias seguidos); só não entra no <strong>vale-transporte</strong> do mês.</p>
     <p><strong>Compensar feriado trabalhado (CO):</strong> lance o código <strong>CO</strong> no dia da compensação,
        escolha <strong>qual feriado</strong> está sendo compensado e confirme. Só aparecem os feriados em que
        aquele funcionário está vinculado como tendo trabalhado (ver seção 7). Após vincular, o feriado sai da lista.</p>

@@ -83,6 +83,7 @@ const EXPECTED = {
   "e6|2026-12-27": ["D (domingo)", "rgb(234, 88, 12)"],
   "e6|2026-12-15": ["FÉR", "rgb(21, 128, 61)"],
   "e6|2026-12-20": ["FÉR no domingo", "rgb(21, 128, 61)"],
+  "e1|2026-12-03": ["HO", "rgb(251, 207, 232)"],
   "e1|2026-12-07": ["F", NAVY]
 };
 
@@ -120,7 +121,7 @@ try {
         "e1|2026-12-01": "MR", "e2|2026-12-02": "TR", "e3|2026-12-03": "NR",
         "e4|2026-12-01": "MM", "e4|2026-12-02": "TM", "e4|2026-12-09": "NM",
         "e5|2026-12-10": "ATESTADO", "e5|2026-12-11": "FALTA", "e2|2026-12-26": "CO",
-        "e6|2026-12-27": "DOM", "e1|2026-12-13": "MR"
+        "e6|2026-12-27": "DOM", "e1|2026-12-13": "MR", "e1|2026-12-03": "HO"
       };
       d.vacations = [{ id: "v1", employeeId: "e6", startDate: "2026-12-14", endDate: "2026-12-20" }];
       d.absences = [];
@@ -157,7 +158,7 @@ try {
       };
       const names = { e1: "Ana", e2: "Bruno", e3: "Carla", e4: "Diego", e5: "Elisa", e6: "Fábio" };
       const cells = {};
-      ["e1|2026-12-01", "e2|2026-12-02", "e3|2026-12-03", "e4|2026-12-01", "e4|2026-12-02", "e4|2026-12-09",
+      ["e1|2026-12-01", "e1|2026-12-03", "e2|2026-12-02", "e3|2026-12-03", "e4|2026-12-01", "e4|2026-12-02", "e4|2026-12-09",
         "e5|2026-12-10", "e5|2026-12-11", "e2|2026-12-26", "e6|2026-12-27", "e6|2026-12-15", "e6|2026-12-20",
         "e1|2026-12-07", "e1|2026-12-13", "e2|2026-12-06", "e3|2026-12-25"].forEach((k) => {
         const [emp, date] = k.split("|");
@@ -200,7 +201,8 @@ try {
     assert(m.cells["e1|2026-12-01"].adjust === "exact", "cores forçadas na impressão (print-color-adjust: exact)");
     const sw = Object.fromEntries(m.swatches.map((s) => [s.code, s.bg]));
     // 13 amostras desde 2026-12-01: + FT (folga trabalhada, Termo Aditivo CCT cl. 7ª).
-    assert(m.swatches.length === 13 && sw.FT === "rgb(244, 167, 122)" && sw.F === NAVY && sw.D === "rgb(234, 88, 12)" && sw.CO === "rgb(250, 204, 21)",
+    // 14 desde 2026-12-18: + HO (Home Office).
+    assert(m.swatches.length === 14 && sw.HO === "rgb(251, 207, 232)" && sw.FT === "rgb(244, 167, 122)" && sw.F === NAVY && sw.D === "rgb(234, 88, 12)" && sw.CO === "rgb(250, 204, 21)",
       "legenda com amostras nas cores dos códigos");
 
     const pdfPath = path.join(tmp, `${company.replace(/\s+/g, "-")}.pdf`);

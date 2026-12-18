@@ -175,6 +175,11 @@ impressão do navegador.
 - A Escala avisa (sem impedir salvar) quando mais de 2 do mesmo setor estão de
   folga no mesmo dia.
 
+### Home Office (HO)
+Lance o código **HO** no dia em que o funcionário trabalha de casa. Vale como
+**dia trabalhado** em tudo (feriado, folgas, dias seguidos); a única diferença é
+que o dia **não entra no vale-transporte** do mês.
+
 ### Compensar feriado trabalhado (CO)
 1. No dia em que o funcionário vai compensar, lance o código **CO**.
 2. Abre um quadro para escolher **qual feriado** está sendo compensado.

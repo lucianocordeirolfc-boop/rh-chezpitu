@@ -7,6 +7,31 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-12-18 (2) — Dado corrigido com autorização: Ana Paula Demartini Furlan (Pengold)
+
+Pedido: 06/08/2026 estava como compensação de dois feriados; o correto é
+15/11 (Proclamação) em 06/08 e 20/11 (Consciência Negra) em 08/12.
+Exceção autorizada pelo usuário ("sim pode gravar") à regra de feriado já
+compensado. Gravado na produção, com backup antes: CO de 06/08 religado à
+Proclamação; CO novo em 08/12 ligado à Consciência Negra; data do vínculo de
+20/11 trocada com operador e data ("Correção autorizada"). VT de dezembro:
+25 → 24 dias. Comparação antes/depois: só esses campos mudaram.
+
+## 2026-12-18 (1) — Escala: código HO (Home Office)
+
+Pedido: novo código na escala, "HO = Home Office ... manter todos os padrões de
+dia trabalhado, apenas deduzir o vale-transporte".
+
+- **js/data.js:** HO em `SCALE_CODES`; `NO_VT_WORKED_CODES` e `isVtScaleCode`
+  (trabalhado, exceto HO). `isWorkedScaleCode("HO")` = trabalhado.
+- **js/vale-transporte.js:** dias com direito usam `isVtScaleCode`.
+- **js/scale-rules.js, js/escala.js, css/style.css, css/escala-print.css:** HO
+  na regra reserva, na legenda impressa e cor rosa na grade, legenda e folha.
+- **Docs:** PROJECT_RULES.md (Vale-transporte), MANUAL_USUARIO.md, js/manual.js.
+- **Testes:** novo `verify-home-office.mjs`; `verify-print-escala-cores.mjs`
+  (14 amostras na legenda).
+- **Publicação:** pendente de autorização.
+
 ## 2026-12-07 (2) — Aprovação da versão 20261207.01
 
 Usuário aprovou ("ok tudo aprovado") a `20261207.01` (Quadro de Vagas —

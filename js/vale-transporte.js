@@ -40,7 +40,7 @@
 
   function calculateReceipt(employee, yearMonth, data, company) {
     const days = AppData.getDaysInMonth(yearMonth);
-    const workedDays = days.filter((day) => AppData.isWorkedScaleCode(AppData.getScaleCode(employee, day, data))).length;
+    const workedDays = days.filter((day) => AppData.isVtScaleCode(AppData.getScaleCode(employee, day, data))).length;
     const dailyValue = ImportUtils.repairVtDailyValue(Number(employee.vtDaily || 0));
     const deductDays = AppData.getVtDeduction(employee.id, yearMonth, data, company);
     const effectiveDays = Math.max(0, workedDays - deductDays);

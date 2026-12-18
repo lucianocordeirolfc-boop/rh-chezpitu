@@ -1005,6 +1005,7 @@
                 <span><i class="print-swatch code-ferias">FÉR</i> Férias</span>
                 <span><i class="print-swatch code-co">CO</i> Compensação de Feriado</span>
                 <span><i class="print-swatch code-ft">FT</i> Folga Trabalhada</span>
+                <span><i class="print-swatch code-ho">HO</i> Home Office</span>
                 <span><i class="print-swatch code-mm">MM</i> Manhã Manutenção</span>
                 <span><i class="print-swatch code-tm">TM</i> Tarde Manutenção</span>
                 <span><i class="print-swatch code-nm">NM</i> Noite Manutenção</span>

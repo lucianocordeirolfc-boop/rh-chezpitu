@@ -37,6 +37,7 @@ const SUITES = [
   { name: "Escala — regra 5x2 (EC 141/2026)", script: "scripts/verify-escala-5x2.mjs" },
   { name: "Escala — folga no 6º dia (só alerta)", script: "scripts/verify-folga-sexto-dia.mjs" },
   { name: "Escala — Termo Aditivo CCT 2026/2027 (cl. 6ª e 7ª)", script: "scripts/verify-termo-aditivo-folgas.mjs" },
+  { name: "Escala — código HO (Home Office, sem VT)", script: "scripts/verify-home-office.mjs" },
   { name: "Contador — folga trabalhada (FT) da Escala (navegador)", script: "scripts/verify-contador-folga-trabalhada.mjs" },
   { name: "Escala — Folgas no mês X de 9 (navegador)", script: "scripts/verify-escala-folgas-mes.mjs" },
   { name: "Escala — linha das datas sempre visível (navegador)", script: "scripts/verify-escala-cabecalho-fixo.mjs" },
