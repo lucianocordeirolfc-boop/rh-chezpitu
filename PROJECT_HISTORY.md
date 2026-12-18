@@ -7,6 +7,11 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-12-18 (3) — Aprovação da versão 20261218.01
+
+Usuário aprovou ("tudo certo aprovado") a `20261218.01` (código HO na Escala)
+e a correção da Ana Paula Demartini Furlan. Só documentação; sem deploy.
+
 ## 2026-12-18 (2) — Dado corrigido com autorização: Ana Paula Demartini Furlan (Pengold)
 
 Pedido: 06/08/2026 estava como compensação de dois feriados; o correto é
