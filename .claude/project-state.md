@@ -8,9 +8,10 @@
 ## Identificação
 
 - **Projeto:** RH Chez Pitu — Sistema de Gestão de Pessoal (SPA web)
-- **Versão atual:** `20261207.01` (exibida como `v2026.12.07.01`) — fonte: `js/version.js`
+- **Versão atual:** `20261218.01` (exibida como `v2026.12.18.01`) — fonte: `js/version.js`
 - **Branch atual:** `main` — sincronizado com `origin/main`
-- **Último commit de código:** `9064193` — feat(escala): contador "Folgas: X de 9"
+- **Último commit de código:** `140e49a` — feat(escala): código HO (Home Office)
+  (+ carimbo) — `20261218.01` publicada em 2026-12-18, aguardando aprovação. Antes: `9064193` — feat(escala): contador "Folgas: X de 9"
   na linha do funcionário (+ carimbo) — **`20261201.03` em produção, aprovada pelo
   usuário em 2026-12-01**. Antes: `058b0d2` — feat(contador): folga trabalhada (FT)
   no Informações Contador + FP renomeado para FT (+ carimbo) — **`20261201.02`

@@ -30,7 +30,9 @@ dia trabalhado, apenas deduzir o vale-transporte".
 - **Docs:** PROJECT_RULES.md (Vale-transporte), MANUAL_USUARIO.md, js/manual.js.
 - **Testes:** novo `verify-home-office.mjs`; `verify-print-escala-cores.mjs`
   (14 amostras na legenda).
-- **Publicação:** pendente de autorização.
+- **Publicação:** autorizada ("sim pode gravar"). Versão **`20261218.01`**,
+  commit `140e49a` (+ carimbo), Firebase Hosting, push em `origin/main`.
+  Aguardando aprovação do usuário.
 
 ## 2026-12-07 (2) — Aprovação da versão 20261207.01
 
