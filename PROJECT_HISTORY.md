@@ -7,6 +7,11 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-12-28 (2) — Aprovação da versão 20261228.01
+
+Usuário aprovou ("tudo certo aprovado") a `20261228.01` (Cadastro: Alterar
+horários em lote, sem efeito no passado). Só documentação; sem deploy.
+
 ## 2026-12-28 (1) — Cadastro: Alterar horários (lote), sem efeito no passado
 
 Pedido: "crie opção para editar os horários de trabalho, preciso alterar todos
