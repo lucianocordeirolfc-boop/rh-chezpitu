@@ -28,7 +28,9 @@ os horários em 1h, essas alterações não podem refletir o passado."
   `verify-cargo-lista-suspensa` (AppData simulado com as funções novas) e
   `verify-segunda-folga-ui` (data simulada; 21/12/2026 já passou). `npm test`
   47/47; `npm run validate` 60/60. Nenhum dado de produção lido ou alterado.
-- **Publicação:** aguardando autorização do usuário.
+- **Publicação:** autorizada ("sim, pode publicar"). Versão **`20261228.01`**,
+  commit `8ebac54` (+ carimbo), Firebase Hosting, push em `origin/main`.
+  Aguardando aprovação do usuário.
 
 ## 2026-12-18 (3) — Aprovação da versão 20261218.01
 

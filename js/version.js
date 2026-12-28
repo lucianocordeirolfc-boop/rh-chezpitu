@@ -17,12 +17,12 @@
  */
 (function () {
   // >>> ÚNICO PONTO A EDITAR MANUALMENTE <<<
-  var APP_VERSION = "20261218.01";
+  var APP_VERSION = "20261228.01";
 
   // Preenchidos automaticamente por scripts/bump-cache.js (não editar à mão).
   var BUILD_BRANCH = "main";
-  var BUILD_COMMIT = "140e49a";
-  var BUILD_DATE = "2026-12-18";
+  var BUILD_COMMIT = "8ebac54";
+  var BUILD_DATE = "2026-12-28";
 
   var info = {
     APP_VERSION: APP_VERSION,

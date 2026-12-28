@@ -1,3 +1,8 @@
+2026-12-28 - Cadastro: Alterar horarios em lote (20261228.01)
+- [NOVO] Botao Alterar horarios: +1h, -1h ou digitado, a partir da data escolhida
+- [REGRA] Horario com historico: escalas passadas (tela e impressao) mantem o horario da epoca
+- [TESTE] verify-horarios-sem-retroativo.mjs (28)
+
 2026-12-18 (2) - Aprovacao: 20261218.01 aprovada pelo usuario ("tudo certo aprovado")
 
 2026-12-18 - Escala: codigo HO Home Office (20261218.01)
