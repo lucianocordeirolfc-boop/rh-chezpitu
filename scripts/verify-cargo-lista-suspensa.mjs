@@ -76,6 +76,8 @@ const html = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
     isEmployeeActive: (e) => e.status === "Ativo",
     canDeleteEmployee: () => false,
     todayISO: () => "2026-11-04",
+    resolveShiftForDate: (e) => e.defaultShift || "",
+    getPendingShiftChange: () => null,
     formatDateBR: (v) => v || "",
     formatVtInput: (v) => String(v ?? ""),
     formatVtCurrency: (v) => String(v ?? ""),

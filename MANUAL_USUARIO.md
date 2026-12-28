@@ -65,6 +65,8 @@ O funcionário é cadastrado na **empresa da aba ativa**. O cadastro é a fonte 
 
 **Alterar folga não mexe no passado:** ao mudar a **folga fixa**, os **domingos de folga** ou a **2ª folga**, a mudança vale **a partir da data em que você salva**. Os dias anteriores (escala, VT e feriados) ficam exatamente como estavam.
 
+**Alterar horários (todos de uma vez):** na Lista de funcionários, clique em **Alterar horários**. Escolha a data em **Vale a partir de**, use **Todos +1 hora** / **Todos −1 hora** ou digite o novo horário na linha, desmarque quem não deve mudar e clique em **Aplicar novos horários**. Vale para os ativos da empresa da aba (repita na outra empresa). Os meses anteriores da Escala continuam com o horário antigo; se a troca for no meio do mês, a Escala mostra os dois, com a data. Trocar o horário no cadastro de um funcionário vale a partir de hoje.
+
 O **Cargo** é escolhido em lista suspensa com as funções de **Cargos e Salários** da empresa. Ao escolher a função, o **CBO**, o **salário**, a **gratificação** e a **insalubridade** aparecem preenchidos e **não podem ser alterados no cadastro** — mudam só em Cargos e Salários. Cargo antigo que ainda não está em Cargos e Salários continua salvo e aparece com o aviso "não cadastrada em Cargos e Salários". Enquanto a empresa não tiver nenhuma função cadastrada, vale a lista antiga com **➕ Cadastrar novo cargo**.
 
 A planilha do **Exportar Excel** ganhou no fim as colunas **CBO**, **Salário (Cargos e Salários)**, **Insalubridade (%)**, **Base insalubridade**, **Valor insalubridade** e **Gratificação**.

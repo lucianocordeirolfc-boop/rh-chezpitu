@@ -48,6 +48,12 @@ fs.writeFileSync(
 <div id="toastContainer"></div>
 <section id="funcionarios"></section>
 <script>
+  // Data simulada (10/12/2026): "vale a partir de 21/12/2026" não depende do dia do teste.
+  const RealDate = Date;
+  window.Date = class extends RealDate {
+    constructor(...a) { if (a.length) super(...a); else super("2026-12-10T12:00:00"); }
+    static now() { return new RealDate("2026-12-10T12:00:00").getTime(); }
+  };
   window.__confirmAnswer = true;
   window.__alerts = [];
   window.confirm = () => window.__confirmAnswer;

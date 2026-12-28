@@ -7,6 +7,29 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-12-28 (1) — Cadastro: Alterar horários (lote), sem efeito no passado
+
+Pedido: "crie opção para editar os horários de trabalho, preciso alterar todos
+os horários em 1h, essas alterações não podem refletir o passado."
+
+- **Causa:** o horário era um valor único (`defaultShift`), exibido na Escala
+  de qualquer mês; trocá-lo mudaria também as escalas passadas.
+- **js/data.js:** histórico `shiftHistory` com data de início;
+  `resolveShiftForDate`, `getShiftsForMonth`, `getPendingShiftChange`,
+  `applyShiftChanges` (recusa data passada).
+- **js/funcionarios.js:** botão **Alterar horários** (data, ±1 hora, edição por
+  horário, desmarcar pessoas, confirmação); lista mostra vigente e agendado;
+  aviso no formulário; Excel exporta o horário vigente.
+- **js/escala.js:** tela e impressão mostram o horário do mês; troca no meio do
+  mês mostra os dois, com a data.
+- **css/style.css, js/manual.js, MANUAL_USUARIO.md, PROJECT_RULES.md.**
+- **Testes:** novo `verify-horarios-sem-retroativo.mjs` (28), no
+  `run-validate`. Testes ajustados: `verify-exportar-excel` e
+  `verify-cargo-lista-suspensa` (AppData simulado com as funções novas) e
+  `verify-segunda-folga-ui` (data simulada; 21/12/2026 já passou). `npm test`
+  47/47; `npm run validate` 60/60. Nenhum dado de produção lido ou alterado.
+- **Publicação:** aguardando autorização do usuário.
+
 ## 2026-12-18 (3) — Aprovação da versão 20261218.01
 
 Usuário aprovou ("tudo certo aprovado") a `20261218.01` (código HO na Escala)

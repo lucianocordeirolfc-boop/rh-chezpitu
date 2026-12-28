@@ -67,6 +67,24 @@ partir da data da alteração, nada para trás deve ser alterado").
 
 Cobertura: `scripts/verify-folga-sem-retroativo.mjs`.
 
+### Horário de trabalho não é retroativo — desde 2026-12-28
+
+Pedido do usuário ("alterar todos os horários em 1h, essas alterações não podem
+refletir o passado").
+
+- `shiftHistory` = `[{shift, from}]` (`from` "" = desde sempre); `defaultShift`
+  é o último horário, inclusive o já agendado. Sem histórico, vale
+  `defaultShift` em qualquer data.
+- Formulário do funcionário e importação: valem a partir de hoje. **Alterar
+  horários** (lote, `applyShiftChanges`): da data escolhida; data passada é
+  recusada também na camada de dados.
+- Troca nova com data igual ou anterior à de uma já agendada substitui a
+  agendada.
+- Escala (tela e impressão) usa `getShiftsForMonth`; Cadastro e Excel usam
+  `resolveShiftForDate`. Proibido exibir `defaultShift` direto para um mês/dia.
+
+Cobertura: `scripts/verify-horarios-sem-retroativo.mjs`.
+
 ### 2ª folga fixa (2 folgas fixas por semana) — desde 2026-11-29
 
 Pedido do usuário (caso Jéssica, Chez Pitu: folga todo sábado e domingo,

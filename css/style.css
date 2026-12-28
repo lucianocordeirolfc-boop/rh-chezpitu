@@ -4378,6 +4378,11 @@ body {
 .second-folga-popup .sf-summary { margin: 8px 16px; padding-left: 18px; font-size: 0.85rem; }
 .second-folga-popup > .help-text { margin: 8px 16px; }
 .second-folga-popup .sf-table-wrap { margin: 0 16px; }
+.shift-bulk-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 16px; }
+.shift-bulk-bar label { display: flex; align-items: center; gap: 8px; font-weight: 700; }
+.shift-bulk-bar input[type="date"] { width: auto; }
+.shift-bulk-person { display: flex; align-items: center; gap: 6px; font-weight: 500; }
+.shift-bulk-person input { width: auto; flex: none; }
 .func-second-day { color: #133169; font-weight: 700; }
 .scale-overload-warn { background: #fff7ed; border: 2px solid #f59e0b; color: #7c2d12; }
 .scale-overload-warn ul { margin: 4px 0 0; padding-left: 18px; }

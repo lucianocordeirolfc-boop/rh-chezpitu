@@ -53,6 +53,13 @@
     return presets;
   }
 
+  /** Soma horas a cada horário do texto: "07h às 15:20h" +1 → "08h às 16:20h". */
+  function addHoursToShift(shift, hours) {
+    return String(shift || "").replace(/(?<![:\dh])(\d{1,2})(?=\s*h|:\d{2})/gi, (hour) =>
+      String((Number(hour) + hours + 24) % 24).padStart(hour.length, "0")
+    );
+  }
+
   function shiftSelectOptions(presets, selected) {
     // Exclui entradas que sejam exatamente um código de escala (ex: TM, MM, NM…)
     const scaleCodes = new Set((AppData.SCALE_CODES || []).map((c) => c.code).filter(Boolean));
@@ -698,6 +705,7 @@
             ${shiftSelectOptions(getShiftPresets(), "")}
           </select>
           <input id="newShiftInput" class="func-dept-new-input" placeholder="Ex.: 14h às 22:20h" style="display:none" autocomplete="off">
+          <small id="shiftScheduleHint" class="help-text compact-help" style="display:none"></small>
         </label>
       </div>
       <div class="func-form-row">
@@ -832,6 +840,16 @@
 
     const shiftSelect = form.querySelector("#shiftSelect");
     const newShiftInput = form.querySelector("#newShiftInput");
+    const shiftHint = form.querySelector("#shiftScheduleHint");
+    if (shiftHint) {
+      const pendingShift = AppData.getPendingShiftChange(employee);
+      shiftHint.style.display = "";
+      shiftHint.textContent = pendingShift
+        ? `Hoje: ${AppData.resolveShiftForDate(employee, AppData.todayISO()) || "sem horário"}. ` +
+          `A partir de ${AppData.formatDateBR(pendingShift.from)}: ${pendingShift.shift || "sem horário"}. ` +
+          "Trocar aqui vale a partir de hoje e substitui a troca agendada."
+        : "Trocar o horário vale a partir de hoje; nada para trás muda.";
+    }
     if (shiftSelect) {
       const shift = employee.defaultShift || "";
       const presets = getShiftPresets();
@@ -1198,6 +1216,15 @@
     form.querySelector("[name='name']")?.focus();
   }
 
+  /** Horário vigente hoje + troca agendada, se houver. */
+  function shiftCellHTML(employee) {
+    const pending = AppData.getPendingShiftChange(employee);
+    const current = esc(AppData.resolveShiftForDate(employee, AppData.todayISO()) || "—");
+    return pending
+      ? `${current}<small class="func-second-day"> → ${esc(pending.shift || "sem horário")} em ${esc(AppData.formatDateBR(pending.from))}</small>`
+      : current;
+  }
+
   function employeeRows(employees) {
     if (!employees.length) {
       return `<tr><td colspan="13">Nenhum funcionário encontrado.</td></tr>`;
@@ -1221,7 +1248,7 @@
             ? ` + ${esc(employee.fixedDay2)}`
             : AppData.getSecondFixedDay?.(employee) ? `<small class="func-second-day"> + 2ª: ${esc(shortDay(AppData.getSecondFixedDay(employee)))}</small>` : ""
         }</td>
-        <td>${esc(employee.defaultShift || "—")}</td>
+        <td>${shiftCellHTML(employee)}</td>
         <td>${esc(AppData.formatVtCurrency(employee.vtDaily))}</td>
         <td class="actions">
           <button class="link-button" data-edit="${employee.id}" data-company="${esc(employee.company)}">Editar</button>
@@ -1494,7 +1521,7 @@
         vigente || "",
         pending ? pending.nextDay || "Sem folga" : "",
         pending ? { type: "date", value: pending.effectiveFrom } : null,
-        employee.defaultShift || "",
+        AppData.resolveShiftForDate(employee, today),
         exportSundayWeeks(employee.sundayOffWeeks),
         employee.doubleSundayOff === true || employee.doubleSundayOff === "true",
         exportVtValue(employee.vtDaily),
@@ -1740,6 +1767,158 @@
     refresh();
   }
 
+  /**
+   * Alterar horários em lote (2026-12-28): uma linha por horário em uso na
+   * empresa da aba, com quem o cumpre. Vale da data escolhida em diante.
+   */
+  function openShiftBulkEditor() {
+    document.getElementById("shiftBulkPopup")?.remove();
+    const company = AppData.getPrimaryPageCompany("funcionarios");
+    const employees = AppData.sortEmployeesByName(
+      (AppData.getCompanyData(company)?.employees || []).filter((employee) => AppData.isEmployeeActive(employee))
+    );
+    const today = AppData.todayISO();
+    let start = today;
+    const typed = new Map(); // horário atual → novo horário digitado
+    const excluded = new Set(); // funcionários desmarcados
+
+    const groups = () => {
+      const map = new Map();
+      employees.forEach((employee) => {
+        const shift = AppData.resolveShiftForDate(employee, start);
+        if (!shift) return;
+        if (!map.has(shift)) map.set(shift, []);
+        map.get(shift).push(employee);
+      });
+      return sortShiftPresets([...map.keys()]).map((shift) => ({ shift, people: map.get(shift) }));
+    };
+    const laterChange = (employee) => {
+      const pending = AppData.getPendingShiftChange(employee);
+      return pending && pending.from >= start ? pending : null;
+    };
+
+    const overlay = document.createElement("div");
+    overlay.className = "popup-overlay";
+    overlay.id = "shiftBulkPopup";
+    overlay.innerHTML = `
+      <div class="popup-card second-folga-popup" role="dialog" aria-modal="true" aria-labelledby="shiftBulkTitle">
+        <div class="popup-header">
+          <h3 id="shiftBulkTitle">Alterar horários — ${esc(company)}</h3>
+          <button class="popup-close" type="button" data-sh-close aria-label="Fechar">✕</button>
+        </div>
+        <p class="help-text compact-help">
+          Os novos horários valem <strong>a partir da data escolhida</strong>. Os dias e as escalas anteriores continuam
+          com o horário antigo. Desmarque quem não deve mudar.
+        </p>
+        <div class="shift-bulk-bar">
+          <label>Vale a partir de <input type="date" data-sh-from min="${esc(today)}" value="${esc(today)}" required></label>
+          <button class="secondary btn-sm" type="button" data-sh-add="-1">Todos −1 hora</button>
+          <button class="secondary btn-sm" type="button" data-sh-add="1">Todos +1 hora</button>
+          <button class="secondary btn-sm" type="button" data-sh-reset>Desfazer</button>
+        </div>
+        <div class="table-wrap table-compact sf-table-wrap">
+          <table>
+            <thead><tr><th>Horário atual</th><th>Novo horário</th><th>Funcionários</th></tr></thead>
+            <tbody data-sh-body></tbody>
+          </table>
+        </div>
+        <div class="popup-actions">
+          <button class="secondary btn-sm" type="button" data-sh-close>Cancelar</button>
+          <button class="primary btn-sm" type="button" data-sh-apply>Aplicar novos horários</button>
+        </div>
+      </div>`;
+    document.body.appendChild(overlay);
+
+    function refresh() {
+      overlay.querySelector("[data-sh-body]").innerHTML =
+        groups()
+          .map(
+            ({ shift, people }) => `
+            <tr>
+              <td><strong>${esc(shift)}</strong></td>
+              <td><input class="field-select" data-sh-new="${esc(shift)}" value="${esc(typed.get(shift) ?? shift)}" aria-label="Novo horário para ${esc(shift)}" autocomplete="off"></td>
+              <td>${people
+                .map((employee) => {
+                  const later = laterChange(employee);
+                  return `<label class="shift-bulk-person"><input type="checkbox" data-sh-person="${esc(employee.id)}" ${excluded.has(employee.id) ? "" : "checked"}> ${esc(employee.name)}${
+                    later ? ` <span class="sf-warn">já tem troca agendada para ${esc(AppData.formatDateBR(later.from))} (será substituída)</span>` : ""
+                  }</label>`;
+                })
+                .join("")}</td>
+            </tr>`
+          )
+          .join("") || `<tr><td colspan="3">Nenhum funcionário ativo com horário cadastrado.</td></tr>`;
+    }
+
+    overlay.addEventListener("input", (event) => {
+      if (event.target.matches("[data-sh-new]")) typed.set(event.target.dataset.shNew, event.target.value);
+    });
+    overlay.addEventListener("change", (event) => {
+      const target = event.target;
+      if (target.matches("[data-sh-person]")) {
+        if (target.checked) excluded.delete(target.dataset.shPerson);
+        else excluded.add(target.dataset.shPerson);
+      } else if (target.matches("[data-sh-from]")) {
+        start = target.value;
+        if (start >= today) refresh();
+      }
+    });
+    overlay.querySelectorAll("[data-sh-close]").forEach((button) => button.addEventListener("click", () => overlay.remove()));
+    overlay.querySelectorAll("[data-sh-add]").forEach((button) =>
+      button.addEventListener("click", () => {
+        groups().forEach(({ shift }) => typed.set(shift, addHoursToShift(typed.get(shift) ?? shift, Number(button.dataset.shAdd))));
+        refresh();
+      })
+    );
+    overlay.querySelector("[data-sh-reset]").addEventListener("click", () => {
+      typed.clear();
+      refresh();
+    });
+
+    overlay.querySelector("[data-sh-apply]").addEventListener("click", () => {
+      if (!start || start < today) {
+        alert("Escolha a data de hoje ou uma data futura: horários passados não são alterados.");
+        return;
+      }
+      const rows = groups()
+        .map(({ shift, people }) => ({
+          shift,
+          next: (typed.get(shift) ?? shift).trim(),
+          people: people.filter((employee) => !excluded.has(employee.id))
+        }))
+        .filter((row) => row.next !== row.shift && row.people.length);
+      if (rows.some((row) => !row.next)) {
+        alert("Há um novo horário em branco. Preencha ou clique em Desfazer.");
+        return;
+      }
+      if (!rows.length) {
+        alert("Nenhum horário foi alterado.");
+        return;
+      }
+      const changes = rows.flatMap((row) => row.people.map((employee) => ({ employeeId: employee.id, shift: row.next })));
+      if (
+        !confirm(
+          `Alterar o horário de ${changes.length} funcionário(s) de ${company} a partir de ${AppData.formatDateBR(start)}?\n\n` +
+            rows.map((row) => `${row.shift} → ${row.next} (${row.people.length})`).join("\n") +
+            "\n\nNada antes dessa data é alterado."
+        )
+      ) {
+        return;
+      }
+      try {
+        const changed = AppData.applyShiftChanges(company, changes, start);
+        rows.forEach((row) => addShiftPreset(row.next));
+        overlay.remove();
+        window.App?.toast?.(`Horário alterado para ${changed} funcionário(s) a partir de ${AppData.formatDateBR(start)}.`, "success", 6000);
+        window.App?.renderCurrent?.();
+      } catch (error) {
+        alert(error?.message || "Não foi possível alterar os horários.");
+      }
+    });
+
+    refresh();
+  }
+
   function exportEmployeesToExcel() {
     if (!window.XlsxExport) {
       alert("Exportação para Excel indisponível. Atualize a página (Ctrl+F5).");
@@ -1975,6 +2154,10 @@
       openSecondFolgaSuggestion();
     });
 
+    container.querySelector("#btnEditShifts")?.addEventListener("click", () => {
+      openShiftBulkEditor();
+    });
+
     container.querySelector("#btnShowInactiveEmployees")?.addEventListener("click", () => {
       openInactiveEmployeesPicker(container);
     });
@@ -2172,6 +2355,7 @@
             </div>
             <div class="func-table-card-actions">
               ${renderInactiveToggle(allEmployees)}
+              <button type="button" class="secondary btn-sm" id="btnEditShifts" title="Altera os horários de trabalho a partir de uma data, sem mudar o passado">Alterar horários</button>
               <button type="button" class="secondary btn-sm" id="btnSuggestSecondFolga" title="Sugere a 2ª folga semanal de cada funcionário (escala 5x2) por setor">Sugerir 2ª folga (5x2)</button>
               <button type="button" class="secondary btn-sm" id="btnExportEmployeesExcel" title="Baixa planilha .xlsx com todos os funcionários da empresa (ativos e inativos)">Exportar Excel</button>
               <button type="button" class="primary btn-sm" id="btnNewEmployee">+ Novo funcionário</button>

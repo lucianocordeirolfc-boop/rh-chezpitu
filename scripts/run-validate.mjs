@@ -48,6 +48,7 @@ const SUITES = [
   { name: "Backup manual (botão Backup)", script: "scripts/verify-backup.mjs" },
   { name: "Cadastro — Sugerir 2ª folga (navegador)", script: "scripts/verify-segunda-folga-ui.mjs" },
   { name: "Cadastro — folga alterada não é retroativa", script: "scripts/verify-folga-sem-retroativo.mjs" },
+  { name: "Cadastro — Alterar horários, sem retroativo (navegador)", script: "scripts/verify-horarios-sem-retroativo.mjs" },
   { name: "Cadastro — 2ª folga fixa (2 folgas por semana)", script: "scripts/verify-segunda-folga-fixa.mjs" },
   { name: "Escala — cobertura obrigatória e domingos alternados", script: "scripts/verify-cobertura-domingos.mjs" },
   { name: "Escala/Cadastro — cobertura e domingos (navegador)", script: "scripts/verify-cobertura-domingos-ui.mjs" },

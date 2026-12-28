@@ -858,7 +858,7 @@
                   <span class="emp-name-text">${displayName(employee.name)}</span>
                   ${violationFlag}
                   ${companyTag}
-                  ${employee.defaultShift ? `<small class="emp-shift-label">${esc(employee.defaultShift)}</small>` : ""}
+                  ${shiftLabelHTML(employee, "emp-shift-label")}
                 </th>
                 ${cells}
               </tr>
@@ -887,6 +887,23 @@
         </table>
       </div>
     `;
+  }
+
+  /**
+   * Horário do funcionário NO MÊS exibido (histórico do cadastro): mês passado
+   * mostra o horário da época; troca no meio do mês mostra os dois, com a data.
+   */
+  function shiftLabelHTML(employee, className) {
+    return AppData.getShiftsForMonth(employee, scaleState.yearMonth)
+      .filter((entry) => entry.shift || entry.from)
+      .map((entry) => {
+        const [, month, day] = entry.from.split("-");
+        const prefix = entry.from ? `${day}/${month}: ` : "";
+        const text = prefix + (entry.shift || "sem horário");
+        const title = entry.from ? `A partir de ${day}/${month}: ${entry.shift || "sem horário"}` : entry.shift;
+        return `<small class="${className}" title="${esc(title)}">${esc(text)}</small>`;
+      })
+      .join("");
   }
 
   function renderPrintArea(data, employees, days) {
@@ -926,7 +943,7 @@
               .join("");
             return `<tr class="${employee._isInactive ? "scale-print-row-inactive" : ""}"><th class="print-employee-name">
               <span class="print-emp-name-text">${displayName(employee.name)}</span>
-              ${employee.defaultShift ? `<small class="print-emp-shift">${esc(employee.defaultShift)}</small>` : ""}
+              ${shiftLabelHTML(employee, "print-emp-shift")}
               ${printMonthlyRest(employee, data)}
             </th>${cells}</tr>`;
           })

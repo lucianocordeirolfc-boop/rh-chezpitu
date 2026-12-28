@@ -672,6 +672,84 @@
     return { fixedDay: nextDay, fixedDayHistory: history };
   }
 
+  // ── Horário de trabalho (REGRA 2026-12-28) ─────────────────────────────
+  // Mesma regra da folga: trocar o horário vale A PARTIR de uma data (hoje ou
+  // futura); nada para trás muda. `shiftHistory` = [{shift, from}] (from "" =
+  // desde sempre); `defaultShift` é sempre o último horário (inclusive o já
+  // agendado). Registro sem histórico usa `defaultShift` em qualquer data.
+  function normalizeShiftHistory(employee) {
+    if (!employee || !Array.isArray(employee.shiftHistory)) return [];
+    return employee.shiftHistory
+      .filter(Boolean)
+      .map((entry) => ({ shift: String(entry.shift || "").trim(), from: String(entry.from || "").trim() }))
+      .sort((a, b) => a.from.localeCompare(b.from));
+  }
+
+  /** Horário vigente na data. */
+  function resolveShiftForDate(employee, date) {
+    const history = normalizeShiftHistory(employee);
+    if (!history.length) return String(employee?.defaultShift || "").trim();
+    let shift = history[0].from ? "" : history[0].shift;
+    history.forEach((entry) => {
+      if (entry.from <= date) shift = entry.shift;
+    });
+    return shift;
+  }
+
+  /** Troca de horário ainda não iniciada: {shift, from} ou null. */
+  function getPendingShiftChange(employee) {
+    const today = todayISO();
+    return normalizeShiftHistory(employee).find((entry) => entry.from > today) || null;
+  }
+
+  /** Horários do mês: o do dia 1 (from "") e cada troca ocorrida dentro do mês. */
+  function getShiftsForMonth(employee, yearMonth) {
+    const firstDay = `${yearMonth}-01`;
+    const changes = normalizeShiftHistory(employee).filter(
+      (entry) => entry.from > firstDay && entry.from.slice(0, 7) === yearMonth
+    );
+    return [{ shift: resolveShiftForDate(employee, firstDay), from: "" }, ...changes];
+  }
+
+  /** Aplica a troca ao histórico. Sem `from`: vale a partir de hoje. */
+  function scheduleShiftChange(existing, requested, from) {
+    const next = String(requested || "").trim();
+    const current = String(existing?.defaultShift || "").trim();
+    if (!existing) return { defaultShift: next, shiftHistory: [] };
+    const history = normalizeShiftHistory(existing);
+    if (!from && next === current) return { defaultShift: next, shiftHistory: history };
+    const today = todayISO();
+    const start = from && from > today ? from : today;
+    const kept = history.length
+      ? history.filter((entry) => !entry.from || entry.from < start)
+      : [{ shift: current, from: "" }];
+    if (!kept.length) kept.push({ shift: "", from: "" });
+    if (kept[kept.length - 1].shift !== next) kept.push({ shift: next, from: start });
+    return { defaultShift: next, shiftHistory: kept };
+  }
+
+  /**
+   * Troca de horário em lote (Cadastro → Alterar horários). Só mexe no horário;
+   * recusa data passada. changes = [{employeeId, shift}]. Retorna quantos mudaram.
+   */
+  function applyShiftChanges(company, changes, from) {
+    const date = String(from || "").trim();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error("Informe a data de início dos novos horários.");
+    if (date < todayISO()) throw new Error("A data de início não pode ser anterior a hoje: horários passados não são alterados.");
+    const employees = getCompanyData(company).employees || [];
+    let changed = 0;
+    (changes || []).forEach((change) => {
+      const employee = employees.find((item) => item.id === change.employeeId);
+      const shift = String(change.shift || "").trim();
+      if (!employee || !shift || resolveShiftForDate(employee, date) === shift) return;
+      Object.assign(employee, scheduleShiftChange(employee, shift, date));
+      employee.updatedAt = now();
+      changed += 1;
+    });
+    if (changed) saveState();
+    return changed;
+  }
+
   function getFixedDayChangeInfo(employee) {
     if (!employee) return null;
     const today = todayISO();
@@ -4030,7 +4108,8 @@
         employee.vtDaily === "" || employee.vtDaily === undefined
           ? ImportUtils.repairVtDailyValue(existing?.vtDaily || 0)
           : ImportUtils.repairVtDailyValue(ImportUtils.parseVtDaily(employee.vtDaily)),
-      defaultShift: String(employee.defaultShift ?? existing?.defaultShift ?? "").trim(),
+      // Horário com histórico: a troca vale de hoje em diante, nunca para trás.
+      ...scheduleShiftChange(existing, employee.defaultShift ?? existing?.defaultShift),
       sundayOffWeeks: String(employee.sundayOffWeeks ?? existing?.sundayOffWeeks ?? "").trim(),
       sundayOffWeeksHistory: normalizeSundayOffHistory(existing),
       doubleSundayOff: String(employee.doubleSundayOff ?? existing?.doubleSundayOff ?? "false"),
@@ -6672,6 +6751,10 @@
     addDays,
     getNextMonthFirstDay,
     resolveFixedDayForDate,
+    resolveShiftForDate,
+    getPendingShiftChange,
+    getShiftsForMonth,
+    applyShiftChanges,
     getFixedDayChangeInfo,
     formatDateBR,
     diffDays,
