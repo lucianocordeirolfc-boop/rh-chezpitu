@@ -8,9 +8,9 @@
 ## Identificação
 
 - **Projeto:** RH Chez Pitu — Sistema de Gestão de Pessoal (SPA web)
-- **Versão atual:** `20261228.01` (exibida como `v2026.12.28.01`) — fonte: `js/version.js`
+- **Versão atual:** `20261229.01` (exibida como `v2026.12.29.01`) — fonte: `js/version.js`
 - **Branch atual:** `main` — sincronizado com `origin/main`
-- **Último commit de código:** `8ebac54` — feat(cadastro): Alterar horários em lote (+ carimbo) — `20261228.01` publicada e aprovada pelo usuário em 2026-12-28. Antes: `140e49a` — feat(escala): código HO (Home Office)
+- **Último commit de código:** `6b8506a` — feat(cadastro): CPF repetido só com nova admissão (+ carimbo) — `20261229.01` publicada em 2026-12-29, aguardando aprovação. Antes: `8ebac54` — feat(cadastro): Alterar horários em lote (+ carimbo) — `20261228.01` publicada e aprovada pelo usuário em 2026-12-28. Antes: `140e49a` — feat(escala): código HO (Home Office)
   (+ carimbo) — `20261218.01` publicada e aprovada pelo usuário em 2026-12-18. Antes: `9064193` — feat(escala): contador "Folgas: X de 9"
   na linha do funcionário (+ carimbo) — **`20261201.03` em produção, aprovada pelo
   usuário em 2026-12-01**. Antes: `058b0d2` — feat(contador): folga trabalhada (FT)
@@ -39,6 +39,10 @@
   datas de compensação da Raquel (perdidas em 07/08), se o usuário as obtiver.
   Anteriores `.05`–`.07` aprovadas em 2026-11-29. Pendente: decidir
   compensações da Cinthia (Pengold) em dias de férias (01/07 e 03/07). Pendente do usuário: configurar Jéssica (Folga fixa Sábado + 2ª folga fixa Domingo) no Cadastro.
+
+## ▶ 2026-12-29 (2) — `20261229.01` em produção — aguardando aprovação: CPF repetido
+
+- CPF já cadastrado exige nova admissão confirmada (`newAdmission`), registro novo. Teste `verify-cpf-repetido.mjs` (26). Dayanna (Pengold) unificada na base, com autorização. Pendente do usuário: 4º domingo extra dela após 04/01 e vínculos de 04/06 e 26/07/2026. Ver PROJECT_HISTORY 2026-12-29.
 
 ## ▶ 2026-12-28 (1) — `20261228.01` em produção — **aprovada pelo usuário em 2026-12-28**: Alterar horários
 

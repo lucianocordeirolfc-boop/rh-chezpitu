@@ -26,7 +26,9 @@ necessário que confirme ser uma nova admissão."
 - **Testes:** novo `verify-cpf-repetido.mjs` (26), no `run-validate`;
   `verify-cargo-lista-suspensa` com o AppData simulado completado. `npm test`
   47/47; 61 suítes de validação aprovadas. Nenhum dado de produção alterado.
-- **Publicação:** pendente de autorização.
+- **Publicação:** autorizada ("sim"). Versão **`20261229.01`**, commit `6b8506a`
+  (+ carimbo), Firebase Hosting, push em `origin/main`. Aguardando aprovação do
+  usuário.
 
 ## 2026-12-29 (1) — Dado corrigido com autorização: Dayanna duplicada (Pengold)
 

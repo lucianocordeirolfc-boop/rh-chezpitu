@@ -9,14 +9,16 @@ Cursor: OK
 
 ## Status Geral
 
-**Versão:** 20261228.01 (Cadastro — Alterar horários em lote, sem efeito no passado; .01 de 18/12: Escala — código HO, Home Office: dia trabalhado sem VT; .01 de 07/12: Quadro de Vagas — salário da função no formulário, cartão e PDF da vaga; .03 de 06/12: Escala/Feriados — aviso de compensação antes do feriado, só aviso; .02: Contador — seletor de mês mostra "Novembro 13"/"Dezembro 13" inteiros; .01: Contador — Líquidos: 13º salário, Novembro 13 e Dezembro 13; .04 de 04/12: Impressão — nome da empresa maior nos Líquidos e na Relação de VT; .03: Vale-transporte — Imprimir relação + Líquidos centralizados na A4; .02: Contador — Líquidos: colunas mais próximas; .01: Contador — Líquidos dos Contracheques; .09 de 01/12: Quadro de Vagas — tipo Fixo/Temporário no cartão; .08: Escala impressa — nome maior e folha mais alta; .07: Quadro de Vagas — fases do processo seletivo; .06: Escala impressa — nome completo + "Folgas: X de 9"; .05: Escala — linha das datas sempre visível; .04: Escala — "Automático" não volta na sincronização; .03: Escala — contador "Folgas: X de 9" na linha; .02: Contador — folga trabalhada FT; .01: Escala — Termo Aditivo CCT 2026/2027)
-**Data:** 2026-12-28
-**Status:** ✅ Publicado em Produção (Firebase Hosting) — **aprovado pelo usuário** em 2026-12-28 (`20261228.01`).
+**Versão:** 20261229.01 (Cadastro — CPF repetido só com nova admissão confirmada; .01 de 28/12: Cadastro — Alterar horários em lote, sem efeito no passado; .01 de 18/12: Escala — código HO, Home Office: dia trabalhado sem VT; .01 de 07/12: Quadro de Vagas — salário da função no formulário, cartão e PDF da vaga; .03 de 06/12: Escala/Feriados — aviso de compensação antes do feriado, só aviso; .02: Contador — seletor de mês mostra "Novembro 13"/"Dezembro 13" inteiros; .01: Contador — Líquidos: 13º salário, Novembro 13 e Dezembro 13; .04 de 04/12: Impressão — nome da empresa maior nos Líquidos e na Relação de VT; .03: Vale-transporte — Imprimir relação + Líquidos centralizados na A4; .02: Contador — Líquidos: colunas mais próximas; .01: Contador — Líquidos dos Contracheques; .09 de 01/12: Quadro de Vagas — tipo Fixo/Temporário no cartão; .08: Escala impressa — nome maior e folha mais alta; .07: Quadro de Vagas — fases do processo seletivo; .06: Escala impressa — nome completo + "Folgas: X de 9"; .05: Escala — linha das datas sempre visível; .04: Escala — "Automático" não volta na sincronização; .03: Escala — contador "Folgas: X de 9" na linha; .02: Contador — folga trabalhada FT; .01: Escala — Termo Aditivo CCT 2026/2027)
+**Data:** 2026-12-29
+**Status:** ✅ Publicado em Produção (Firebase Hosting) — `20261229.01` aguardando aprovação do usuário; anterior: **aprovado pelo usuário** em 2026-12-28 (`20261228.01`).
 
 ## Último Deploy
 
-Data: 28/12/2026
-Versão: 20261228.01 (Firebase Hosting — chez-pitu-rh), commit `8ebac54` (+ carimbo),
+Data: 29/12/2026
+Versão: 20261229.01 (Firebase Hosting — chez-pitu-rh), commit `6b8506a` (+ carimbo),
+push em `origin/main`. Cadastro: CPF repetido só com nova admissão confirmada.
+Anterior: 20261228.01 (Firebase Hosting — chez-pitu-rh), commit `8ebac54` (+ carimbo),
 push em `origin/main`. Cadastro: Alterar horários em lote, sem efeito no passado.
 Anterior: 20261218.01 (Firebase Hosting — chez-pitu-rh), commit `140e49a` (+ carimbo),
 push em `origin/main`. Escala: código HO (Home Office).
