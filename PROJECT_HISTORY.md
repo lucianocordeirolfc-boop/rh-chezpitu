@@ -7,6 +7,14 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-12-29 (3) — Aprovação da versão 20261229.01
+
+Usuário aprovou ("tudo certo e resolvido") a `20261229.01` (CPF repetido) e a
+correção da Dayanna (Pengold). Folgas de janeiro/2027 dela conferidas: 9 (domingo
+03, segundas e quartas); o 4º domingo extra não continua após 04/01. Vínculos de
+04/06 e 26/07/2026 (antes da admissão): já ocultos na tela, base sem alteração.
+Só documentação; sem deploy.
+
 ## 2026-12-29 (2) — Cadastro: CPF repetido só com nova admissão confirmada
 
 Pedido: "crie a melhoria de cpf repetido, avisar que já possui cadastro, mesmo

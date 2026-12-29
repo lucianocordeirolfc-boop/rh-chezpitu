@@ -1,3 +1,5 @@
+2026-12-29 (2) - Aprovacao: 20261229.01 aprovada pelo usuario ("tudo certo e resolvido")
+
 2026-12-29 - Cadastro: CPF repetido so com nova admissao confirmada (20261229.01)
 - [NOVO] Avisa que o CPF ja possui cadastro (ativo ou inativo, nas duas empresas) e exige confirmar nova admissao
 - [CORRECAO] Cadastro novo com CPF existente nao sobrescreve mais o registro antigo
