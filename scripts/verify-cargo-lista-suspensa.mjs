@@ -78,6 +78,8 @@ const html = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
     todayISO: () => "2026-11-04",
     resolveShiftForDate: (e) => e.defaultShift || "",
     getPendingShiftChange: () => null,
+    formatCpf: (v) => String(v || ""),
+    findEmployeesByCpf: () => [],
     formatDateBR: (v) => v || "",
     formatVtInput: (v) => String(v ?? ""),
     formatVtCurrency: (v) => String(v ?? ""),

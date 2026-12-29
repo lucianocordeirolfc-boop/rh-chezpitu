@@ -7,6 +7,46 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-12-29 (2) — Cadastro: CPF repetido só com nova admissão confirmada
+
+Pedido: "crie a melhoria de cpf repetido, avisar que já possui cadastro, mesmo
+que inativo. Pode permitir um cadastro de cpf já existente, porém será
+necessário que confirme ser uma nova admissão."
+
+- **Causa:** cadastro novo com CPF já existente na mesma empresa sobrescrevia em
+  silêncio o registro antigo (inclusive inativo); na outra empresa, era
+  recusado; editar para um CPF repetido na mesma empresa passava sem aviso.
+- **js/data.js:** `upsertEmployee` recusa CPF repetido sem `newAdmission`; com a
+  confirmação cria registro novo e grava quem/quando/`previousIds`; Auditoria
+  "nova_admissao"; `findEmployeesByCpf`, `findUnconfirmedDuplicateCpfs`;
+  `findEmployeeByCpf` prefere o ativo e a admissão mais recente.
+- **js/funcionarios.js:** aviso ao digitar o CPF, diálogo de confirmação e aviso
+  na tela para 2+ ativos com o mesmo CPF sem confirmação (sincronização).
+- **css/style.css, js/manual.js, MANUAL_USUARIO.md, PROJECT_RULES.md, CHANGELOG.md.**
+- **Testes:** novo `verify-cpf-repetido.mjs` (26), no `run-validate`;
+  `verify-cargo-lista-suspensa` com o AppData simulado completado. `npm test`
+  47/47; 61 suítes de validação aprovadas. Nenhum dado de produção alterado.
+- **Publicação:** pendente de autorização.
+
+## 2026-12-29 (1) — Dado corrigido com autorização: Dayanna duplicada (Pengold)
+
+Pedido: "em cadastro de funcionários, na pengold aparece o nome de Dayanna
+duplicado". Autorizado pelo usuário ("aplique as recomendações sugeridas").
+
+- **Causa provável:** cadastrada em 24/08 (`func-mt7i63kl-ei20m`) e de novo em
+  31/08 (`func-mthjx429-o01er`), mesmo CPF e mesmo login; o computador não
+  teria recebido o 1º cadastro e a sincronização (união por id) manteve os dois.
+- **Mantido:** `func-mthjx429-o01er` (folha, VT, feriados compensados).
+  Recebeu do outro: Contador de dezembro (HE 01:53, 2 domingos, 1 FT), FT de
+  25/12 na Escala e 2ª folga quarta-feira a partir de 04/01/2027 (até lá, sexta
+  + 4º domingo).
+- **Inativado (não excluído):** `func-mt7i63kl-ei20m`, com data 24/08/2026; FT
+  de 25/12 limpa nele para não contar em dobro. Demais dados dele intactos.
+- **Conferência:** backup completo antes; comparação da base antes/depois: 14
+  campos, todos previstos. Sem mudança de código e sem deploy.
+- **Pendente (decisão do usuário):** alerta de CPF repetido no Cadastro;
+  vínculos pendentes de 04/06 e 26/07/2026, anteriores à admissão (24/08).
+
 ## 2026-12-28 (2) — Aprovação da versão 20261228.01
 
 Usuário aprovou ("tudo certo aprovado") a `20261228.01` (Cadastro: Alterar

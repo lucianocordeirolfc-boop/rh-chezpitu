@@ -1,3 +1,10 @@
+2026-12-29 - Cadastro: CPF repetido so com nova admissao confirmada (nao publicado)
+- [NOVO] Avisa que o CPF ja possui cadastro (ativo ou inativo, nas duas empresas) e exige confirmar nova admissao
+- [CORRECAO] Cadastro novo com CPF existente nao sobrescreve mais o registro antigo
+- [NOVO] Aviso no Cadastro quando ha dois ativos com o mesmo CPF sem confirmacao
+- [DADO] Dayanna (Pengold), com autorizacao: cadastro duplicado unificado; o repetido ficou inativo
+- [TESTE] verify-cpf-repetido.mjs (26)
+
 2026-12-28 (2) - Aprovacao: 20261228.01 aprovada pelo usuario ("tudo certo aprovado")
 
 2026-12-28 - Cadastro: Alterar horarios em lote (20261228.01)

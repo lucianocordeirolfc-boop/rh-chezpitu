@@ -275,6 +275,24 @@ Cada funcionário deve ter:
 
 employeeId é o vínculo principal do sistema.
 
+### CPF que já possui cadastro — desde 2026-12-29
+
+1. CPF já cadastrado (ativo ou **inativo**, nas duas empresas) gera aviso e só
+   é gravado com a **nova admissão confirmada** pelo usuário. Vale para cadastro
+   novo e para edição que troque o CPF.
+2. Nova admissão cria **registro novo** (outro `employeeId`). O cadastro antigo
+   nunca é sobrescrito nem reativado por esse caminho. Fica gravado
+   `newAdmission` (quem, quando, `previousIds`) e, na Auditoria, "Cadastrou
+   nova admissão (CPF já existente)".
+3. A trava está na camada de dados (`upsertEmployee`, opção `newAdmission`).
+4. A sincronização une por id e pode trazer CPF repetido de outro computador:
+   o Cadastro **avisa** (`findUnconfirmedDuplicateCpfs`: 2+ ativos sem
+   confirmação), sem alterar nada.
+5. Importação CSV/JSON segue atualizando o cadastro do CPF; havendo mais de um,
+   o ativo e, entre iguais, o de admissão mais recente.
+
+Cobertura: `scripts/verify-cpf-repetido.mjs`.
+
 ### Cargo em lista suspensa
 
 > Desde 2026-11-22, com a empresa já tendo funções em **Cargos e Salários**, a

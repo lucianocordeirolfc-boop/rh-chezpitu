@@ -657,6 +657,80 @@
     });
   }
 
+  /** Outros cadastros com o CPF; vazio quando a edição não troca o CPF. */
+  function cpfMatchesToConfirm(cpf, employeeId) {
+    const id = String(employeeId || "");
+    const current = id
+      ? AppData.getCompanyData(AppData.getActiveCompany()).employees.find((item) => item.id === id)
+      : null;
+    if (current && AppData.formatCpf(current.cpf || "") === AppData.formatCpf(cpf || "")) return [];
+    return AppData.findEmployeesByCpf(cpf, id);
+  }
+
+  function cpfMatchLabel({ company, employee }) {
+    const active = AppData.isEmployeeActive(employee);
+    const details = [
+      company,
+      active ? "Ativo" : "Inativo",
+      employee.admissionDate && `admissão ${AppData.formatDateBR(employee.admissionDate)}`,
+      !active && employee.deactivatedAt && `desligamento ${AppData.formatDateBR(employee.deactivatedAt)}`
+    ].filter(Boolean);
+    return `${employee.name} (${details.join(", ")})`;
+  }
+
+  /** Avisa que o CPF já tem cadastro. Resolve true só com a nova admissão confirmada. */
+  function askNewAdmission(payload, matches) {
+    return new Promise((resolve) => {
+      document.getElementById("newAdmissionDialog")?.closest(".modal-backdrop")?.remove();
+      const hasActive = matches.some(({ employee }) => AppData.isEmployeeActive(employee));
+      const backdrop = document.createElement("div");
+      backdrop.className = "modal-backdrop";
+      backdrop.innerHTML = `
+        <div class="modal-center">
+          <div id="newAdmissionDialog" class="co-holiday-picker" role="dialog" aria-modal="true" aria-labelledby="newAdmissionTitle">
+            <p id="newAdmissionTitle" class="co-picker-title">CPF já possui cadastro</p>
+            <p class="co-picker-hint">O CPF <strong>${esc(AppData.formatCpf(payload.cpf))}</strong> já está em:</p>
+            <ul class="new-admission-list">${matches.map((match) => `<li>${esc(cpfMatchLabel(match))}</li>`).join("")}</ul>
+            ${hasActive ? `<p class="new-admission-warn"><strong>Atenção: há cadastro ativo.</strong> Se for a mesma admissão, cancele e use o cadastro que já existe.</p>` : ""}
+            <p class="co-picker-hint">A nova admissão cria um cadastro separado. O anterior e seu histórico não mudam.</p>
+            <label class="new-admission-check">
+              <input id="newAdmissionCheck" type="checkbox">
+              <span>Confirmo que é uma nova admissão${payload.admissionDate ? `, em ${esc(AppData.formatDateBR(payload.admissionDate))}` : ""}.</span>
+            </label>
+            <div class="co-picker-actions">
+              <button id="newAdmissionCancel" class="secondary btn-sm" type="button">Cancelar</button>
+              <button id="newAdmissionConfirm" class="primary btn-sm" type="button" disabled>Salvar nova admissão</button>
+            </div>
+          </div>
+        </div>`;
+      document.body.appendChild(backdrop);
+      const check = backdrop.querySelector("#newAdmissionCheck");
+      const confirmBtn = backdrop.querySelector("#newAdmissionConfirm");
+      const finish = (value) => {
+        backdrop.remove();
+        resolve(value);
+      };
+      check.addEventListener("change", () => { confirmBtn.disabled = !check.checked; });
+      backdrop.querySelector("#newAdmissionCancel").addEventListener("click", () => finish(false));
+      confirmBtn.addEventListener("click", () => finish(true));
+      check.focus();
+    });
+  }
+
+  /** Aviso na lista: CPF com 2+ cadastros ativos sem nova admissão confirmada. */
+  function renderDuplicateCpfAlert(company) {
+    const groups = AppData.findUnconfirmedDuplicateCpfs?.(company) || [];
+    if (!groups.length) return "";
+    return `
+      <article class="card card-compact duplicate-comp-alert" data-duplicate-cpf-alert>
+        <strong>⚠ CPF com mais de um cadastro ativo: ${groups.length} caso(s)</strong>
+        <ul>${groups
+          .map((rows) => `<li>CPF ${esc(AppData.formatCpf(rows[0].employee.cpf))}: ${esc(rows.map(cpfMatchLabel).join("; "))}</li>`)
+          .join("")}</ul>
+        <p class="help-text">Confira os lançamentos dos dois cadastros antes de inativar o que estiver repetido.</p>
+      </article>`;
+  }
+
   function closeEmployeePopup() {
     document.getElementById("employeePopup")?.remove();
   }
@@ -669,6 +743,7 @@
         <label>CPF<input name="cpf" required placeholder="000.000.000-00" autocomplete="off"></label>
         <label>CTPS<input name="ctps" required autocomplete="off"></label>
       </div>
+      <p id="cpfExistingHint" class="help-text cpf-existing-hint" role="status" hidden></p>
       <div class="func-form-row cols-3">
         <label>Cargo
           <select id="roleSelect" name="role" required>
@@ -1022,6 +1097,16 @@
       });
     }
 
+    const cpfField = form.elements.cpf;
+    const cpfHint = form.querySelector("#cpfExistingHint");
+    cpfField?.addEventListener("change", () => {
+      const matches = cpfMatchesToConfirm(cpfField.value, form.elements.id?.value);
+      cpfHint.hidden = !matches.length;
+      cpfHint.textContent = matches.length
+        ? `Este CPF já possui cadastro: ${matches.map(cpfMatchLabel).join("; ")}. Ao salvar, será preciso confirmar que é uma nova admissão.`
+        : "";
+    });
+
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
       const formData = new FormData(form);
@@ -1083,6 +1168,10 @@
       payload.source = existing?.source === "imported" ? "imported" : "manual";
       payload.vtDaily = AppData.parseVtDaily(payload.vtDaily);
 
+      // CPF que já tem cadastro (ativo ou inativo): só segue como nova admissão confirmada.
+      const cpfMatches = cpfMatchesToConfirm(payload.cpf, payload.id);
+      if (cpfMatches.length && !(await askNewAdmission(payload, cpfMatches))) return;
+
       // Fase 3A — Confirmação obrigatória ao inativar funcionário.
       // Desde 22/08/2026 a confirmação exige a data de desligamento: sem data
       // informada não há inativação (o campo alimenta deactivatedAt, usado pela
@@ -1096,7 +1185,7 @@
       }
 
       try {
-        const saved = AppData.upsertEmployee(payload, targetCompany);
+        const saved = AppData.upsertEmployee(payload, targetCompany, { newAdmission: cpfMatches.length > 0 });
         applyPendingSuccession();
         // Cadastro vindo de uma admissão concluída (Quadro de Vagas): avisa a origem.
         if (typeof options.onSaved === "function" && saved?.id) {
@@ -2347,6 +2436,7 @@
           `)}
         </article>
 
+        ${renderDuplicateCpfAlert(AppData.getActiveCompany())}
         <article class="card func-table-card">
           <div class="card-header card-header-compact func-table-card-header">
             <div>

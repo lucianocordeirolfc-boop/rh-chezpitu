@@ -163,6 +163,7 @@
   const AUDIT_LOG_LIMIT = 3000;
   const AUDIT_ACTION_LABELS = {
     cadastro: "Cadastrou",
+    nova_admissao: "Cadastrou nova admissão (CPF já existente)",
     inativacao: "Inativou",
     reativacao: "Reativou",
     exclusao: "Excluiu",
@@ -4043,8 +4044,51 @@
   function findEmployeeByCpf(cpf, company) {
     const digits = normalizeCpfDigits(cpf);
     if (!digits) return null;
-    const data = getCompanyData(company);
-    return data.employees.find((employee) => normalizeCpfDigits(employee.cpf) === digits) || null;
+    // Nova admissão confirmada pode deixar mais de um cadastro com o mesmo CPF:
+    // vale o ativo; entre iguais, o de admissão mais recente.
+    return (
+      getCompanyData(company)
+        .employees.filter((employee) => normalizeCpfDigits(employee.cpf) === digits)
+        .sort(
+          (a, b) =>
+            Number(isEmployeeActive(b)) - Number(isEmployeeActive(a)) ||
+            String(b.admissionDate || "").localeCompare(String(a.admissionDate || ""))
+        )[0] || null
+    );
+  }
+
+  /** Cadastros (ativos e inativos, das duas empresas) com o CPF, menos `excludeId`. */
+  function findEmployeesByCpf(cpf, excludeId = "") {
+    const digits = normalizeCpfDigits(cpf);
+    if (!digits) return [];
+    return COMPANIES.flatMap((company) =>
+      (getCompanyData(company).employees || [])
+        .filter((employee) => employee.id !== excludeId && normalizeCpfDigits(employee.cpf) === digits)
+        .map((employee) => ({ company, employee }))
+    );
+  }
+
+  /**
+   * CPFs com 2+ cadastros ATIVOS sem nova admissão confirmada, envolvendo a
+   * empresa. A sincronização une por id e pode trazer o mesmo CPF cadastrado em
+   * outro computador; aqui só se avisa, nada é alterado.
+   */
+  function findUnconfirmedDuplicateCpfs(company) {
+    const groups = new Map();
+    COMPANIES.forEach((co) => {
+      (getCompanyData(co).employees || []).filter(isEmployeeActive).forEach((employee) => {
+        const digits = normalizeCpfDigits(employee.cpf);
+        if (!digits) return;
+        if (!groups.has(digits)) groups.set(digits, []);
+        groups.get(digits).push({ company: co, employee });
+      });
+    });
+    const confirms = (a, b) => (a.employee.newAdmission?.previousIds || []).includes(b.employee.id);
+    return [...groups.values()].filter(
+      (rows) =>
+        rows.some((row) => row.company === company) &&
+        rows.some((a, i) => rows.slice(i + 1).some((b) => !confirms(a, b) && !confirms(b, a)))
+    );
   }
 
   function findEmployeeCompanyByCpf(cpf, excludeCompany = "") {
@@ -4080,16 +4124,27 @@
     const hasFixedDay2 = Object.prototype.hasOwnProperty.call(employee, "fixedDay2");
     const cpfFormatted = formatCpf(employee.cpf || "");
     const cpfDigits = normalizeCpfDigits(cpfFormatted);
-    const existingById = employee.id ? data.employees.find((item) => item.id === employee.id) : null;
-    const existingByCpf = cpfDigits ? findEmployeeByCpf(cpfDigits, resolved) : null;
-    const existing = existingById || existingByCpf;
+    const existing = employee.id ? data.employees.find((item) => item.id === employee.id) || null : null;
 
-    if (cpfDigits && !options.allowCrossCompany) {
-      const otherCompany = findEmployeeCompanyByCpf(cpfDigits, resolved);
-      if (otherCompany && (!existing || existing.id !== otherCompany.employee.id)) {
-        throw new Error(`CPF já cadastrado em ${otherCompany.company}.`);
-      }
+    // CPF que já tem cadastro (ativo ou inativo, nas duas empresas): só grava
+    // com nova admissão confirmada, sempre em registro NOVO — o antigo nunca é
+    // sobrescrito. Editar sem trocar o CPF não pede nada.
+    const cpfInformed = cpfDigits && (!existing || normalizeCpfDigits(existing.cpf) !== cpfDigits);
+    const sameCpf = cpfInformed ? findEmployeesByCpf(cpfDigits, existing?.id) : [];
+    if (sameCpf.length && !options.newAdmission && !options.allowCrossCompany) {
+      const { company: cpfCompany, employee: holder } = sameCpf[0];
+      throw new Error(
+        `CPF já cadastrado em ${cpfCompany}: ${holder.name} (${holder.status || "Ativo"}). Confirme que é uma nova admissão para cadastrar.`
+      );
     }
+    const newAdmission =
+      sameCpf.length && options.newAdmission
+        ? {
+            confirmedAt: now(),
+            confirmedBy: currentUserEmail(),
+            previousIds: sameCpf.map((row) => row.employee.id)
+          }
+        : existing?.newAdmission;
 
     const source = employee.source || existing?.source || "manual";
     const normalized = {
@@ -4132,6 +4187,9 @@
       fixedDay2: hasFixedDay2 ? String(employee.fixedDay2 || "").trim() : String(existing?.fixedDay2 || "").trim(),
       fixedDay2History: normalizeFixedDayHistory(fixedDay2View(existing))
     };
+
+    // Nova admissão com CPF já existente: quem confirmou, quando e os cadastros anteriores.
+    if (newAdmission) normalized.newAdmission = newAdmission;
 
     // Posto com cobertura obrigatória (histórico, só para frente).
     const coverageHistory = Object.prototype.hasOwnProperty.call(employee, "coverageCode")
@@ -4205,7 +4263,7 @@
       const nextStatus = String(normalized.status || "").trim().toLowerCase();
       const auditInfo = { employeeId: normalized.id, employeeName: normalized.name, company: resolved };
       if (!existing) {
-        recordAudit("cadastro", auditInfo);
+        recordAudit(newAdmission ? "nova_admissao" : "cadastro", auditInfo);
       } else if (prevStatus !== nextStatus) {
         recordAudit(nextStatus === "inativo" ? "inativacao" : "reativacao", auditInfo);
       }
@@ -6444,7 +6502,7 @@
         cpfSeenInBatch.add(batchKey);
 
         const otherCompany = findEmployeeCompanyByCpf(cpfDigits, company);
-        if (otherCompany) {
+        if (otherCompany && !findEmployeeByCpf(cpfDigits, company)) {
           result.skipped += 1;
           result.messages.push(
             `Linha ${index + 1}: CPF ${formatCpf(cpfDigits)} já pertence a ${otherCompany.company}.`
@@ -6773,6 +6831,8 @@
     resolveCompanyForEmployeeWrite,
     exportCurrentDataJSON,
     findEmployeeByCpf,
+    findEmployeesByCpf,
+    findUnconfirmedDuplicateCpfs,
     findEmployeeByName,
     formatCpf,
     getEmployeeCounts,

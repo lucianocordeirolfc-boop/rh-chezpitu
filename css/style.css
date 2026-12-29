@@ -4410,3 +4410,28 @@ body {
   margin: 8px 0 0 18px;
   font-size: 0.85rem;
 }
+/* Cadastro — CPF que já possui cadastro (2026-12-29) */
+.cpf-existing-hint,
+.new-admission-warn {
+  margin: 6px 0;
+  padding: 8px 10px;
+  border-left: 4px solid #b45309;
+  background: #fff7ed;
+  color: #7c2d12;
+}
+.new-admission-list {
+  margin: 8px 0 8px 18px;
+  font-size: 0.9rem;
+}
+.new-admission-check {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0;
+  font-weight: 600;
+}
+.new-admission-check input {
+  width: auto;
+  flex: none;
+}
