@@ -40,6 +40,10 @@
   Anteriores `.05`–`.07` aprovadas em 2026-11-29. Pendente: decidir
   compensações da Cinthia (Pengold) em dias de férias (01/07 e 03/07). Pendente do usuário: configurar Jéssica (Folga fixa Sábado + 2ª folga fixa Domingo) no Cadastro.
 
+## ▶ 2026-12-30 (5) — PENDENTE de autorização (sem commit/deploy): Domingos alternados não perde folga
+
+- `losesFolgaToSunday` ignora quem tem o regime vigente no domingo. Só Rosana e Nayra mudam. Ver PROJECT_HISTORY 2026-12-30 (5).
+
 ## ▶ 2026-12-30 (3) — `20261230.02` em produção — **aprovada pelo usuário em 2026-12-30**: semana de domingo a sábado
 
 - Corrige a `20261230.01`: domingo de folga tira a primeira folga depois dele; 5x2 semanal dom→sáb. Commit `abda40b` (+ carimbo), deploy e push. Usuário ajusta à mão janeiro (dias seguidos e folgas abaixo de 9). Ver PROJECT_HISTORY 2026-12-30 (3).

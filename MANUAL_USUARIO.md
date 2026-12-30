@@ -177,7 +177,8 @@ impressão do navegador.
 - **Domingo de folga tira uma folga da semana (desde 03/01/2027):** a
   semana vai de domingo a sábado. Com domingo de folga, a escala não lança a
   **primeira folga depois do domingo**, seja a fixa ou a 2ª. Ex.: folga no
-  domingo 03/01 e folgas na quarta e na quinta → sai a quarta 06/01. Quem só tem uma folga na semana além do domingo não perde nada.
+  domingo 03/01 e folgas na quarta e na quinta → sai a quarta 06/01. Não perde nada quem só tem uma folga na semana
+  além do domingo, nem quem tem **Domingos alternados** marcado no cadastro.
   Domingo lançado à mão na escala não tira folga sozinho: ajuste à mão.
 - A 2ª folga também pode ser escolhida no formulário de cada funcionário.
 - A Escala avisa (sem impedir salvar) quando mais de 2 do mesmo setor estão de

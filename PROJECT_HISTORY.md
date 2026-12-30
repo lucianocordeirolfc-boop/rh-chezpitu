@@ -7,6 +7,21 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-12-30 (5) — Domingos alternados: domingo de folga não tira folga
+
+Pedido: "a regra não deve ser aplicada quando tiver marcação de domingos
+intercalados, folgas aos domingos."
+
+- **js/data.js:** `losesFolgaToSunday` não se aplica com "Domingos alternados"
+  vigente no domingo; ficam as 2 folgas + o domingo (3 na semana).
+- **js/scale-5x2.js:** a sugestão da 2ª folga considera o mesmo.
+- **Efeito (cópia da base, só leitura):** só Rosana (Chez Pitu) e Nayra
+  (Pengold) mudam, de 04/01/2027 em diante. Rosana em janeiro: 7 → 9 folgas e sem
+  aviso de dias seguidos.
+- **Testes:** 3 suítes ajustadas; `npm test` 47/47; 62/62 suítes. Nenhum dado de
+  produção alterado.
+- **Publicação:** aguardando autorização do usuário.
+
 ## 2026-12-30 (4) — Aprovação da versão 20261230.02
 
 Usuário aprovou ("tudo certo") a `20261230.02` (semana de domingo a sábado; o

@@ -100,7 +100,7 @@
        a partir de 21/12/2026 — meses passados não mudam.</p>
     <p><strong>Domingo de folga tira uma folga da semana (desde 03/01/2027):</strong> a semana vai de domingo a sábado. Com domingo de folga,
        a escala não lança a <strong>primeira folga depois do domingo</strong>, seja a fixa ou a 2ª. Ex.: folga no domingo 03/01 e folgas na quarta e na quinta → sai a quarta 06/01.
-       Quem só tem uma folga na semana além do domingo não perde nada. Vale para os domingos do cadastro; se você lançar um domingo de folga à mão na escala, retire a outra folga também à mão.</p>
+       Não perde nada quem só tem uma folga na semana além do domingo, nem quem tem <strong>Domingos alternados</strong> marcado no cadastro. Vale para os domingos do cadastro; se você lançar um domingo de folga à mão na escala, retire a outra folga também à mão.</p>
     <p><strong>2ª folga fixa (2 folgas toda semana):</strong> para quem folga sempre os mesmos 2 dias, independente da 5x2
        (ex.: sábado e domingo), escolha no Cadastro a <strong>Folga fixa</strong> e a <strong>2ª folga fixa</strong>. A escala lança as duas
        toda semana (domingo como DOM), a partir do dia em que salvar; com ela, a 2ª folga da 5x2 não se aplica e a sugestão 5x2 não mexe no funcionário.</p>

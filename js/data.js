@@ -455,7 +455,8 @@
   // semana (folga fixa + 2ª folga 5x2 ou 2ª folga fixa) sai a primeira depois do
   // domingo e fica a mais distante — assim o padrão do cadastro nunca passa de
   // 5 dias seguidos, e a exceção do 6º dia não se aplica mais. Quem só tem 1
-  // folga na semana além do domingo não perde nada (mínimo de 2). Vale a partir
+  // folga na semana além do domingo não perde nada (mínimo de 2), nem quem tem
+  // "Domingos alternados" marcado (pedido do usuário, 2026-12-30). Vale a partir
   // do domingo 03/01/2027 (dias de 04/01 em diante); antes disso continua a regra anterior.
   const SUNDAY_DROPS_NEAREST_START = "2027-01-04";
   const WEEK_ORDER = ["Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira", "Sexta-feira", "Sábado"];
@@ -478,13 +479,11 @@
     const sunday = addDaysISO(date, -(1 + Math.min(first, second)));
     const fixed2OnSunday = resolveFixedDay2ForDate(employee, sunday);
     if (resolveFixedDayForDate(employee, sunday) === "Domingo" || fixed2OnSunday === "Domingo") return false;
-    const nth = String(getNthSundayOfMonth(sunday));
-    if (sunday >= ALTERNATING_FIVE_SUNDAY_START && monthHasFiveSundays(sunday) && cadastroAlternatingForDate(employee, sunday)) {
-      return ALTERNATING_FIVE_SUNDAY_WEEKS.includes(nth);
-    }
+    // Domingos alternados marcado no cadastro: não perde folga (2026-12-30).
+    if (cadastroAlternatingForDate(employee, sunday)) return false;
     // Com 2ª folga fixa, os domingos adicionais da 5x2 não se aplicam.
     const weeks = fixed2OnSunday ? cadastroSundayWeeksForDate(employee, sunday) : sundayOffWeeksForDate(employee, sunday);
-    return weeks.includes(nth);
+    return weeks.includes(String(getNthSundayOfMonth(sunday)));
   }
 
   // ── Cobertura obrigatória do posto — REGRA 2026-11-29 ─────────────────────

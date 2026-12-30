@@ -64,9 +64,14 @@ assert(week(extra4, "2027-02-28") === "- - - FOLGA FOLGA - -", "Com 2ª folga fi
 
 // Regime alternado em mês de 5 domingos (jan/2027: 1º, 3º e 5º).
 const alt = emp("Quinta-feira", "Terça-feira", "2,4", { doubleSundayOff: "true" });
-assert(week(alt, "2027-01-17") === "DOM - - - FOLGA - -" && week(alt, "2027-01-10") === "- - FOLGA - FOLGA - -", "Alternado, 5 domingos: 17/01 tira a terça; 10/01 trabalhado mantém as 2");
+assert(week(alt, "2027-01-17") === "DOM - FOLGA - FOLGA - -" && week(alt, "2027-01-10") === "- - FOLGA - FOLGA - -", "Domingos alternados: 17/01 de folga não tira nenhuma das 2; 10/01 trabalhado, idem");
+assert(week({ ...alt, doubleSundayOff: "false", sundayOffWeeks: "3" }, "2027-01-17") === "DOM - - - FOLGA - -", "Mesmo funcionário sem o regime: 17/01 tira a terça");
+// Regime alternado ligado só depois: o domingo anterior ainda segue a regra.
+const liga = { ...alt, sundayOffWeeksHistory: [{ weeks: "2", from: "", alternating: false }, { weeks: "2,4", from: "2027-02-20", alternating: true }] };
+assert(code(liga, "2027-02-16") === "" && code(liga, "2027-03-02") === "FOLGA" && code(liga, "2027-02-28") === "DOM", "Marcar Domingos alternados vale da data em diante");
 // Virada do mês: domingo 31/01 (5º) tira folga de fevereiro.
-assert(code(alt, "2027-01-31") === "DOM" && code(alt, "2027-02-02") === "", "Domingo 31/01 tira a terça 02/02");
+const quinto = emp("Quinta-feira", "Terça-feira", "5");
+assert(code(quinto, "2027-01-31") === "DOM" && code(quinto, "2027-02-02") === "", "Domingo 31/01 tira a terça 02/02");
 
 // Não retroativo.
 const antes = emp("Quarta-feira", "Quinta-feira", "1");
@@ -98,11 +103,12 @@ for (const a of DAYS) for (const b of DAYS) if (a !== b) {
       for (let i = 0; i < 7; i += 1) {
         if (code(x, Scale5x2.addDays(start, i))) { rest += 1; run = 0; } else { run += 1; longest = Math.max(longest, run); }
       }
-      if (rest !== 2) badWeeks += 1;
+      const expected = cfg[1].doubleSundayOff && code(x, start) === "DOM" ? 3 : 2;
+      if (rest !== expected) badWeeks += 1;
     }
   }
 }
-assert(badWeeks === 0, `120 combinações × 52 semanas: sempre 2 folgas por semana (${badWeeks} fora)`);
+assert(badWeeks === 0, `120 combinações × 52 semanas: 2 folgas por semana, 3 só no regime alternado com domingo de folga (${badWeeks} fora)`);
 assert(longest <= 5, `Nunca mais de 5 dias seguidos pelo cadastro (maior: ${longest})`);
 
 // 5x2 semanal (fora do termo aditivo): semana dom→sáb nunca acusa quem segue o cadastro.

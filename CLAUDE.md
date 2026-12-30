@@ -122,7 +122,7 @@ Fora da vigência: 5x2 semanal e 5 dias seguidos. Só alerta. Fonte única:
 Semana DOMINGO→SÁBADO (também na 5x2 semanal). Com domingo de folga pelo
 cadastro, a primeira folga depois dele (fixa ou 2ª) não é lançada (ex.: domingo
 03/01 tira a quarta 06/01); sobram 2 na semana. Quem só tem 1 além do
-domingo não perde. Vale a partir de 04/01/2027, nunca retroativo. Fonte única:
+domingo, ou tem "Domingos alternados" marcado, não perde. Vale a partir de 04/01/2027, nunca retroativo. Fonte única:
 `losesFolgaToSunday` (js/data.js). Detalhamento: PROJECT_RULES.md → "Domingo de
 folga tira a folga mais próxima".
 

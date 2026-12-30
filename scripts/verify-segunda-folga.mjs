@@ -102,11 +102,11 @@ assert(emp.sundayOffWeeks === "4", "Campo 'Domingos de folga' do cadastro não �
 assert(code("2026-11-08") === "", "2º domingo de nov/2026 (passado) continua trabalhado");
 // Fev/2027 (4 domingos): par alternado do cadastro + adicional (2º e 4º).
 assert(code("2027-02-14") === "DOM", "2º domingo de fev/2027: DOM");
-assert(code("2027-02-15") === "" && code("2027-02-17") === "FOLGA", "2º domingo de folga (14/02): sai a segunda 15/02 e fica a quarta 17/02");
+assert(code("2027-02-15") === "FOLGA" && code("2027-02-17") === "FOLGA", "Domingos alternados: domingo de folga 14/02 não tira a segunda nem a quarta");
 // Jan/2027 tem 5 domingos: regime alternado folga 1º, 3º e 5º (regra 2026-11-29).
 assert(code("2027-01-03") === "DOM" && code("2027-01-17") === "DOM" && code("2027-01-31") === "DOM" && code("2027-01-10") === "" && code("2027-01-24") === "",
   "Jan/2027 (5 domingos) no regime alternado: DOM no 1º, 3º e 5º; 2º e 4º trabalhados");
-assert(code("2027-01-06") === "FOLGA", "Domingo de folga 03/01 tira a segunda; quarta 06/01 fica");
+assert(code("2027-01-06") === "FOLGA", "Quarta 06/01 fica");
 
 const rule = Scale5x2.validateMonth({ yearMonth: "2027-01", employees: [emp], getCode: (e, d) => AppData.getScaleCode(e, d, data) });
 assert(rule.violations.length === 0, `Jan/2027 cumpre a 5x2 só com o cadastro (${rule.violations.map((v) => v.message).join(" | ")})`);
@@ -137,7 +137,7 @@ assert(ruleDec.violations.length === 0, "Dez/2026 cumpre a 5x2 só com o cadastr
   assert(result.sectors.GOV.overLimitDays.every((day) => day === "Domingo"),
     `GOV: no máximo 2 por dia de seg a sáb (excesso só no domingo de mês com 5 domingos: ${result.sectors.GOV.overLimitDays.join(", ") || "nenhum"})`);
   assert(["g1", "g2", "g3", "g4"].every((id) => !["Sexta-feira", "Sábado"].includes(byId[id].secondDay)), "GOV: com vaga de seg a qui, nada em sexta/sábado");
-  assert(byId.g1.activeWeeks === 52, "Folga fixa na segunda: o domingo de folga tira a fixa, a 2ª folga vale todas as semanas (dom→sáb)");
+  assert(byId.g1.activeWeeks === 52, "Folga fixa na segunda: a 2ª folga vale todas as semanas");
 
   // Setor cheio: 6 pessoas com folga fixa ocupando seg–qui → sobra para sex/sáb, sem passar de 2.
   const bar = Scale5x2.suggestSecondFolgas({
@@ -216,8 +216,8 @@ assert(ruleDec.violations.length === 0, "Dez/2026 cumpre a 5x2 só com o cadastr
   assert(code("2026-12-28") === "FOLGA", "28/12: 2ª folga entra — sem ela seriam 6 dias seguidos (24–29/12)");
   assert(code("2027-01-03") === "DOM", "03/01/2027 segue domingo de folga");
   assert(code("2027-01-11") === "FOLGA", "11/01/2027 (semana do domingo trabalhado 10/01): segunda fica");
-  assert(code("2027-01-18") === "" && code("2027-01-20") === "FOLGA", "Domingo de folga 17/01: sai a segunda 18/01 e fica a quarta 20/01 (regra 2026-12-30)");
-  assert(code("2027-01-04") === "" && code("2027-01-10") === "", "04/01 sai (domingo de folga 03/01); 10/01 (2º domingo) trabalhado");
+  assert(code("2027-01-18") === "FOLGA" && code("2027-01-20") === "FOLGA", "Alternado: domingo de folga 17/01 não tira a segunda nem a quarta (regra 2026-12-30)");
+  assert(code("2027-01-04") === "FOLGA" && code("2027-01-10") === "", "04/01 fica (alternado); 10/01 (2º domingo) trabalhado");
   // Lançamento manual no dia vizinho muda a conta (folga em 26/12 quebra a sequência).
   d7.manualScale["ros|2026-12-26"] = "FOLGA";
   assert(code("2026-12-28") === "", "Com folga manual em 26/12 a sequência fica ≤ 5 → sem 2ª folga extra");

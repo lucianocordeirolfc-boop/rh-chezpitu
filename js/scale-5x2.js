@@ -364,7 +364,7 @@
 
   /** Folga (fixa ou 2ª) retirada na semana (dom→sáb) com domingo de folga: a primeira depois dele. */
   function droppedBySunday(row, week) {
-    if (!hasDom(row, week)) return "";
+    if (row.double || !hasDom(row, week)) return ""; // domingos alternados: não perde folga
     const first = SECOND_CANDIDATES.indexOf(row.fixedDay);
     const second = SECOND_CANDIDATES.indexOf(row.secondDay);
     if (first < 0 || second < 0 || row.secondDay === "Domingo") return "";

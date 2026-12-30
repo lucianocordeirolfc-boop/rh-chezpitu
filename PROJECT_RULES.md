@@ -720,6 +720,9 @@ da semana, sempre a mais próxima".
   6º dia (`secondFolgaNeededForSixthDay`), que deixava 3 folgas na semana.
   Ficando a folga mais distante, o padrão do cadastro não passa de 5 dias
   seguidos; lançamentos manuais ainda podem passar (o alerta aponta).
+- **Não se aplica a quem tem "Domingos alternados" marcado** (pedido do usuário,
+  2026-12-30; regime vigente no domingo): ficam as 2 folgas da semana + o
+  domingo, 3 na semana. A sugestão da 2ª folga considera o mesmo.
 - **Não perde nada:** quem só tem 1 folga na semana além do domingo (ficaria
   abaixo de 2) e quem já tem o domingo como uma das 2 (folga fixa, 2ª folga ou
   2ª folga fixa no domingo).
