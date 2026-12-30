@@ -149,7 +149,7 @@ impressão do navegador.
 ### Regra da escala 5x2 (EC 141/2026)
 - A partir da semana de **21/12/2026** (primeira semana completa depois de
   16/12/2026), cada funcionário precisa de **2 folgas por semana**
-  (segunda a domingo). Contam **F** (folga) e **D** (folga de domingo);
+  (domingo a sábado). Contam **F** (folga) e **D** (folga de domingo);
   **CO não conta** como folga semanal.
 - A escala **só é salva** se todos os funcionários da empresa cumprirem a regra.
   Se faltar folga para alguém, abre um aviso como: *Funcionário André Justo de
@@ -159,7 +159,7 @@ impressão do navegador.
   ("⚠ falta folga (5x2)") e a faixa acima da grade mostra o resumo.
 - Semana com férias, atestado, licença ou suspensão, e semana de admissão ou
   desligamento, não é cobrada.
-- A semana que atravessa dois meses é cobrada no mês em que termina (domingo).
+- A semana que atravessa dois meses é cobrada no mês em que termina (sábado).
 
 ### 2ª folga semanal (5x2)
 - No **Cadastro de Funcionários**, clique em **Sugerir 2ª folga (5x2)**. O
@@ -174,10 +174,10 @@ impressão do navegador.
 - Ajuste a 2ª folga de alguém se quiser e clique em **Aplicar ao cadastro**.
 - A escala passa a lançar a 2ª folga sozinha, a partir de 21/12/2026 (ou da
   próxima segunda-feira). **Meses passados não mudam.**
-- **Domingo de folga tira uma folga da semana (desde 04/01/2027):** na semana
-  (segunda a domingo) com domingo de folga, a escala não lança a folga **mais
-  próxima do domingo**, seja a fixa ou a 2ª. Ex.: folgas na segunda e na sexta →
-  sai a sexta. Quem só tem uma folga na semana além do domingo não perde nada.
+- **Domingo de folga tira uma folga da semana (desde 03/01/2027):** a
+  semana vai de domingo a sábado. Com domingo de folga, a escala não lança a
+  **primeira folga depois do domingo**, seja a fixa ou a 2ª. Ex.: folga no
+  domingo 03/01 e folgas na quarta e na quinta → sai a quarta 06/01. Quem só tem uma folga na semana além do domingo não perde nada.
   Domingo lançado à mão na escala não tira folga sozinho: ajuste à mão.
 - A 2ª folga também pode ser escolhida no formulário de cada funcionário.
 - A Escala avisa (sem impedir salvar) quando mais de 2 do mesmo setor estão de

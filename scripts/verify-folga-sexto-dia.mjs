@@ -166,14 +166,14 @@ const v5x2 = (yearMonth, employee, getCode) => Scale5x2.validateMonth({ yearMont
   // Rosana sem folga fixa vigente, domingos 1º+3º: 21–27/12 sem folga → 5x2 bloqueia (0 de 2) e alerta.
   const rosana = ativo("r", "Rosana Freitas", { doubleSundayOff: true, sundayOffWeeks: "1,3", fixedDay: "" });
   const getCode = fromCadastro(rosana);
-  const viol = v5x2("2037-12", rosana, getCode).filter((v) => v.weekStart === "2037-12-21");
+  const viol = v5x2("2038-01", rosana, getCode).filter((v) => v.weekStart === "2037-12-27");
   assert(viol.length === 1 && viol[0].restDays === 0 && viol[0].missing === 2, "Caso Rosana: sem folga fixa + domingo 27/12 trabalhado → 0 de 2 (bloqueia)");
   assert(alertsFor("2037-12", rosana, getCode).filter((a) => a.start === "2037-12-21").length === 1, "Caso Rosana: também gera alerta de 6º dia");
 }
 {
   // Rosana com folga fixa, domingos 1º+3º, sem 2ª folga 5x2 → falta 1 (bloqueia).
   const rosana = ativo("r", "Rosana Freitas", { doubleSundayOff: true, sundayOffWeeks: "1,3", fixedDay: "Segunda-feira" });
-  const viol = v5x2("2037-12", rosana, fromCadastro(rosana)).filter((v) => v.weekStart === "2037-12-21");
+  const viol = v5x2("2038-01", rosana, fromCadastro(rosana)).filter((v) => v.weekStart === "2037-12-27");
   assert(viol.length === 1 && viol[0].missing === 1, "Folga fixa sem 2ª folga 5x2, domingo trabalhado → falta 1 (bloqueia)");
 }
 {
@@ -197,8 +197,8 @@ const v5x2 = (yearMonth, employee, getCode) => Scale5x2.validateMonth({ yearMont
 // ── 7. Só alerta: não altera a validação que bloqueia ──────────────────────
 {
   const emp = ativo("s", "Sílvia");
-  const getCode = (e, d) => (["2038-01-04", "2038-01-05"].includes(d) || d >= "2038-01-16" || d <= "2038-01-03" ? "FOLGA" : "");
-  // 06/01 a 15/01 = 10 dias seguidos; semanas 04–10 (2 folgas) e 11–17 (16 e 17).
+  const getCode = (e, d) => (["2038-01-04"].includes(d) || d >= "2038-01-15" || d <= "2038-01-03" ? "FOLGA" : "");
+  // 05/01 a 14/01 = 10 dias seguidos; semanas dom→sáb 03–09 (03 e 04) e 10–16 (15 e 16).
   assert(v5x2("2038-01", emp, getCode).length === 0, "5x2 sozinha aceita 10 dias seguidos (lacuna corrigida pelo alerta)");
   const list = alertsFor("2038-01", emp, getCode);
   assert(list.length === 1 && list[0].length === 10, "Alerta mostra os 10 dias seguidos");

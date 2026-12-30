@@ -7,6 +7,27 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-12-30 (3) — Correção: semana de domingo a sábado (domingo tira a folga seguinte)
+
+Relato: "a regra não foi aplicada, Edna folga domingo dia 03 e as folgas do dia
+6 e 7 permanecem", idem Zilma e Cristiane. Autorizado: "pode alterar para semana
+de domingo a sábado".
+
+- **Causa:** a `20261230.01` contava a semana de segunda a domingo e tirava a
+  folga de ANTES do domingo; o usuário esperava a primeira DEPOIS.
+- **js/data.js:** `losesFolgaToSunday` com semana dom→sáb, dias de 04/01/2027 em
+  diante. Edna: sai 06/01; Cristiane (Chez Pitu): 05/01; Zilma: 11/01.
+- **js/scale-5x2.js:** 5x2 semanal (volta em abr/2027) avaliada de domingo a
+  sábado, no mês do sábado; sugestão da 2ª folga com a mesma semana. "1 FT por
+  semana" (cl. 7ª, pagamento) segue segunda a domingo.
+- **Efeito (cópia da base, só leitura):** nenhum dia até 03/01/2027 muda; avisos
+  de mínimo mensal jan–mar 36 → 40; dias seguidos em janeiro 3 → 11 (colisão com
+  lançamentos manuais); 5x2 de abr a jun só acusa Cristiane Maria (Pengold), sem
+  folga no cadastro.
+- **Testes:** 6 suítes de escala ajustadas à nova semana; `npm test` 47/47;
+  62/62 suítes. Nenhum dado de produção alterado.
+- **Publicação:** aguardando autorização do usuário.
+
 ## 2026-12-30 (2) — Aprovação da versão 20261230.01
 
 Usuário aprovou ("tudo certo") a `20261230.01` (domingo de folga tira a folga

@@ -3,16 +3,17 @@
  * semanal remunerado). Vigência da 1ª etapa: 16/12/2026.
  *
  * Regra aplicada pelo sistema (2026-11-17, pedido do usuário):
- *  - Semana de SEGUNDA a DOMINGO.
+ *  - Semana de DOMINGO a SÁBADO (desde 2026-12-30, pedido do usuário; antes,
+ *    segunda a domingo — nenhuma semana chegou a ser cobrada assim).
  *  - Exigida a partir da primeira semana COMPLETA dentro da vigência
- *    (segunda-feira >= 16/12/2026 → semana de 21/12/2026 a 27/12/2026).
+ *    (>= 21/12/2026; na prática abr/2027, depois do termo aditivo).
  *  - Cada funcionário precisa de pelo menos 2 dias de repouso na semana.
  *    Contam como repouso: FOLGA (F) e DOM (D). CO (compensação de feriado) NÃO
  *    substitui o repouso semanal.
  *  - Semana dispensada para o funcionário quando houver, em qualquer dia dela,
  *    FÉRIAS, ATESTADO, LICENÇA ou SUSPENSÃO; ou quando ele foi admitido depois
- *    da segunda-feira ou desligado antes do domingo (semana incompleta).
- *  - Cada semana é avaliada no mês em que TERMINA (domingo), lendo também os
+ *    do domingo ou desligado antes do sábado (semana incompleta).
+ *  - Cada semana é avaliada no mês em que TERMINA (sábado), lendo também os
  *    dias do mês anterior — assim nenhuma semana fica sem avaliação nem é
  *    cobrada duas vezes.
  *
@@ -96,7 +97,7 @@
     return toISO(date);
   }
 
-  /** Segunda-feira da semana (segunda a domingo) que contém a data. */
+  /** Segunda-feira anterior — só para "1 FT por semana" (cl. 7ª) e início da vigência. */
   function mondayOf(iso) {
     const weekday = parseISO(iso).getUTCDay(); // 0 = domingo
     return addDays(iso, weekday === 0 ? -6 : 1 - weekday);
@@ -108,12 +109,13 @@
     return monday >= RULE_START ? monday : addDays(monday, 7);
   }
 
-  function weekDays(monday) {
-    return Array.from({ length: 7 }, (_, index) => addDays(monday, index));
+  /** Dias da semana (domingo a sábado) que começa em `start`. */
+  function weekDays(start) {
+    return Array.from({ length: 7 }, (_, index) => addDays(start, index));
   }
 
   /**
-   * Semanas (segundas-feiras) avaliadas no mês pela regra SEMANAL: as que
+   * Semanas (domingo inicial) avaliadas no mês pela regra SEMANAL: as que
    * terminam no mês. Nos meses da flexibilização (termo aditivo) não há
    * semanas — vale o total mensal; semanas que começam dentro da vigência do
    * termo também ficam fora (já contadas no total mensal).
@@ -126,9 +128,9 @@
     const weeks = [];
     for (let day = 1; day <= lastDay; day += 1) {
       const iso = `${yearMonth}-${String(day).padStart(2, "0")}`;
-      if (parseISO(iso).getUTCDay() !== 0) continue; // só domingos
-      const monday = addDays(iso, -6);
-      if (monday >= first && !isFlexDate(monday)) weeks.push(monday);
+      if (parseISO(iso).getUTCDay() !== 6) continue; // só sábados (fim da semana)
+      const start = addDays(iso, -6);
+      if (start >= first && !isFlexDate(start)) weeks.push(start);
     }
     return weeks;
   }
@@ -143,16 +145,16 @@
     return isMonthlyEnforced(yearMonth) || enforcedWeeksForMonth(yearMonth).length > 0;
   }
 
-  function employeeCoversWholeWeek(employee, monday) {
-    const sunday = addDays(monday, 6);
+  function employeeCoversWholeWeek(employee, start) {
+    const end = addDays(start, 6);
     const admission = String(employee?.admissionDate || "").slice(0, 10);
-    if (admission && admission > monday) return false;
+    if (admission && admission > start) return false;
     // Inativo (status diferente de "Ativo"): só é cobrado nas semanas que
     // terminaram antes do desligamento. Sem data de desligamento: dispensado.
     const active = String(employee?.status || "").trim().toLocaleLowerCase("pt-BR") === "ativo";
     if (!active) {
       const deactivated = String(employee?.deactivatedAt || "").slice(0, 10);
-      if (!deactivated || deactivated < sunday) return false;
+      if (!deactivated || deactivated < end) return false;
     }
     return true;
   }
@@ -161,9 +163,9 @@
    * Avalia uma semana de um funcionário.
    * Retorna { exempt, reason, restDays, missing, days: [{date, code}] }.
    */
-  function evaluateWeek(employee, monday, getCode) {
-    const days = weekDays(monday).map((date) => ({ date, code: String(getCode(employee, date) ?? "").trim() }));
-    if (!employeeCoversWholeWeek(employee, monday)) {
+  function evaluateWeek(employee, start, getCode) {
+    const days = weekDays(start).map((date) => ({ date, code: String(getCode(employee, date) ?? "").trim() }));
+    if (!employeeCoversWholeWeek(employee, start)) {
       return { exempt: true, reason: "semana incompleta (admissão/desligamento)", restDays: 0, missing: 0, days };
     }
     const exemptDay = days.find((day) => EXEMPT_CODES.has(day.code));
@@ -178,7 +180,7 @@
   /**
    * Valida o mês para a lista de funcionários.
    * options: { yearMonth, employees, getCode(employee, date), isApplicable?(employee) }
-   * Retorna { enforced, weeks: [monday], violations: [{ employeeId, employeeName,
+   * Retorna { enforced, weeks: [domingo], violations: [{ employeeId, employeeName,
    *   weekStart, weekEnd, restDays, missing, message }] }.
    */
   function validateMonth(options = {}) {
@@ -191,18 +193,18 @@
 
     (options.employees || []).forEach((employee) => {
       if (!isApplicable(employee)) return;
-      weeks.forEach((monday) => {
-        const result = evaluateWeek(employee, monday, getCode);
+      weeks.forEach((start) => {
+        const result = evaluateWeek(employee, start, getCode);
         if (result.exempt || !result.missing) return;
-        const weekEnd = addDays(monday, 6);
+        const weekEnd = addDays(start, 6);
         violations.push({
           employeeId: employee.id,
           employeeName: employee.name || employee.id,
-          weekStart: monday,
+          weekStart: start,
           weekEnd,
           restDays: result.restDays,
           missing: result.missing,
-          message: describeViolation(employee.name || employee.id, monday, weekEnd, result)
+          message: describeViolation(employee.name || employee.id, start, weekEnd, result)
         });
       });
     });
@@ -307,9 +309,9 @@
     return `${d}/${m}/${y}`;
   }
 
-  function describeViolation(name, monday, sunday, result) {
+  function describeViolation(name, start, end, result) {
     const falta = result.missing === 1 ? "falta 1 folga semanal" : `faltam ${result.missing} folgas semanais`;
-    return `${name}: ${falta} na semana de ${formatBR(monday)} a ${formatBR(sunday)} (tem ${result.restDays} de ${REQUIRED_REST_DAYS}).`;
+    return `${name}: ${falta} na semana de ${formatBR(start)} a ${formatBR(end)} (tem ${result.restDays} de ${REQUIRED_REST_DAYS}).`;
   }
 
   // ── Sugestão da 2ª folga semanal (por setor) ────────────────────────────
@@ -320,8 +322,8 @@
   //    domingo cobre a 5x2 daquela semana; sugere o domingo "par" (1↔3, 2↔4);
   //  - quem não tem nenhum domingo de folga (e não folga fixa no domingo)
   //    recebe 1 domingo por mês (Lei 10.101/2000, art. 6º);
-  //  - na semana com domingo de folga sai a folga mais próxima do domingo
-  //    (fixa ou 2ª — regra 2026-12-30, AppData.losesFolgaToSunday); 2ª folga
+  //  - na semana com domingo de folga sai a primeira folga depois dele
+  //    (semana dom→sáb; fixa ou 2ª — regra 2026-12-30, AppData.losesFolgaToSunday); 2ª folga
   //    no DOMINGO não tira nada: que vale todo domingo (ex.: folga fixa no sábado + domingo =
   //    fim de semana inteiro, caso da Jéssica). Para folga fixa no sábado o
   //    domingo é o preferido (fim de semana); para os demais o domingo é
@@ -348,7 +350,7 @@
     const first = mondayOf(start || firstEnforcedMonday());
     return Array.from({ length: count || 52 }, (_, index) => {
       const monday = addDays(first, index * 7);
-      const sunday = addDays(monday, 6);
+      const sunday = addDays(monday, -1); // semana domingo→sábado
       return { monday, nth: nthSunday(sunday), five: monthHasFiveSundays(sunday) };
     });
   }
@@ -360,13 +362,13 @@
     return row.sundayWeeks.includes(String(week.nth));
   }
 
-  /** Folga (fixa ou 2ª) retirada na semana com domingo de folga: a mais próxima do domingo. */
+  /** Folga (fixa ou 2ª) retirada na semana (dom→sáb) com domingo de folga: a primeira depois dele. */
   function droppedBySunday(row, week) {
     if (!hasDom(row, week)) return "";
     const first = SECOND_CANDIDATES.indexOf(row.fixedDay);
     const second = SECOND_CANDIDATES.indexOf(row.secondDay);
     if (first < 0 || second < 0 || row.secondDay === "Domingo") return "";
-    return SECOND_CANDIDATES[Math.max(first, second)];
+    return SECOND_CANDIDATES[Math.min(first, second)];
   }
 
   function sundayLoadByNth(rows) {
@@ -479,7 +481,11 @@
           weeks.forEach((week) => {
             const value = weekdayLoads(list, week)[day];
             max = Math.max(max, value);
-            total += value;
+            // Desempate: semana com domingo de folga não pesa para o candidato
+            // (ali o domingo já é a folga), qualquer que seja a folga retirada —
+            // senão "todo domingo" pareceria sempre mais barato.
+            const ownCounted = day !== "Domingo" && hasDom(row, week) && droppedBySunday(row, week) !== day;
+            total += value - (ownCounted ? 1 : 0);
           });
           const weekendPair = row.fixedDay === "Sábado" && day === "Domingo" ? 0 : 1;
           return {
@@ -562,7 +568,7 @@
   // ── Folga no 6º dia (máx. 5 dias seguidos sem folga) — 2026-11-29 ───────
   // Pedido do usuário: "trabalhar 5 dias e folgar no sexto", sempre com uma
   // das 2 folgas semanais caindo no 6º dia. Complementa a 5x2 (2 folgas por
-  // semana seg→dom), que sozinha permite sequências longas na virada da semana
+  // semana dom→sáb), que sozinha permite sequências longas na virada da semana
   // (folgas no início de uma semana e no fim da seguinte). Base: CF art. 7º,
   // XV; CLT art. 67; Lei 605/1949; OJ 410 da SDI-1/TST (repouso após o 7º dia
   // consecutivo é concedido em dobro) — o limite de 5 é a regra da empresa.

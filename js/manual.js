@@ -88,7 +88,7 @@
        como faixa no topo do dia. A legenda traz a amostra de cada cor. Se a impressora sair sem cores, marque
        <strong>Gráficos de fundo</strong> nas opções de impressão.</p>
     <p><strong>Escala 5x2 (EC 141/2026):</strong> a partir da semana de 21/12/2026 cada funcionário precisa de
-       <strong>2 folgas por semana</strong> (segunda a domingo; F e D contam, CO não). A escala só é salva se todos
+       <strong>2 folgas por semana</strong> (domingo a sábado; F e D contam, CO não). A escala só é salva se todos
        cumprirem — senão abre um aviso com o nome do funcionário e a semana em que falta folga. Semanas com férias,
        atestado, licença, suspensão, admissão ou desligamento não são cobradas.</p>
     <p><strong>Cobertura obrigatória (desde 01/12/2026):</strong> quando o titular de um posto não trabalha (folga, domingo, CO, férias, atestado…), alguém precisa estar na escala com o código do posto naquele dia — senão a escala <strong>não é salva</strong> (postos NM e NR de Fernando e Carlos Andrey só mostram alerta e permitem salvar). Postos: Fernando Conceição <strong>NM</strong>, Carlos Andrey <strong>NR</strong>, Rosana Freitas <strong>MR</strong>, Catherina Vitória <strong>TR</strong>, André Justo <strong>TM</strong>. O posto fica no cadastro ("Posto com cobertura obrigatória"); ao inativar o titular, o sistema pergunta quem assume.</p>
@@ -98,8 +98,8 @@
        sugerida para quem folga no sábado, formando o fim de semana. Marque <strong>Domingos alternados</strong> para as funcionárias
        (2 domingos quinzenais, CLT art. 386; 3 no mês com 5 domingos) e clique em <strong>Aplicar ao cadastro</strong>. A escala lança a 2ª folga sozinha,
        a partir de 21/12/2026 — meses passados não mudam.</p>
-    <p><strong>Domingo de folga tira uma folga da semana (desde 04/01/2027):</strong> na semana (segunda a domingo) com domingo de folga,
-       a escala não lança a folga <strong>mais próxima do domingo</strong>, seja a fixa ou a 2ª. Ex.: folgas na segunda e na sexta → sai a sexta.
+    <p><strong>Domingo de folga tira uma folga da semana (desde 03/01/2027):</strong> a semana vai de domingo a sábado. Com domingo de folga,
+       a escala não lança a <strong>primeira folga depois do domingo</strong>, seja a fixa ou a 2ª. Ex.: folga no domingo 03/01 e folgas na quarta e na quinta → sai a quarta 06/01.
        Quem só tem uma folga na semana além do domingo não perde nada. Vale para os domingos do cadastro; se você lançar um domingo de folga à mão na escala, retire a outra folga também à mão.</p>
     <p><strong>2ª folga fixa (2 folgas toda semana):</strong> para quem folga sempre os mesmos 2 dias, independente da 5x2
        (ex.: sábado e domingo), escolha no Cadastro a <strong>Folga fixa</strong> e a <strong>2ª folga fixa</strong>. A escala lança as duas

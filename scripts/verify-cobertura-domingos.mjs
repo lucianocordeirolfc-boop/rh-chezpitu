@@ -119,11 +119,11 @@ assert(consecutiveWorked(bia).length === 0, `Bia (1º+3º): nenhum par de doming
 // Folga fixa segunda: sequências ≤ 5 dias, então a 2ª folga extra do 6º dia
 // (regra de 2026-11-29) não entra e o teste isola a regra da semana do domingo.
 let ana2 = AppData.upsertEmployee({ ...ana, fixedDay: "Segunda-feira", secondFixedDay: "Quarta-feira" }, CO);
-// Semana seg→dom: quarta 06/01 fecha no domingo 10/01 (2º, trabalhado); 13/01 fecha no 17/01 (3º, DOM).
-assert(code(ana2, "2027-01-06") === "FOLGA" && code(ana2, "2027-01-13") === "" && code(ana2, "2027-01-20") === "FOLGA" && code(ana2, "2027-01-27") === "",
-  "5x2 em jan/2027 (5 domingos): 2ª folga só nas semanas dos domingos trabalhados (10/01 e 24/01)");
-assert(code(ana2, "2027-02-10") === "" && code(ana2, "2027-02-03") === "FOLGA",
-  "5x2 em fev/2027: semana do 2º domingo (DOM) sem 2ª folga; semana do 1º domingo trabalhado com 2ª folga");
+// Semana dom→sáb (2026-12-30): domingos de folga 03, 17 e 31/01 tiram a segunda seguinte.
+assert(["04", "11", "18", "25"].map((d) => code(ana2, `2027-01-${d}`)).join() === ",FOLGA,,FOLGA" && ["06", "13", "20", "27"].every((d) => code(ana2, `2027-01-${d}`) === "FOLGA"),
+  "5x2 em jan/2027 (5 domingos): segunda só nas semanas dos domingos trabalhados (10/01 e 24/01); quarta sempre");
+assert(code(ana2, "2027-02-15") === "" && code(ana2, "2027-02-08") === "FOLGA",
+  "5x2 em fev/2027: 2º domingo (14/02, DOM) tira a segunda 15/02; 1º domingo trabalhado mantém a segunda 08/02");
 
 // Não retroativo: desligar o regime alternado vale só a partir de hoje.
 let bia2 = AppData.upsertEmployee({ ...bia, doubleSundayOff: "false" }, CO);

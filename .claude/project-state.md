@@ -40,6 +40,10 @@
   Anteriores `.05`–`.07` aprovadas em 2026-11-29. Pendente: decidir
   compensações da Cinthia (Pengold) em dias de férias (01/07 e 03/07). Pendente do usuário: configurar Jéssica (Folga fixa Sábado + 2ª folga fixa Domingo) no Cadastro.
 
+## ▶ 2026-12-30 (3) — PENDENTE de autorização (sem commit/deploy): semana de domingo a sábado
+
+- Corrige a `20261230.01`: domingo de folga tira a primeira folga depois dele; 5x2 semanal dom→sáb. Publicar até 03/01/2027. Ver PROJECT_HISTORY 2026-12-30 (3).
+
 ## ▶ 2026-12-30 (1) — `20261230.01` em produção — **aprovada pelo usuário em 2026-12-30**: domingo de folga tira a folga mais próxima
 
 - `losesFolgaToSunday` em js/data.js, a partir de 04/01/2027. Commit `85d8ba1` (+ carimbo), deploy e push. Teste `verify-domingo-tira-folga-proxima.mjs` (19). Ver PROJECT_HISTORY 2026-12-30 (1).

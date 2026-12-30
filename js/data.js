@@ -450,19 +450,21 @@
 
   // ── Domingo de folga tira a folga mais próxima — REGRA 2026-12-30 ─────────
   // Pedido do usuário: "sempre que tiver folga aos domingos, deve perder uma
-  // folga da semana, sempre a mais próxima". Semana seg→dom: das 2 folgas da
-  // semana (folga fixa + 2ª folga 5x2 ou 2ª folga fixa) sai a mais perto do
+  // folga da semana, sempre a mais próxima". Semana DOMINGO→SÁBADO (corrigido em
+  // 2026-12-30, caso Edna: domingo 03/01 tira a quarta 06/01): das 2 folgas da
+  // semana (folga fixa + 2ª folga 5x2 ou 2ª folga fixa) sai a primeira depois do
   // domingo e fica a mais distante — assim o padrão do cadastro nunca passa de
   // 5 dias seguidos, e a exceção do 6º dia não se aplica mais. Quem só tem 1
   // folga na semana além do domingo não perde nada (mínimo de 2). Vale a partir
-  // da semana de 04/01/2027; antes disso continua a regra anterior.
+  // do domingo 03/01/2027 (dias de 04/01 em diante); antes disso continua a regra anterior.
   const SUNDAY_DROPS_NEAREST_START = "2027-01-04";
   const WEEK_ORDER = ["Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira", "Sexta-feira", "Sábado"];
 
   /**
-   * A folga semanal que cairia em `date` é retirada pelo domingo de folga?
-   * Tudo é lido pelo cadastro vigente NA PRÓPRIA DATA: trocar folga ou domingo
-   * no meio da semana não muda os dias que já passaram.
+   * A folga semanal que cairia em `date` é retirada pelo domingo de folga que
+   * abre a semana (dom→sáb)? As folgas são lidas pelo cadastro vigente na
+   * própria data e o domingo pelo vigente no domingo: trocar no meio da semana
+   * não muda os dias que já passaram.
    */
   function losesFolgaToSunday(employee, date) {
     if (!employee || !date || date < SUNDAY_DROPS_NEAREST_START) return false;
@@ -471,15 +473,17 @@
     const first = WEEK_ORDER.indexOf(fixed);
     const second = WEEK_ORDER.indexOf(fixed2 || resolveSecondFixedDayForDate(employee, date));
     if (first < 0 || second < 0) return false; // só 1 folga na semana, ou o domingo já é uma das 2
-    if (weekdayName(date) !== WEEK_ORDER[Math.max(first, second)]) return false;
+    if (weekdayName(date) !== WEEK_ORDER[Math.min(first, second)]) return false;
 
-    const sunday = sundayOfWeek(date);
+    const sunday = addDaysISO(date, -(1 + Math.min(first, second)));
+    const fixed2OnSunday = resolveFixedDay2ForDate(employee, sunday);
+    if (resolveFixedDayForDate(employee, sunday) === "Domingo" || fixed2OnSunday === "Domingo") return false;
     const nth = String(getNthSundayOfMonth(sunday));
-    if (sunday >= ALTERNATING_FIVE_SUNDAY_START && monthHasFiveSundays(sunday) && cadastroAlternatingForDate(employee, date)) {
+    if (sunday >= ALTERNATING_FIVE_SUNDAY_START && monthHasFiveSundays(sunday) && cadastroAlternatingForDate(employee, sunday)) {
       return ALTERNATING_FIVE_SUNDAY_WEEKS.includes(nth);
     }
     // Com 2ª folga fixa, os domingos adicionais da 5x2 não se aplicam.
-    const weeks = fixed2 ? cadastroSundayWeeksForDate(employee, date) : sundayOffWeeksForDate(employee, date);
+    const weeks = fixed2OnSunday ? cadastroSundayWeeksForDate(employee, sunday) : sundayOffWeeksForDate(employee, sunday);
     return weeks.includes(nth);
   }
 

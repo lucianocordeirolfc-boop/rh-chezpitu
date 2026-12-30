@@ -546,11 +546,11 @@ Vigente desde 2026-11-17, a pedido do usuário (EC 141/2026, art. 7º, XV).
   salvar", marca "falta folga" na grade e "N funcionário(s) sem as 2 folgas
   semanais da 5x2 (só aviso)" na mensagem de salvo. (Até a 20261129.04 havia
   pop-up de bloqueio e nada era gravado.)
-- Regra (`js/scale-5x2.js`, fonte única): semana segunda→domingo; cobrada a
+- Regra (`js/scale-5x2.js`, fonte única): semana domingo→sábado (desde 2026-12-30; antes segunda→domingo); cobrada a
   partir da 1ª semana completa após 16/12/2026 (21/12/2026); ≥ 2 dias F/DOM por
   semana; CO não conta; dispensa com FÉRIAS/ATESTADO/LICENÇA/SUSPENSÃO na
   semana ou admissão/desligamento dentro dela; semana avaliada no mês do
-  domingo (lê o mês anterior).
+  sábado (lê o mês anterior).
 - Copiar anterior / Limpar mês operam no rascunho (CO não é copiado).
 - Férias/ausência abertas pela escala continuam gravando na hora (cadastros
   próprios).
@@ -709,9 +709,12 @@ Códigos importantes:
 Pedido do usuário: "sempre que tiver folga aos domingos, deve perder uma folga
 da semana, sempre a mais próxima".
 
-- Semana segunda→domingo. Com domingo de folga pelo cadastro, das 2 folgas da
-  semana (folga fixa + 2ª folga 5x2, ou folga fixa + 2ª folga fixa) **não é
-  lançada a mais próxima do domingo**, seja a fixa ou a 2ª. Fonte única:
+- **Semana domingo→sábado** (correção de 2026-12-30 (3), autorizada: a
+  `20261230.01` contava segunda→domingo e tirava a folga de ANTES). Com domingo
+  de folga pelo cadastro, das 2 folgas da semana (folga fixa + 2ª folga 5x2, ou
+  folga fixa + 2ª folga fixa) **não é lançada a primeira depois do domingo**,
+  seja a fixa ou a 2ª. Ex.: Edna (quarta + quinta), domingo 03/01 → sai a
+  quarta 06/01. "1 FT por semana" (cl. 7ª) segue seg→dom. Fonte única:
   `losesFolgaToSunday` (js/data.js), usada por `getScaleCode`.
 - Substitui, daqui para frente, a regra "sai sempre a 2ª folga" e a exceção do
   6º dia (`secondFolgaNeededForSixthDay`), que deixava 3 folgas na semana.
@@ -720,9 +723,9 @@ da semana, sempre a mais próxima".
 - **Não perde nada:** quem só tem 1 folga na semana além do domingo (ficaria
   abaixo de 2) e quem já tem o domingo como uma das 2 (folga fixa, 2ª folga ou
   2ª folga fixa no domingo).
-- **Não retroativo:** a partir da semana de 04/01/2027
-  (`SUNDAY_DROPS_NEAREST_START`); antes, a regra anterior. Cada dia usa o
-  cadastro vigente nele: troca no meio da semana não muda dia passado.
+- **Não retroativo:** a partir do domingo 03/01/2027, dias de 04/01 em diante
+  (`SUNDAY_DROPS_NEAREST_START`); antes, a regra anterior. As folgas usam
+  o cadastro vigente no dia e o domingo, o vigente no domingo: troca no meio da semana não muda dia passado.
 - Só o padrão automático muda: lançamento manual, CO, férias e ausências
   prevalecem, e nada é gravado. Domingo de folga lançado à mão não tira folga
   sozinho (alteraria dias da semana já trabalhados).

@@ -36,7 +36,7 @@ Escala de Folga
 
 js/scale-5x2.js
 Regra 5x2 (EC 141/2026) — fonte única, sem DOM: validateMonth (2 folgas F/D por
-semana seg→dom a partir de 21/12/2026), suggestSecondFolgas (2ª folga por setor,
+semana dom→sáb; antes de 30/12/2026 seg→dom), suggestSecondFolgas (2ª folga por setor,
 ≤ 2 de folga/dia, evita sex/sáb, domingos quinzenais do regime feminino) e
 sectorDayOverload (alerta de setor).
 
