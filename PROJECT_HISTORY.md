@@ -7,6 +7,11 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-12-30 (2) — Aprovação da versão 20261230.01
+
+Usuário aprovou ("tudo certo") a `20261230.01` (domingo de folga tira a folga
+mais próxima, a partir de 04/01/2027). Só documentação; sem deploy.
+
 ## 2026-12-30 (1) — Escala: domingo de folga tira a folga mais próxima
 
 Pedido: "crie uma regra para que sempre que tiver folga aos domingos, deve
