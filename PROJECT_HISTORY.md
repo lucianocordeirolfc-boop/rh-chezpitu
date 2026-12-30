@@ -26,7 +26,9 @@ de domingo a sábado".
   folga no cadastro.
 - **Testes:** 6 suítes de escala ajustadas à nova semana; `npm test` 47/47;
   62/62 suítes. Nenhum dado de produção alterado.
-- **Publicação:** aguardando autorização do usuário.
+- **Publicação:** autorizada ("sim"). Versão **`20261230.02`**, commit `abda40b`
+  (+ carimbo), Firebase Hosting, push em `origin/main`. Aguardando aprovação do
+  usuário.
 
 ## 2026-12-30 (2) — Aprovação da versão 20261230.01
 
