@@ -1,3 +1,5 @@
+2026-12-30 (6) - Aprovacao: 20261230.03 aprovada pelo usuario ("tudo certo"); passado conferido, 0 diferencas ate 31/12/2026
+
 2026-12-30 (5) - Escala: Domingos alternados nao perde folga da semana (20261230.03)
 - [REGRA] Com "Domingos alternados" marcado, o domingo de folga nao tira folga (Rosana, Nayra)
 

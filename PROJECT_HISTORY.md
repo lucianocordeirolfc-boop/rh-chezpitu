@@ -7,6 +7,16 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-12-30 (6) — Aprovação da versão 20261230.03 + conferência do passado
+
+Usuário aprovou ("tudo certo") a `20261230.03` (Domingos alternados não perde
+folga). Pedido: nada pode mudar no passado, só de janeiro em diante. Comparação
+da versão anterior às mudanças do dia (`6314f99`) com os arquivos no ar, em
+cópia da base (só leitura): 54 cadastros, 59.184 dias até 31/12/2026, 601
+vínculos de feriado e avisos de 2026 — 0 diferenças. Primeiro dia diferente:
+04/01/2027. Pendente do usuário, pela tela: ajustes à mão de janeiro/2027 (menos
+a Rosana, já resolvida). Só documentação; sem deploy.
+
 ## 2026-12-30 (5) — Domingos alternados: domingo de folga não tira folga
 
 Pedido: "a regra não deve ser aplicada quando tiver marcação de domingos
