@@ -7,6 +7,13 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-12-30 (4) — Aprovação da versão 20261230.02
+
+Usuário aprovou ("tudo certo") a `20261230.02` (semana de domingo a sábado; o
+domingo de folga tira a folga seguinte). Pendente do usuário, pela tela: ajustes
+à mão de janeiro/2027 (dias seguidos e folgas abaixo de 9). Só documentação; sem
+deploy.
+
 ## 2026-12-30 (3) — Correção: semana de domingo a sábado (domingo tira a folga seguinte)
 
 Relato: "a regra não foi aplicada, Edna folga domingo dia 03 e as folgas do dia

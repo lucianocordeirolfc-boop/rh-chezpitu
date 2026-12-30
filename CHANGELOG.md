@@ -1,3 +1,5 @@
+2026-12-30 (4) - Aprovacao: 20261230.02 aprovada pelo usuario ("tudo certo")
+
 2026-12-30 (3) - Escala: semana de domingo a sabado (20261230.02)
 - [CORRECAO] Domingo de folga tira a primeira folga DEPOIS dele (Edna: domingo 03/01 tira 06/01)
 - [REGRA] 5x2 semanal (abr/2027 em diante) contada de domingo a sabado
