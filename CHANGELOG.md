@@ -1,4 +1,4 @@
-2026-12-30 - Escala: domingo de folga tira a folga mais proxima (nao publicado)
+2026-12-30 - Escala: domingo de folga tira a folga mais proxima (20261230.01)
 - [REGRA] Semana com domingo de folga: a folga mais proxima do domingo (fixa ou 2a) nao e lancada, a partir de 04/01/2027
 - [TESTE] verify-domingo-tira-folga-proxima.mjs (19)
 

@@ -23,7 +23,9 @@ perder uma folga da semana, sempre a mais próxima."
 - **Testes:** novo `verify-domingo-tira-folga-proxima.mjs` (19), no
   `run-validate`; `verify-segunda-folga` com 1 caso a mais. `npm test` 47/47;
   62/62 suítes. Nenhum dado de produção lido ou alterado.
-- **Publicação:** aguardando autorização do usuário.
+- **Publicação:** autorizada ("sim"). Versão **`20261230.01`**, commit `85d8ba1`
+  (+ carimbo), Firebase Hosting, push em `origin/main`. Aguardando aprovação do
+  usuário.
 
 ## 2026-12-29 (3) — Aprovação da versão 20261229.01
 
