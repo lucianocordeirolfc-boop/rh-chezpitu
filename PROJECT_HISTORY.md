@@ -20,7 +20,9 @@ intercalados, folgas aos domingos."
   aviso de dias seguidos.
 - **Testes:** 3 suítes ajustadas; `npm test` 47/47; 62/62 suítes. Nenhum dado de
   produção alterado.
-- **Publicação:** aguardando autorização do usuário.
+- **Publicação:** autorizada ("sim"). Versão **`20261230.03`**, commit `c946029`
+  (+ carimbo), Firebase Hosting, push em `origin/main`. Aguardando aprovação do
+  usuário.
 
 ## 2026-12-30 (4) — Aprovação da versão 20261230.02
 
