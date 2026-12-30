@@ -96,8 +96,11 @@
     <p><strong>2ª folga semanal (5x2):</strong> no Cadastro, clique em <strong>Sugerir 2ª folga (5x2)</strong>. A sugestão é por setor
        (no máximo 2 de folga no dia, evitando sexta e sábado). A 2ª folga pode ser no <strong>domingo</strong> (todos os domingos) —
        sugerida para quem folga no sábado, formando o fim de semana. Marque <strong>Domingos alternados</strong> para as funcionárias
-       (2 domingos quinzenais, CLT art. 386; 3 no mês com 5 domingos) e clique em <strong>Aplicar ao cadastro</strong>. A escala lança a 2ª folga sozinha nas
-       semanas sem domingo de folga, a partir de 21/12/2026 — meses passados não mudam.</p>
+       (2 domingos quinzenais, CLT art. 386; 3 no mês com 5 domingos) e clique em <strong>Aplicar ao cadastro</strong>. A escala lança a 2ª folga sozinha,
+       a partir de 21/12/2026 — meses passados não mudam.</p>
+    <p><strong>Domingo de folga tira uma folga da semana (desde 04/01/2027):</strong> na semana (segunda a domingo) com domingo de folga,
+       a escala não lança a folga <strong>mais próxima do domingo</strong>, seja a fixa ou a 2ª. Ex.: folgas na segunda e na sexta → sai a sexta.
+       Quem só tem uma folga na semana além do domingo não perde nada. Vale para os domingos do cadastro; se você lançar um domingo de folga à mão na escala, retire a outra folga também à mão.</p>
     <p><strong>2ª folga fixa (2 folgas toda semana):</strong> para quem folga sempre os mesmos 2 dias, independente da 5x2
        (ex.: sábado e domingo), escolha no Cadastro a <strong>Folga fixa</strong> e a <strong>2ª folga fixa</strong>. A escala lança as duas
        toda semana (domingo como DOM), a partir do dia em que salvar; com ela, a 2ª folga da 5x2 não se aplica e a sugestão 5x2 não mexe no funcionário.</p>

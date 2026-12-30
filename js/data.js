@@ -259,9 +259,9 @@
   }
 
   // ── 2ª folga semanal (escala 5x2, EC 141/2026) ──────────────────────────
-  // Dia da semana da 2ª folga. Vale só nas semanas (seg→dom) em que o
-  // funcionário NÃO tem domingo de folga — nessas semanas o domingo já é a 2ª
-  // folga. Exceção: 2ª folga "Domingo" vale todo domingo (código DOM). Guarda histórico {day, from, extraSundays}: mudar vale a partir da
+  // Dia da semana da 2ª folga. Até 03/01/2027 vale só nas semanas (seg→dom) em
+  // que o funcionário NÃO tem domingo de folga; desde 04/01/2027, na semana com
+  // domingo de folga sai a folga mais próxima dele (losesFolgaToSunday). Exceção: 2ª folga "Domingo" vale todo domingo (código DOM). Guarda histórico {day, from, extraSundays}: mudar vale a partir da
   // próxima segunda-feira e nunca altera semana passada. `extraSundays` são
   // domingos de folga ADICIONAIS do mês (ex.: 2º domingo do regime feminino,
   // CLT art. 386) também só daqui para frente — o campo sundayOffWeeks do
@@ -446,6 +446,41 @@
       return ALTERNATING_FIVE_SUNDAY_WEEKS.includes(String(getNthSundayOfMonth(sunday)));
     }
     return sundayOffWeeksForDate(employee, sunday).includes(String(getNthSundayOfMonth(sunday)));
+  }
+
+  // ── Domingo de folga tira a folga mais próxima — REGRA 2026-12-30 ─────────
+  // Pedido do usuário: "sempre que tiver folga aos domingos, deve perder uma
+  // folga da semana, sempre a mais próxima". Semana seg→dom: das 2 folgas da
+  // semana (folga fixa + 2ª folga 5x2 ou 2ª folga fixa) sai a mais perto do
+  // domingo e fica a mais distante — assim o padrão do cadastro nunca passa de
+  // 5 dias seguidos, e a exceção do 6º dia não se aplica mais. Quem só tem 1
+  // folga na semana além do domingo não perde nada (mínimo de 2). Vale a partir
+  // da semana de 04/01/2027; antes disso continua a regra anterior.
+  const SUNDAY_DROPS_NEAREST_START = "2027-01-04";
+  const WEEK_ORDER = ["Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira", "Sexta-feira", "Sábado"];
+
+  /**
+   * A folga semanal que cairia em `date` é retirada pelo domingo de folga?
+   * Tudo é lido pelo cadastro vigente NA PRÓPRIA DATA: trocar folga ou domingo
+   * no meio da semana não muda os dias que já passaram.
+   */
+  function losesFolgaToSunday(employee, date) {
+    if (!employee || !date || date < SUNDAY_DROPS_NEAREST_START) return false;
+    const fixed = resolveFixedDayForDate(employee, date);
+    const fixed2 = resolveFixedDay2ForDate(employee, date);
+    const first = WEEK_ORDER.indexOf(fixed);
+    const second = WEEK_ORDER.indexOf(fixed2 || resolveSecondFixedDayForDate(employee, date));
+    if (first < 0 || second < 0) return false; // só 1 folga na semana, ou o domingo já é uma das 2
+    if (weekdayName(date) !== WEEK_ORDER[Math.max(first, second)]) return false;
+
+    const sunday = sundayOfWeek(date);
+    const nth = String(getNthSundayOfMonth(sunday));
+    if (sunday >= ALTERNATING_FIVE_SUNDAY_START && monthHasFiveSundays(sunday) && cadastroAlternatingForDate(employee, date)) {
+      return ALTERNATING_FIVE_SUNDAY_WEEKS.includes(nth);
+    }
+    // Com 2ª folga fixa, os domingos adicionais da 5x2 não se aplicam.
+    const weeks = fixed2 ? cadastroSundayWeeksForDate(employee, date) : sundayOffWeeksForDate(employee, date);
+    return weeks.includes(nth);
   }
 
   // ── Cobertura obrigatória do posto — REGRA 2026-11-29 ─────────────────────
@@ -6401,6 +6436,9 @@
       if (!fiveSundayAlternating && entry && effectiveExtraSundays(employee, date).includes(String(getNthSundayOfMonth(date)))) return "DOM";
     }
 
+    // Domingo de folga na semana: a folga mais próxima dele não é lançada.
+    if (losesFolgaToSunday(employee, date)) return "";
+
     const fixedDayForDate = resolveFixedDayForDate(employee, date);
     if (fixedDayForDate && fixedDayForDate === weekdayName(date)) return "FOLGA";
 
@@ -6409,13 +6447,16 @@
       return fixedDay2ForDate === "Domingo" ? "DOM" : "FOLGA";
     }
 
-    // 2ª folga semanal (5x2): nas semanas sem domingo de folga no cadastro e,
+    // 2ª folga semanal (5x2). Desde 04/01/2027 quem decide a folga retirada na
+    // semana com domingo de folga é losesFolgaToSunday (acima). Antes: só nas
+    // semanas sem domingo de folga no cadastro e,
     // desde 2026-11-29 (pedido do usuário), também quando sem ela o
     // funcionário passaria de 5 dias seguidos sem folga (ex.: Rosana em
     // 28/12/2026 — semana fecha no domingo de folga 03/01, mas 24–29/12 dariam
     // 6 dias seguidos).
     const secondDay = resolveSecondFixedDayForDate(employee, date);
     if (secondDay && secondDay === weekdayName(date)) {
+      if (date >= SUNDAY_DROPS_NEAREST_START) return "FOLGA";
       if (!weekHasCadastroSundayOff(employee, date)) return "FOLGA";
       if (secondFolgaNeededForSixthDay(employee, date, data)) return "FOLGA";
     }
@@ -6911,6 +6952,8 @@
     getManualScaleEntry,
     applyManualScaleBatch,
     SECOND_FOLGA_START,
+    SUNDAY_DROPS_NEAREST_START,
+    losesFolgaToSunday,
     resolveSecondFixedDayForDate,
     resolveFixedDay2ForDate,
     getSecondFixedDay: (employee) => {

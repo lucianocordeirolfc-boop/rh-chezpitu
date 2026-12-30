@@ -603,7 +603,8 @@ Cobertura: `scripts/verify-folga-sexto-dia.mjs`.
 Vigente desde 2026-11-17, a pedido do usuário.
 
 - Cadastro: campo **"2ª folga semanal (5x2)"** (seg a dom). A escala lança
-  FOLGA nesse dia **só nas semanas (seg→dom) sem domingo de folga** — nas
+  FOLGA nesse dia (**desde 04/01/2027 vale "Domingo de folga tira a folga mais
+  próxima"**, seção própria; o que segue é a regra até 03/01/2027) **só nas semanas (seg→dom) sem domingo de folga** — nas
   semanas com domingo de folga, o domingo já é a 2ª folga. **Exceção (desde
   2026-11-29, pedido do usuário):** na semana com domingo de folga a 2ª folga
   também entra quando, sem ela, o funcionário passaria de **5 dias seguidos
@@ -702,6 +703,34 @@ Códigos importantes:
 - MR = Manhã Recepção (cobertura do posto da Rosana)
 - NM / NR = Noite Manutenção / Noite Recepção (coberturas dos postos de
   Fernando e Carlos Andrey)
+
+## Domingo de folga tira a folga mais próxima — REGRA FIXA desde 2026-12-30
+
+Pedido do usuário: "sempre que tiver folga aos domingos, deve perder uma folga
+da semana, sempre a mais próxima".
+
+- Semana segunda→domingo. Com domingo de folga pelo cadastro, das 2 folgas da
+  semana (folga fixa + 2ª folga 5x2, ou folga fixa + 2ª folga fixa) **não é
+  lançada a mais próxima do domingo**, seja a fixa ou a 2ª. Fonte única:
+  `losesFolgaToSunday` (js/data.js), usada por `getScaleCode`.
+- Substitui, daqui para frente, a regra "sai sempre a 2ª folga" e a exceção do
+  6º dia (`secondFolgaNeededForSixthDay`), que deixava 3 folgas na semana.
+  Ficando a folga mais distante, o padrão do cadastro não passa de 5 dias
+  seguidos; lançamentos manuais ainda podem passar (o alerta aponta).
+- **Não perde nada:** quem só tem 1 folga na semana além do domingo (ficaria
+  abaixo de 2) e quem já tem o domingo como uma das 2 (folga fixa, 2ª folga ou
+  2ª folga fixa no domingo).
+- **Não retroativo:** a partir da semana de 04/01/2027
+  (`SUNDAY_DROPS_NEAREST_START`); antes, a regra anterior. Cada dia usa o
+  cadastro vigente nele: troca no meio da semana não muda dia passado.
+- Só o padrão automático muda: lançamento manual, CO, férias e ausências
+  prevalecem, e nada é gravado. Domingo de folga lançado à mão não tira folga
+  sozinho (alteraria dias da semana já trabalhados).
+- Termo Aditivo (jan–mar/2027): 2 folgas por semana podem somar 8 no mês,
+  abaixo das 9 — o contador e o aviso da Escala mostram quem precisa de mais 1.
+- A sugestão da 2ª folga usa a mesma regra (`droppedBySunday`).
+
+Cobertura: `scripts/verify-domingo-tira-folga-proxima.mjs`.
 
 ## Domingos alternados (regime quinzenal) — REGRA FIXA desde 2026-11-29
 

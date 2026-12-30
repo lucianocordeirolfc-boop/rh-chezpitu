@@ -7,6 +7,24 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2026-12-30 (1) — Escala: domingo de folga tira a folga mais próxima
+
+Pedido: "crie uma regra para que sempre que tiver folga aos domingos, deve
+perder uma folga da semana, sempre a mais próxima."
+
+- **Antes:** na semana com domingo de folga saía sempre a 2ª folga, mesmo com a
+  fixa mais perto do domingo; a exceção do 6º dia podia manter 3 folgas; com 2ª
+  folga fixa, nenhuma saía.
+- **js/data.js:** `losesFolgaToSunday` (fonte única, em `getScaleCode`), a
+  partir da semana de 04/01/2027; a exceção do 6º dia fica só para antes disso.
+- **js/scale-5x2.js:** a sugestão da 2ª folga usa a mesma regra.
+- **Textos:** js/funcionarios.js, js/manual.js, MANUAL_USUARIO.md,
+  PROJECT_RULES.md, CLAUDE.md.
+- **Testes:** novo `verify-domingo-tira-folga-proxima.mjs` (19), no
+  `run-validate`; `verify-segunda-folga` com 1 caso a mais. `npm test` 47/47;
+  62/62 suítes. Nenhum dado de produção lido ou alterado.
+- **Publicação:** aguardando autorização do usuário.
+
 ## 2026-12-29 (3) — Aprovação da versão 20261229.01
 
 Usuário aprovou ("tudo certo e resolvido") a `20261229.01` (CPF repetido) e a

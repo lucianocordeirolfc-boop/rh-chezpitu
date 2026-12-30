@@ -215,7 +215,8 @@ assert(ruleDec.violations.length === 0, "Dez/2026 cumpre a 5x2 só com o cadastr
   assert(code("2026-12-21") === "FOLGA", "21/12 (semana sem domingo de folga): 2ª folga como antes");
   assert(code("2026-12-28") === "FOLGA", "28/12: 2ª folga entra — sem ela seriam 6 dias seguidos (24–29/12)");
   assert(code("2027-01-03") === "DOM", "03/01/2027 segue domingo de folga");
-  assert(code("2027-01-11") === "FOLGA", "11/01/2027: semana fecha no domingo de folga 17/01, mas 07–12/01 seriam 6 dias → 2ª folga entra");
+  assert(code("2027-01-11") === "FOLGA", "11/01/2027 (semana com domingo de folga 17/01): segunda fica, é a folga mais distante do domingo");
+  assert(code("2027-01-13") === "", "13/01/2027: folga fixa (quarta) sai — é a mais próxima do domingo de folga 17/01 (regra 2026-12-30)");
   assert(code("2027-01-04") === "FOLGA" && code("2027-01-10") === "", "04/01 (semana sem domingo de folga) folga; 10/01 (2º domingo) trabalhado");
   // Lançamento manual no dia vizinho muda a conta (folga em 26/12 quebra a sequência).
   d7.manualScale["ros|2026-12-26"] = "FOLGA";

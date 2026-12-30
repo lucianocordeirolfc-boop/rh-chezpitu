@@ -172,9 +172,13 @@ impressão do navegador.
 - A 2ª folga pode ser no **domingo** — vale **todos os domingos**. Para quem
   tem folga fixa no sábado o sistema sugere o domingo (fim de semana inteiro).
 - Ajuste a 2ª folga de alguém se quiser e clique em **Aplicar ao cadastro**.
-- A escala passa a lançar a 2ª folga sozinha **nas semanas sem domingo de
-  folga**, a partir de 21/12/2026 (ou da próxima segunda-feira). **Meses
-  passados não mudam.**
+- A escala passa a lançar a 2ª folga sozinha, a partir de 21/12/2026 (ou da
+  próxima segunda-feira). **Meses passados não mudam.**
+- **Domingo de folga tira uma folga da semana (desde 04/01/2027):** na semana
+  (segunda a domingo) com domingo de folga, a escala não lança a folga **mais
+  próxima do domingo**, seja a fixa ou a 2ª. Ex.: folgas na segunda e na sexta →
+  sai a sexta. Quem só tem uma folga na semana além do domingo não perde nada.
+  Domingo lançado à mão na escala não tira folga sozinho: ajuste à mão.
 - A 2ª folga também pode ser escolhida no formulário de cada funcionário.
 - A Escala avisa (sem impedir salvar) quando mais de 2 do mesmo setor estão de
   folga no mesmo dia.

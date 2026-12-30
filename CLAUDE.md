@@ -117,6 +117,14 @@ Fora da vigência: 5x2 semanal e 5 dias seguidos. Só alerta. Fonte única:
 `js/scale-5x2.js` (`FLEX_END` para prorrogar). Detalhamento: PROJECT_RULES.md
 → "Termo Aditivo à CCT 2026/2027".
 
+## Domingo de folga tira a folga mais próxima (REGRA FIXA)
+
+Na semana (seg→dom) com domingo de folga pelo cadastro, a folga mais próxima do
+domingo (fixa ou 2ª) não é lançada; sobram 2 na semana. Quem só tem 1 além do
+domingo não perde. Vale a partir de 04/01/2027, nunca retroativo. Fonte única:
+`losesFolgaToSunday` (js/data.js). Detalhamento: PROJECT_RULES.md → "Domingo de
+folga tira a folga mais próxima".
+
 ## Cargos e Salários (REGRA FIXA)
 
 Uma função = um salário (nome único por empresa). CBO já usado por outra

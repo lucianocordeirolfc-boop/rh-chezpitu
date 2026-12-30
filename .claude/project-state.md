@@ -40,6 +40,10 @@
   Anteriores `.05`–`.07` aprovadas em 2026-11-29. Pendente: decidir
   compensações da Cinthia (Pengold) em dias de férias (01/07 e 03/07). Pendente do usuário: configurar Jéssica (Folga fixa Sábado + 2ª folga fixa Domingo) no Cadastro.
 
+## ▶ 2026-12-30 (1) — PENDENTE de autorização (sem commit/deploy): domingo de folga tira a folga mais próxima
+
+- `losesFolgaToSunday` em js/data.js, a partir de 04/01/2027 (publicar antes dessa data). Teste `verify-domingo-tira-folga-proxima.mjs` (19). Ver PROJECT_HISTORY 2026-12-30 (1).
+
 ## ▶ 2026-12-29 (2) — `20261229.01` em produção — aprovada: CPF repetido
 
 - CPF já cadastrado exige nova admissão confirmada (`newAdmission`), registro novo. Teste `verify-cpf-repetido.mjs` (26). Dayanna (Pengold) unificada na base, com autorização. Folgas de janeiro e feriados dela conferidos pelo usuário; sem pendências. Ver PROJECT_HISTORY 2026-12-29.

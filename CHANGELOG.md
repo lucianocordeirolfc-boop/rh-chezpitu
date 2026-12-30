@@ -1,3 +1,7 @@
+2026-12-30 - Escala: domingo de folga tira a folga mais proxima (nao publicado)
+- [REGRA] Semana com domingo de folga: a folga mais proxima do domingo (fixa ou 2a) nao e lancada, a partir de 04/01/2027
+- [TESTE] verify-domingo-tira-folga-proxima.mjs (19)
+
 2026-12-29 (2) - Aprovacao: 20261229.01 aprovada pelo usuario ("tudo certo e resolvido")
 
 2026-12-29 - Cadastro: CPF repetido so com nova admissao confirmada (20261229.01)

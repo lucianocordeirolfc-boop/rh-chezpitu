@@ -43,6 +43,7 @@ const SUITES = [
   { name: "Escala — linha das datas sempre visível (navegador)", script: "scripts/verify-escala-cabecalho-fixo.mjs" },
   { name: "Escala — Editar/Salvar com 5x2 (navegador)", script: "scripts/verify-escala-editar-salvar.mjs" },
   { name: "Escala — 2ª folga semanal (5x2)", script: "scripts/verify-segunda-folga.mjs" },
+  { name: "Escala — domingo de folga tira a folga mais próxima", script: "scripts/verify-domingo-tira-folga-proxima.mjs" },
   { name: "Escala — domingo adicional só com Domingos alternados", script: "scripts/verify-domingo-extra-sem-alternado.mjs" },
   { name: "Feriados — compensado é imutável", script: "scripts/verify-feriado-compensado-imutavel.mjs" },
   { name: "Backup manual (botão Backup)", script: "scripts/verify-backup.mjs" },

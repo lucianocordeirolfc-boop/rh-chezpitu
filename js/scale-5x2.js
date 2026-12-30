@@ -320,8 +320,9 @@
   //    domingo cobre a 5x2 daquela semana; sugere o domingo "par" (1↔3, 2↔4);
   //  - quem não tem nenhum domingo de folga (e não folga fixa no domingo)
   //    recebe 1 domingo por mês (Lei 10.101/2000, art. 6º);
-  //  - a 2ª folga vale só nas semanas sem domingo de folga — exceto 2ª folga
-  //    no DOMINGO, que vale todo domingo (ex.: folga fixa no sábado + domingo =
+  //  - na semana com domingo de folga sai a folga mais próxima do domingo
+  //    (fixa ou 2ª — regra 2026-12-30, AppData.losesFolgaToSunday); 2ª folga
+  //    no DOMINGO não tira nada: que vale todo domingo (ex.: folga fixa no sábado + domingo =
   //    fim de semana inteiro, caso da Jéssica). Para folga fixa no sábado o
   //    domingo é o preferido (fim de semana); para os demais o domingo é
   //    candidato comum, sem a penalidade de sexta/sábado.
@@ -357,6 +358,15 @@
     // Domingos alternados em mês com 5 domingos: folga no 1º, 3º e 5º (2026-11-29).
     if (row.double && week.five) return [1, 3, 5].includes(week.nth);
     return row.sundayWeeks.includes(String(week.nth));
+  }
+
+  /** Folga (fixa ou 2ª) retirada na semana com domingo de folga: a mais próxima do domingo. */
+  function droppedBySunday(row, week) {
+    if (!hasDom(row, week)) return "";
+    const first = SECOND_CANDIDATES.indexOf(row.fixedDay);
+    const second = SECOND_CANDIDATES.indexOf(row.secondDay);
+    if (first < 0 || second < 0 || row.secondDay === "Domingo") return "";
+    return SECOND_CANDIDATES[Math.max(first, second)];
   }
 
   function sundayLoadByNth(rows) {
@@ -409,9 +419,10 @@
     WEEKDAY_NAMES.forEach((day) => (load[day] = 0));
     rows.forEach((row) => {
       const sundayOff = row.fixedDay === "Domingo" || hasDom(row, week) || row.secondDay === "Domingo";
-      if (row.fixedDay && row.fixedDay !== "Domingo" && load[row.fixedDay] !== undefined) load[row.fixedDay] += 1;
+      const dropped = droppedBySunday(row, week);
+      if (row.fixedDay && row.fixedDay !== "Domingo" && row.fixedDay !== dropped && load[row.fixedDay] !== undefined) load[row.fixedDay] += 1;
       if (sundayOff) load.Domingo += 1;
-      if (row.secondDay && row.secondDay !== "Domingo" && !hasDom(row, week)) load[row.secondDay] += 1;
+      if (row.secondDay && row.secondDay !== "Domingo" && row.secondDay !== dropped) load[row.secondDay] += 1;
     });
     return load;
   }
@@ -490,7 +501,7 @@
           row.sundayAdded = [];
           row.activeWeeks = weeks.length;
         } else {
-          row.activeWeeks = weeks.filter((week) => !hasDom(row, week)).length;
+          row.activeWeeks = weeks.filter((week) => droppedBySunday(row, week) !== row.secondDay).length;
         }
       });
 

@@ -793,7 +793,7 @@
         </label>
         <label>2ª folga semanal (5x2)
           <select name="secondFixedDay" id="secondFixedDaySelect">${secondDayOptions("")}</select>
-          <small class="help-text compact-help" id="secondFixedDayHint">Lançada pela escala nas semanas sem domingo de folga ("Domingo" = todos os domingos), a partir de ${esc(AppData.formatDateBR(AppData.nextSecondFolgaStart ? AppData.nextSecondFolgaStart() : "2026-12-21"))}. Use "Sugerir 2ª folga (5x2)" na lista.</small>
+          <small class="help-text compact-help" id="secondFixedDayHint">Lançada pela escala toda semana; na semana com domingo de folga, sai a folga (fixa ou 2ª) mais próxima do domingo ("Domingo" = todos os domingos). A partir de ${esc(AppData.formatDateBR(AppData.nextSecondFolgaStart ? AppData.nextSecondFolgaStart() : "2026-12-21"))}. Use "Sugerir 2ª folga (5x2)" na lista.</small>
         </label>
       </div>
       <div class="func-form-row cols-3">
@@ -1761,7 +1761,7 @@
         </div>
         <p class="help-text compact-help">
           Regras: no máximo 2 do mesmo setor de folga no dia; sexta e sábado só quando não houver outro jeito;
-          a 2ª folga vale nas semanas <strong>sem</strong> domingo de folga — 2ª folga no <strong>domingo</strong> vale todos os
+          na semana com domingo de folga, a folga (fixa ou 2ª) <strong>mais próxima do domingo</strong> não é lançada — 2ª folga no <strong>domingo</strong> vale todos os
           domingos (com folga fixa no sábado, forma o fim de semana). Domingos alternados = 2 domingos quinzenais
           (1º+3º ou 2º+4º, CLT art. 386); em mês com 5 domingos, 1º, 3º e 5º. Quem não tem domingo de folga recebe 1 (Lei 10.101/2000, art. 6º).
           Tudo vale a partir de <strong>${esc(AppData.formatDateBR(start))}</strong> — semanas passadas não mudam.
