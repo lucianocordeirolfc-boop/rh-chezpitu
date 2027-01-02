@@ -412,21 +412,12 @@ candidato, admissão) vão para a Lixeira + tombstone. Dados pessoais de
 candidato: só o necessário (LGPD). Cobertura: `scripts/verify-quadro-vagas.mjs`,
 `scripts/verify-cargos-vagas-ui.mjs`.
 
-### Verificação Documental (REGRA FIXA) — desde 2027-01-02
+### Verificação Documental — RETIRADA em 2027-01-02
 
-Sub-aba de Processo Seletivo (`js/doc-verification.js`), conforme a especificação
-do usuário. É só um diretório de links para portais públicos oficiais.
-
-- **Nunca** gravar certidão, dado criminal, pesquisa processual, pontuação de
-  risco ou resultado de portal; nunca pôr dado pessoal no link.
-- Endereço: só `https://` em `.gov.br` / `.jus.br`, sem parâmetros. Endereço
-  inválido vindo da base é ignorado (vale o padrão do código).
-- Acesso só dos logins autorizados pelo usuário (`VIEWERS` / `ADMINS`, hash
-  SHA-256 do e-mail). Mudar a lista só com autorização. É controle de TELA: no
-  banco, todo login com módulo RH lê e grava em `sistemaRH`.
-- Gravam-se só as edições dos atalhos (`state.docLinks`), com quem/quando e
-  registro em `auditLog`. Trafegam em `scaleCodeConfig.__docLinks`.
-- Cobertura: `scripts/verify-verificacao-documental.mjs`.
+Tela retirada a pedido do usuário ("por hora"); está no git (commit `c49b07a`).
+Ficou só o suporte a `docLinks` em `js/data.js` / `js/firebase-sync.js` (vazio).
+Se voltar, seguem valendo: nunca gravar certidão, dado criminal ou resultado de
+portal; só links `https://` oficiais, sem dado pessoal; acesso por login.
 
 ### Transporte de Cargos/Vagas no Firebase
 

@@ -10,7 +10,7 @@ Módulos principais:
 - Dashboard
 - Cadastro de Funcionários
 - Cargos e Salários
-- Processo Seletivo (sub-abas Quadro de Vagas e Verificação Documental)
+- Processo Seletivo (sub-aba Quadro de Vagas)
 - Escala de Folga
 - Ausências
 - Recibo de Vale-transporte

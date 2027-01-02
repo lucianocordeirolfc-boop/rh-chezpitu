@@ -132,7 +132,7 @@
             </div>
             <button type="button" class="secondary btn-sm" data-access-reload ${loading ? "disabled" : ""}>Atualizar lista</button>
           </div>
-          <p class="help-text">Quem não vê todas as abas também não vê o botão Backup. Dentro de Processo Seletivo, a Verificação Documental continua só para os logins já autorizados.</p>
+          <p class="help-text">Quem não vê todas as abas também não vê o botão Backup.</p>
         </section>
         ${body}
       </div>`;

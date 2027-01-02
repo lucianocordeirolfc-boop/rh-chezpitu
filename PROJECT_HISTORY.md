@@ -7,6 +7,20 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2027-01-02 (6) — Sub-aba Verificação Documental retirada
+
+Pedido: excluir a sub-aba; não será possível usá-la por ora.
+
+- **Removidos:** `js/doc-verification.js`, estilos, manual e
+  `verify-verificacao-documental.mjs`. `js/processo-seletivo.js` volta à versão só
+  com o Quadro de Vagas.
+- **Mantido:** suporte a `docLinks` na base e na sincronização (vazio, sem uso).
+- **Para retomar:** recuperar do commit `c49b07a` e trocar o atalho da Polícia
+  Civil – RJ por `https://certidaocacciifppcerj.detran.rj.gov.br/` (informado pelo
+  usuário).
+- Nenhum atalho havia sido editado no banco; nenhum dado alterado.
+- **Publicação:** aguardando autorização do usuário.
+
 ## 2027-01-02 (5) — Tela Acessos: abas do RH por login
 
 Pedido: o administrador escolher, dentro do RH, quais abas cada acesso criado no

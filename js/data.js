@@ -3612,7 +3612,7 @@
 
   /**
    * Alteração administrativa de um atalho da Verificação Documental (regras e
-   * permissão em js/doc-verification.js). Registra quem/quando/o quê na trilha
+   * permissão ficavam na tela, retirada em 2027-01-02). Registra quem/quando/o quê na trilha
    * de auditoria. Nunca recebe dado de candidato.
    */
   function saveDocLink(id, link, detail) {

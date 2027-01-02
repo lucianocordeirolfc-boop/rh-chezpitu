@@ -42,7 +42,7 @@
         <tr><td>Dashboard</td><td>Visão geral: total de funcionários, pendências e alertas.</td></tr>
         <tr><td>Cadastro de Funcionários</td><td>Incluir, editar e consultar funcionários.</td></tr>
         <tr><td>Cargos e Salários</td><td>Funções da empresa com salário, CBO e comissões.</td></tr>
-        <tr><td>Processo Seletivo</td><td>Quadro de Vagas (vagas, painel, recrutamento e admissões) e Verificação Documental (atalhos para portais oficiais).</td></tr>
+        <tr><td>Processo Seletivo</td><td>Quadro de Vagas (vagas, painel, recrutamento e admissões).</td></tr>
         <tr><td>Escala de Folga</td><td>Montar a escala mensal de trabalho e folgas.</td></tr>
         <tr><td>Ausências</td><td>Registrar férias, atestados e faltas.</td></tr>
         <tr><td>Recibo de Vale Transporte</td><td>Gerar o recibo mensal de VT.</td></tr>
@@ -77,9 +77,6 @@
     <h3>4.2 Processo Seletivo — Quadro de Vagas</h3>
     <p>Abra <strong>Processo Seletivo</strong> no menu; o <strong>Quadro de Vagas</strong> é a sub-aba dele.</p>
     <p>Separado por empresa, com quatro sub-abas: <strong>Vagas em aberto</strong> (função de Cargos e Salários, setor, quantidade, contrato, motivo, abertura, prioridade/prazo, status, gestor, escolaridade, atribuições do cargo, requisitos obrigatórios, desejáveis e diferenciais, e observações — cada vaga em um cartão; vaga nova sugere o perfil da última vaga da mesma função; em <strong>Editar</strong>, as <strong>fases do processo seletivo</strong> com data: divulgada, realização de entrevistas, candidato selecionado (com o nome), encaminhado para ASO e registro na contabilidade — o cartão mostra a linha do tempo, a fase atual e a próxima; o Status da vaga continua manual), <strong>Painel RH</strong> (indicadores calculados, inclusive vagas por fase do processo seletivo), <strong>Recrutamento e Seleção</strong> (candidatos por vaga, situação, data e horário, parecer e feedback — candidato "Agendado" aparece como etiqueta de entrevista no cartão da vaga) e <strong>Admissões</strong> (etapas com data: documentos, ASO agendado, ASO liberado, contabilidade e início; concluídas todas, "Cadastrar funcionário" abre o cadastro completo já preenchido). A admissão com situação "Iniciou" conta como admitido da vaga. Exclusões vão para a <strong>Lixeira</strong>.</p>
-
-    <h3>4.3 Processo Seletivo — Verificação Documental</h3>
-    <p>Atalhos para portais públicos oficiais (Receita Federal, Polícia Federal, Polícia Civil – RJ, TJRJ, TRF2 e ITI), abertos em nova aba. Aparece só para os logins autorizados. Em <strong>Editar</strong>, o administrador muda nome, serviço, endereço e status do atalho; só são aceitos endereços https:// de portais .gov.br ou .jus.br. Não registre no sistema certidões, dados criminais nem resultados de consultas.</p>
 
     <h3>5. Escala de Folga</h3>
     <ol>
