@@ -20,7 +20,7 @@ Pedido: excluir a sub-aba; não será possível usá-la por ora.
   usuário).
 - Nenhum atalho havia sido editado no banco; nenhum dado alterado.
 - **Publicação:** autorizada ("sim"). Versão **`20270102.04`**, commit `0402b1b`
-  (+ carimbo). Aguardando aprovação do usuário.
+  (+ carimbo). **Testada e aprovada pelo usuário em 2027-01-02** (`20270102.04`).
 
 ## 2027-01-02 (5) — Tela Acessos: abas do RH por login
 
@@ -37,7 +37,7 @@ Portal enxerga.
 - **Testes:** `verify-acesso-abas.mjs` (29). Nenhum dado em produção alterado.
 - **Publicação:** autorizada ("sim, pode publicar tudo"). Versão **`20270102.03`**,
   commit `c49b07a` (+ carimbo); regras antes do site (projeto central, `e8e3073`).
-  Aguardando aprovação do usuário.
+  **Testada e aprovada pelo usuário em 2027-01-02** (`20270102.04`).
 
 ## 2027-01-02 (4) — Senha a cada 90 dias, saída por inatividade e limpeza ao sair
 
@@ -61,7 +61,7 @@ senha a cada 90 dias no RH, sair por inatividade e limpar o computador após Sai
 - **Testes:** `verify-acesso-rh.mjs` (29) e `verify-sync-chaves.mjs` (85).
   Nenhum dado do RH em produção alterado.
 - **Publicação:** autorizada ("pode publicar tudo"). Versão **`20270102.02`**,
-  commit `498b75f` (+ carimbo). Aguardando aprovação do usuário.
+  commit `498b75f` (+ carimbo). **Testada e aprovada pelo usuário em 2027-01-02** (`20270102.04`).
 
 ## 2027-01-02 (3) — Perfis de acesso nas regras do Firebase e login só com acesso ao RH
 
@@ -79,7 +79,7 @@ não autorizado.
 - **Testes:** nova suíte `verify-acesso-rh.mjs` (12). Nenhum dado, conta ou regra
   de produção alterado.
 - **Publicação:** autorizada ("pode publicar tudo"). Versão **`20270102.02`**,
-  commit `498b75f` (+ carimbo). Aguardando aprovação do usuário.
+  commit `498b75f` (+ carimbo). **Testada e aprovada pelo usuário em 2027-01-02** (`20270102.04`).
 
 ## 2027-01-02 (2) — Sub-aba Verificação Documental (Processo Seletivo)
 
@@ -101,7 +101,7 @@ Pedido: implantar a sub-aba do documento
 - **Testes:** nova suíte `verify-verificacao-documental.mjs`. Nenhum dado de
   produção lido ou alterado.
 - **Publicação:** autorizada ("pode publicar tudo"). Versão **`20270102.02`**,
-  commit `498b75f` (+ carimbo). Aguardando aprovação do usuário.
+  commit `498b75f` (+ carimbo). **Testada e aprovada pelo usuário em 2027-01-02** (`20270102.04`).
 
 ## 2027-01-02 (1) — Aba Processo Seletivo, com Quadro de Vagas como sub-aba
 

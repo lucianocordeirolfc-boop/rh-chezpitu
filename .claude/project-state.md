@@ -10,7 +10,7 @@
 - **Projeto:** RH Chez Pitu — Sistema de Gestão de Pessoal (SPA web)
 - **Versão atual:** `20270102.04` (exibida como `v2027.01.02.04`) — fonte: `js/version.js`
 - **Branch atual:** `main` — sincronizado com `origin/main`
-- **Último commit de código:** `0402b1b` — retira a sub-aba Verificação Documental (+ carimbo) — `20270102.04` publicada em 2027-01-02, aguardando aprovação. Antes: `c49b07a` — feat(acessos): abas do RH por login (+ carimbo) — `20270102.03` publicada em 2027-01-02, aguardando aprovação. Antes: `498b75f` — feat(seguranca): verificação documental, acesso por perfil e sessão segura (+ carimbo) — `20270102.02` publicada em 2027-01-02, aguardando aprovação. Antes: `e8dbd71` — feat(processo-seletivo): aba com Quadro de Vagas como sub-aba (+ carimbo) — `20270102.01` publicada em 2027-01-02, aguardando aprovação do usuário. Antes: `c946029` — feat(escala): domingos alternados não perde folga (+ carimbo) — `20261230.03` publicada e aprovada pelo usuário em 2026-12-30. Antes: `abda40b` — fix(escala): semana de domingo a sábado (+ carimbo) — `20261230.02` publicada e aprovada pelo usuário em 2026-12-30. Antes: `85d8ba1` — feat(escala): domingo de folga tira a folga mais próxima (+ carimbo) — `20261230.01` publicada e aprovada pelo usuário em 2026-12-30. Antes: `6b8506a` — feat(cadastro): CPF repetido só com nova admissão (+ carimbo) — `20261229.01` publicada e aprovada pelo usuário em 2026-12-29. Antes: `8ebac54` — feat(cadastro): Alterar horários em lote (+ carimbo) — `20261228.01` publicada e aprovada pelo usuário em 2026-12-28. Antes: `140e49a` — feat(escala): código HO (Home Office)
+- **Último commit de código:** `0402b1b` — retira a sub-aba Verificação Documental (+ carimbo) — `20270102.04` publicada em 2027-01-02, aprovada em 2027-01-02. Antes: `c49b07a` — feat(acessos): abas do RH por login (+ carimbo) — `20270102.03` publicada em 2027-01-02, aprovada em 2027-01-02. Antes: `498b75f` — feat(seguranca): verificação documental, acesso por perfil e sessão segura (+ carimbo) — `20270102.02` publicada em 2027-01-02, aprovada em 2027-01-02. Antes: `e8dbd71` — feat(processo-seletivo): aba com Quadro de Vagas como sub-aba (+ carimbo) — `20270102.01` publicada em 2027-01-02, aguardando aprovação do usuário. Antes: `c946029` — feat(escala): domingos alternados não perde folga (+ carimbo) — `20261230.03` publicada e aprovada pelo usuário em 2026-12-30. Antes: `abda40b` — fix(escala): semana de domingo a sábado (+ carimbo) — `20261230.02` publicada e aprovada pelo usuário em 2026-12-30. Antes: `85d8ba1` — feat(escala): domingo de folga tira a folga mais próxima (+ carimbo) — `20261230.01` publicada e aprovada pelo usuário em 2026-12-30. Antes: `6b8506a` — feat(cadastro): CPF repetido só com nova admissão (+ carimbo) — `20261229.01` publicada e aprovada pelo usuário em 2026-12-29. Antes: `8ebac54` — feat(cadastro): Alterar horários em lote (+ carimbo) — `20261228.01` publicada e aprovada pelo usuário em 2026-12-28. Antes: `140e49a` — feat(escala): código HO (Home Office)
   (+ carimbo) — `20261218.01` publicada e aprovada pelo usuário em 2026-12-18. Antes: `9064193` — feat(escala): contador "Folgas: X de 9"
   na linha do funcionário (+ carimbo) — **`20261201.03` em produção, aprovada pelo
   usuário em 2026-12-01**. Antes: `058b0d2` — feat(contador): folga trabalhada (FT)
@@ -40,17 +40,17 @@
   Anteriores `.05`–`.07` aprovadas em 2026-11-29. Pendente: decidir
   compensações da Cinthia (Pengold) em dias de férias (01/07 e 03/07). Pendente do usuário: configurar Jéssica (Folga fixa Sábado + 2ª folga fixa Domingo) no Cadastro.
 
-## ▶ 2027-01-02 (6) — `20270102.04` em produção — aguardando aprovação: Verificação Documental retirada
+## ▶ 2027-01-02 (6) — `20270102.04` em produção — aprovada em 2027-01-02: Verificação Documental retirada
 
 - Retirada a pedido, por ora; recuperar do commit `c49b07a`. Ver PROJECT_HISTORY 2027-01-02 (6).
 
-## ▶ 2027-01-02 (5) — `20270102.03` em produção — aguardando aprovação: tela Acessos
+## ▶ 2027-01-02 (5) — `20270102.03` em produção — aprovada em 2027-01-02: tela Acessos
 
-- Administrador define as abas do RH por login (`js/access.js`, `js/acessos.js`, nó `sistemaRHAcesso`). Pendente: conferir com login real. Limite: esconde telas, não separa dados. Ver PROJECT_HISTORY 2027-01-02 (5).
+- Administrador define as abas do RH por login (`js/access.js`, `js/acessos.js`, nó `sistemaRHAcesso`). Limite: esconde telas, não separa dados. Ver PROJECT_HISTORY 2027-01-02 (5).
 
-## ▶ 2027-01-02 (2–4) — `20270102.02` em produção — aguardando aprovação: Verificação Documental + segurança
+## ▶ 2027-01-02 (2–4) — `20270102.02` em produção — aprovada em 2027-01-02: Verificação Documental + segurança
 
-- Regras do banco por perfil (fonte: `projetos/chezpitu-firebase`), login só com acesso ao RH, senha a cada 90 dias, saída por inatividade (30 min) e limpeza ao sair. Pendente: conferir com login real; functions + migração no projeto central. Ver PROJECT_HISTORY 2027-01-02 (2) a (4).
+- Regras do banco por perfil (fonte: `projetos/chezpitu-firebase`), login só com acesso ao RH, senha a cada 90 dias, saída por inatividade (30 min) e limpeza ao sair. Pendente: functions + migração no projeto central. Ver PROJECT_HISTORY 2027-01-02 (2) a (4).
 
 ## ▶ 2027-01-02 (1) — `20270102.01` em produção — aguardando aprovação: aba Processo Seletivo
 
