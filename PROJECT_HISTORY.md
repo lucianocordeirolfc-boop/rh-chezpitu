@@ -20,7 +20,9 @@ Portal enxerga.
   Publicar as regras ANTES do site.
 - Ninguém perde aba: sem permissão definida, tudo continua visível.
 - **Testes:** `verify-acesso-abas.mjs` (29). Nenhum dado em produção alterado.
-- **Publicação:** aguardando autorização do usuário.
+- **Publicação:** autorizada ("sim, pode publicar tudo"). Versão **`20270102.03`**,
+  commit `c49b07a` (+ carimbo); regras antes do site (projeto central, `e8e3073`).
+  Aguardando aprovação do usuário.
 
 ## 2027-01-02 (4) — Senha a cada 90 dias, saída por inatividade e limpeza ao sair
 
