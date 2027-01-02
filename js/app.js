@@ -9,7 +9,8 @@
     ferias: "Ausências",
     "vale-transporte": "Recibo de Vale Transporte",
     feriados: "Controle de Feriados",
-    contador: "Informações do Contador"
+    contador: "Informações do Contador",
+    acessos: "Acessos"
   };
 
   const renderers = {
@@ -22,14 +23,45 @@
     ferias: () => window.FeriasModule?.render,
     "vale-transporte": () => window.ValeTransporteModule?.render,
     feriados: () => window.FeriadosModule?.render,
-    contador: () => window.ContadorModule?.render
+    contador: () => window.ContadorModule?.render,
+    acessos: () => window.AcessosModule?.render,
+    "sem-abas": () => renderNoTabs
   };
 
   function activeModuleId() {
     return document.querySelector(".ribbon-item.active")?.dataset.module || "dashboard";
   }
 
+  /** Nenhuma aba liberada, ou permissão ainda não conferida (js/access.js). */
+  function renderNoTabs(container) {
+    const access = window.AppAccess;
+    container.innerHTML = `<p class="rh-empty">${
+      access.isReady()
+        ? "Nenhuma aba liberada para o seu login. Fale com o administrador."
+        : access.hasFailed()
+          ? "Não foi possível conferir suas permissões. Confira a internet e recarregue a página."
+          : "Conferindo suas permissões…"
+    }</p>`;
+  }
+
+  /** Mudou a permissão do login com o sistema aberto. */
+  function onAccessChange() {
+    if (!appBooted) return;
+    const shown = document.body.dataset.activeModule;
+    if (shown === "sem-abas" || shown === "acessos") {
+      render(shown === "acessos" ? shown : "dashboard");
+      return;
+    }
+    if (window.AppAccess.canSee(shown)) return; // não redesenha: pode haver formulário aberto
+    flushModuleBeforeLeave();
+    if (shown === "escala") window.EscalaModule?.discardEdit?.();
+    render();
+    const hidden = document.getElementById(shown);
+    if (hidden) hidden.innerHTML = "";
+  }
+
   function render(moduleId = activeModuleId()) {
+    if (window.AppAccess && !window.AppAccess.canSee(moduleId)) moduleId = window.AppAccess.firstVisible() || "sem-abas";
     document.querySelectorAll(".module").forEach((section) => {
       section.classList.toggle("active", section.id === moduleId);
     });
@@ -320,6 +352,7 @@
 
     setupCompanyTabs();
     setupRibbon();
+    window.AppAccess?.onChange(onAccessChange);
     setupManualButton();
     setupVersionBadge();
 

@@ -163,6 +163,7 @@
     if (window.AppData?.isLocalCacheSynced()) window.AppData.clearLocalCache();
     try {
       localStorage.removeItem(ACTIVITY_KEY);
+      localStorage.removeItem(window.AppAccess.CACHE_KEY);
     } catch (_) {
       /* ignore */
     }

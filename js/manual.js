@@ -181,6 +181,10 @@
     <p>Lançamentos e resumo para envio ao contador, sempre referente à empresa da aba ativa.
        Use o botão de impressão/PDF para gerar o relatório.</p>
 
+    <h3>9.1 Acessos (só administrador)</h3>
+    <p>Escolha quais abas cada login enxerga: marque ou desmarque e clique em <strong>Salvar</strong>. Vale na hora, mesmo para quem está com o sistema aberto. Quem nunca teve restrição definida vê todas as abas. Quem não vê todas também não vê o botão Backup.</p>
+    <p>Criar login, trocar senha ou tirar todo o acesso ao RH continua no Portal, em Gestão de Acessos.</p>
+
     <h3>10. Versão do sistema</h3>
     <p>No canto superior direito aparece a versão atual (ex.: <code>v2026.06.10.03 | PRODUÇÃO</code>).
        <strong>PRODUÇÃO</strong> = site oficial; <strong>LOCAL</strong> = arquivo aberto no computador.

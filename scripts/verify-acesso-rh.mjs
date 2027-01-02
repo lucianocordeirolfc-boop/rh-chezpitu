@@ -54,9 +54,11 @@ const html = fs
     auth.Auth = { Persistence: { LOCAL: "local" } };
     window.__db = { mode: "ok", updates: 0 };
     const database = () => ({
-      ref: () => ({
+      ref: (node) => ({
         once: () => Promise.resolve({ val: () => null }),
-        on() {}, off() {},
+        // Permissão de abas: sem registro = todas (ver verify-acesso-abas.mjs).
+        on(type, ok) { if (String(node).startsWith("sistemaRHAcesso")) setTimeout(() => ok({ val: () => null }), 0); },
+        off() {},
         update: () => { window.__db.updates += 1; return window.__db.mode === "ok" ? Promise.resolve() : Promise.reject(new Error("rede")); }
       })
     });

@@ -16,6 +16,7 @@ Módulos principais:
 - Recibo de Vale-transporte
 - Controle de Feriados
 - Informações Contador
+- Acessos (só administrador: abas visíveis por login)
 
 ## Regras obrigatórias
 

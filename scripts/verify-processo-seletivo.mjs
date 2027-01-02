@@ -68,7 +68,7 @@ try {
   });
 
   console.log("[1] Menu");
-  let s = await $eval(() => [...document.querySelectorAll(".ribbon-item")].map((b) => b.textContent.trim()));
+  let s = await $eval(() => [...document.querySelectorAll(".ribbon-item")].filter((b) => b.style.display !== "none").map((b) => b.textContent.trim()));
   assert(s.includes("Processo Seletivo") && !s.includes("Quadro de Vagas"), "menu tem Processo Seletivo e não tem mais Quadro de Vagas");
   assert(s.length === 10 && s.indexOf("Processo Seletivo") === s.indexOf("Cargos e Salários") + 1, "mesma posição e mesma quantidade de módulos");
 

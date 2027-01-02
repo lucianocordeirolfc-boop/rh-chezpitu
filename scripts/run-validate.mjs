@@ -83,6 +83,7 @@ const SUITES = [
   { name: "Processo Seletivo — sub-aba Quadro de Vagas (navegador)", script: "scripts/verify-processo-seletivo.mjs" },
   { name: "Verificação Documental — acesso, atalhos e sync (navegador)", script: "scripts/verify-verificacao-documental.mjs" },
   { name: "Login — só quem tem acesso ao RH (navegador)", script: "scripts/verify-acesso-rh.mjs" },
+  { name: "Acessos — abas liberadas por login (navegador)", script: "scripts/verify-acesso-abas.mjs" },
   { name: "Cargos/Vagas — relatórios PDF", script: "scripts/verify-rh-reports.mjs" },
   { name: "Contador — sincronização", script: "scripts/verify-contador-sync.mjs" },
   { name: "Contador — pop-up + Lançamento", script: "scripts/verify-contador-lancamento-popup.mjs" },

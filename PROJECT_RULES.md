@@ -1296,6 +1296,21 @@ O banco é compartilhado com outros sistemas. **Fonte oficial das regras:**
 - `js/auth.js` aplica a mesma condição no login (`hasRhAccess`): mudou a regra,
   mude lá. Cobertura: `scripts/verify-acesso-rh.mjs`.
 
+## Acessos às abas (REGRA DE SEGURANÇA) — desde 2027-01-02
+
+- O Portal decide quem entra no RH; a tela **Acessos** (só administrador) decide
+  quais abas cada login enxerga. Sem registro = vê todas. Administrador vê tudo.
+- Gravado em `sistemaRHAcesso/{uid}`, fora de `sistemaRH`: as regras do banco só
+  deixam o administrador gravar. **Não mover para a base do RH** (qualquer
+  usuário do RH poderia liberar abas para si).
+- Fonte única: `AppAccess.canSee` (`js/access.js`), aplicada em `render`
+  (`js/app.js`). Sem conferir a permissão, nada abre. Aba nova no menu entra
+  sozinha na tela e começa escondida para quem já tem permissão definida.
+- Backup (base inteira) só aparece para quem vê todas as abas.
+- **Limite conhecido:** esconde telas, não separa dados. Quem tem o módulo RH
+  ainda lê e grava a base inteira pelas regras do banco.
+- Cobertura: `scripts/verify-acesso-abas.mjs`.
+
 ## Sessão: senha, inatividade e limpeza ao sair (REGRA DE SEGURANÇA) — desde 2027-01-02
 
 - **Senha a cada 90 dias** (e no primeiro acesso), política do grupo:

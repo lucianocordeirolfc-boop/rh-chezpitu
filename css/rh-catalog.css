@@ -681,3 +681,50 @@
 .func-page-intro-head.doc-link-intro {
   flex: 0 1 auto;
 }
+
+/* Acessos às abas (js/acessos.js) */
+.access-card {
+  display: grid;
+  gap: 12px;
+}
+
+.access-card header small {
+  display: block;
+}
+
+.access-tabs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 8px 16px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.access-tabs legend {
+  margin-bottom: 8px;
+  padding: 0;
+}
+
+.access-tabs label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.access-tabs input {
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+  margin: 0;
+  flex: none;
+}
+
+.access-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}

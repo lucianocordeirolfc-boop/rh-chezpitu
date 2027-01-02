@@ -7,6 +7,21 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2027-01-02 (5) — Tela Acessos: abas do RH por login
+
+Pedido: o administrador escolher, dentro do RH, quais abas cada acesso criado no
+Portal enxerga.
+
+- **js/access.js, js/acessos.js (novos):** permissão por login e tela do
+  administrador (lista lida do Portal, Function `adminUsuarios`, sem alterá-la).
+- **js/app.js, js/auth.js, js/session.js, index.html, css/rh-catalog.css:** menu e
+  abertura das telas respeitam a permissão; mudança vale na hora.
+- **Regras do banco (projeto central):** nó `sistemaRHAcesso`, só admin grava.
+  Publicar as regras ANTES do site.
+- Ninguém perde aba: sem permissão definida, tudo continua visível.
+- **Testes:** `verify-acesso-abas.mjs` (29). Nenhum dado em produção alterado.
+- **Publicação:** aguardando autorização do usuário.
+
 ## 2027-01-02 (4) — Senha a cada 90 dias, saída por inatividade e limpeza ao sair
 
 Pedido: excluir a conta `administracao@`, manter `reservas@` e `compras@`, trocar

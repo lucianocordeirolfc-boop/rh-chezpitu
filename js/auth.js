@@ -154,12 +154,12 @@
       if (!hasRhAccess(claims) || window.CPSenha.status(claims).precisaTrocar) {
         claims = (await user.getIdTokenResult(true)).claims;
       }
-      if (!hasRhAccess(claims)) return false;
+      if (!hasRhAccess(claims)) return { allowed: false };
       await window.CPSenha.garantir({ user: user, claims: claims, sair: signOutNow });
-      return true;
+      return { allowed: true, claims: claims };
     } catch (error) {
       console.warn("[Auth] Acesso não conferido:", error && error.code);
-      return Boolean(error) && error.code === "auth/network-request-failed";
+      return { allowed: Boolean(error) && error.code === "auth/network-request-failed", claims: null };
     }
   }
 
@@ -180,10 +180,10 @@
       signOutNow();
       return;
     }
-    checkAccess(user).then(function (allowed) {
+    checkAccess(user).then(function (access) {
       if (check !== authCheck) return; // o login mudou durante a conferência
-      if (allowed) {
-        applyUser(user);
+      if (access.allowed) {
+        applyUser(user, access.claims);
         return;
       }
       console.warn("[Auth] Login sem acesso ao RH.");
@@ -192,10 +192,11 @@
     });
   });
 
-  function applyUser(user) {
+  function applyUser(user, claims) {
     currentUser = user;
     if (user) {
       console.log("[Auth] Usuário autenticado:", user.email);
+      window.AppAccess.start(user, claims); // abas liberadas, antes de mostrar
       showApp();
       window.AppSession.start();
       try {

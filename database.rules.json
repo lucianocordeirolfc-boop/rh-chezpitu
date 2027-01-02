@@ -21,6 +21,28 @@
         }
       }
     },
+    "sistemaRHAcesso": {
+      ".read": "auth != null && auth.token.empresa === 'chezpitu' && auth.token.role === 'admin'",
+      "$uid": {
+        ".read": "auth != null && auth.token.empresa === 'chezpitu' && auth.uid === $uid",
+        ".write": "auth != null && auth.token.empresa === 'chezpitu' && auth.token.role === 'admin'",
+        ".validate": "newData.hasChildren(['abas', 'alteradoEm', 'alteradoPor'])",
+        "abas": {
+          "$aba": {
+            ".validate": "newData.val() === true"
+          }
+        },
+        "alteradoEm": {
+          ".validate": "newData.val() === now"
+        },
+        "alteradoPor": {
+          ".validate": "newData.val() === auth.token.email"
+        },
+        "$outro": {
+          ".validate": false
+        }
+      }
+    },
     "sistemaEPI": {
       ".read": "auth != null && root.child('sistemaEPI/usuarios').child(auth.uid).exists()",
       "usuarios": {

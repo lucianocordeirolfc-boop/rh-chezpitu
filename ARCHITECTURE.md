@@ -30,6 +30,12 @@ Saída por inatividade e limpeza da cópia local ao sair (só com tudo enviado).
 js/politica-senha.js
 Troca de senha a cada 90 dias. Cópia de projetos/chezpitu-firebase/hosting/shared.
 
+js/access.js
+Abas liberadas por login (sistemaRHAcesso). Consultado por app.js.
+
+js/acessos.js
+Tela Acessos, só do administrador.
+
 js/auth.js
 Login (Firebase Auth). Só abre para admin ou módulo RH, mesma condição das
 regras do banco (fonte oficial em projetos/chezpitu-firebase).
