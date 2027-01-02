@@ -380,6 +380,9 @@ Cobertura: `scripts/verify-rh-reports.mjs`, `scripts/verify-cargos-vagas-ui.mjs`
 
 ### Quadro de Vagas
 
+Desde 2027-01-02 é **sub-aba da aba Processo Seletivo** (`js/processo-seletivo.js`);
+regras e dados não mudaram. Cobertura: `scripts/verify-processo-seletivo.mjs`.
+
 Vigente desde 2026-11-22. Aba própria por empresa, baseada na planilha
 "Controle de Vagas" do RH; guias viraram sub-abas: Vagas em aberto (função de
 Cargos e Salários; desde 2026-11-22 também **escolaridade** (lista

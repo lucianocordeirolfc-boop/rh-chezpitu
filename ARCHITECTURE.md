@@ -19,8 +19,12 @@ dos cargos do cadastro, vagas/candidatos/admissões e indicadores do Painel RH.
 js/cargos.js
 Tela Cargos e Salários (sub-abas Funções e Salários / Comissões).
 
+js/processo-seletivo.js
+Aba Processo Seletivo do menu: só navegação, hospeda as sub-abas (hoje, Quadro
+de Vagas) em painéis permanentes. Sub-aba nova: incluir em SUB_TABS.
+
 js/quadro-vagas.js
-Tela Quadro de Vagas (sub-abas Vagas em aberto / Painel RH / Recrutamento e
+Tela Quadro de Vagas, sub-aba de Processo Seletivo (sub-abas Vagas em aberto / Painel RH / Recrutamento e
 Seleção / Admissões).
 - Dados por empresa em state.companies[empresa].{cargos, comissoes, vagas,
   candidatos, admissoes}; no Firebase aninhados em ferias/{empresa}.__rh.

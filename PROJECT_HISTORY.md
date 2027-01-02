@@ -7,6 +7,20 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2027-01-02 (1) — Aba Processo Seletivo, com Quadro de Vagas como sub-aba
+
+Pedido: "Crie uma nova aba com o nome processo seletivo", movendo o Quadro de
+Vagas para dentro dela como sub-aba.
+
+- **js/processo-seletivo.js (novo):** aba com a lista de sub-abas; só navegação.
+  Painel permanente, para formulário aberto não perder a tela na sincronização.
+- **index.html, js/app.js:** no menu, Processo Seletivo ocupa o lugar de Quadro
+  de Vagas. `js/quadro-vagas.js` não mudou (guias, relatório, Lixeira, dados).
+- **js/manual.js** e documentação atualizados.
+- **Testes:** nova suíte `verify-processo-seletivo.mjs` (menu real no navegador).
+  Nenhum dado de produção lido ou alterado.
+- **Publicação:** aguardando autorização do usuário.
+
 ## 2026-12-30 (6) — Aprovação da versão 20261230.03 + conferência do passado
 
 Usuário aprovou ("tudo certo") a `20261230.03` (Domingos alternados não perde
