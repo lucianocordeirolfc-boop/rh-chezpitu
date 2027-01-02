@@ -227,7 +227,15 @@
     badge.addEventListener("click", showVersionModal);
   }
 
+  /** Antes de sair do sistema: escala não salva (pergunta) e VT ainda no campo. */
+  function confirmLeave() {
+    if (!confirmLeaveScaleEdit()) return false;
+    flushModuleBeforeLeave();
+    return true;
+  }
+
   window.App = {
+    confirmLeave,
     escapeHTML,
     esc: escapeHTML,
     formatDisplayName,
@@ -404,7 +412,11 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     if (window.AppAuth) {
-      window.AppAuth.onLogin(() => bootApp());
+      window.AppAuth.onLogin(() => {
+        // Troca de login sem recarregar a página: sub-abas dependem do usuário.
+        if (appBooted && activeModuleId() === "processo-seletivo") renderCurrent();
+        bootApp();
+      });
       if (window.AppAuth.isLoggedIn()) bootApp();
     } else {
       bootApp();

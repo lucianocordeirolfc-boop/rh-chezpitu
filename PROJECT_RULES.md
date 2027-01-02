@@ -412,6 +412,22 @@ candidato, admissão) vão para a Lixeira + tombstone. Dados pessoais de
 candidato: só o necessário (LGPD). Cobertura: `scripts/verify-quadro-vagas.mjs`,
 `scripts/verify-cargos-vagas-ui.mjs`.
 
+### Verificação Documental (REGRA FIXA) — desde 2027-01-02
+
+Sub-aba de Processo Seletivo (`js/doc-verification.js`), conforme a especificação
+do usuário. É só um diretório de links para portais públicos oficiais.
+
+- **Nunca** gravar certidão, dado criminal, pesquisa processual, pontuação de
+  risco ou resultado de portal; nunca pôr dado pessoal no link.
+- Endereço: só `https://` em `.gov.br` / `.jus.br`, sem parâmetros. Endereço
+  inválido vindo da base é ignorado (vale o padrão do código).
+- Acesso só dos logins autorizados pelo usuário (`VIEWERS` / `ADMINS`, hash
+  SHA-256 do e-mail). Mudar a lista só com autorização. É controle de TELA: no
+  banco, todo login com módulo RH lê e grava em `sistemaRH`.
+- Gravam-se só as edições dos atalhos (`state.docLinks`), com quem/quando e
+  registro em `auditLog`. Trafegam em `scaleCodeConfig.__docLinks`.
+- Cobertura: `scripts/verify-verificacao-documental.mjs`.
+
 ### Transporte de Cargos/Vagas no Firebase
 
 Coleções por empresa `cargos`, `comissoes`, `vagas`, `candidatos`,
@@ -1261,6 +1277,41 @@ Firebase e localStorage devem fazer merge seguro.
 Nunca sobrescrever dados recentes com dados antigos.
 
 Nunca recriar dados incorretos já corrigidos.
+
+## Perfis de acesso ao banco (REGRA DE SEGURANÇA) — desde 2027-01-02
+
+O banco é compartilhado com outros sistemas. **Fonte oficial das regras:**
+`projetos/chezpitu-firebase/database.rules.json`; o arquivo daqui é só cópia e
+**nunca** se publica deste projeto (o banco guarda também o EPI).
+
+| Perfil (dado no Portal → Gestão de Acessos) | Lê | Grava |
+|---|---|---|
+| Administrador | tudo | tudo |
+| Módulo RH (`rhEscrita`) | tudo | tudo |
+| Módulo EPI (`rhCadastro`) | empresas e funcionários | nada |
+| Módulo Comissões (`rhCadastro`, `rhCargos`) | empresas, funcionários, cargos | nada |
+| Outras contas | nada | nada |
+
+- Ninguém apaga `funcionarios` ou `empresas` inteiros pelo navegador.
+- `js/auth.js` aplica a mesma condição no login (`hasRhAccess`): mudou a regra,
+  mude lá. Cobertura: `scripts/verify-acesso-rh.mjs`.
+
+## Sessão: senha, inatividade e limpeza ao sair (REGRA DE SEGURANÇA) — desde 2027-01-02
+
+- **Senha a cada 90 dias** (e no primeiro acesso), política do grupo:
+  `js/politica-senha.js` é CÓPIA de `projetos/chezpitu-firebase/hosting/shared/`;
+  não editar aqui. O sistema não abre até a troca.
+- **Inatividade:** 30 min sem uso em todas as abas (`IDLE_MINUTES`,
+  `js/session.js`), com aviso 1 min antes. Vale também para navegador fechado sem
+  Sair.
+- **Ao sair**, a cópia da base no navegador é apagada — exceção autorizada pelo
+  usuário à regra "nunca resetar localStorage". Só apaga com tudo confirmado pelo
+  servidor (`AppData.isLocalCacheSynced`); com pendência, a cópia fica e é
+  enviada na próxima entrada. Nada é apagado no Firebase. Não afrouxar.
+- **Nada é enviado antes da primeira leitura do servidor** (`remoteLoaded`,
+  `js/firebase-sync.js`): computador limpo com internet lenta gravaria listas
+  vazias por cima da base. Não remover.
+- Cobertura: `scripts/verify-acesso-rh.mjs`, `verify-sync-chaves.mjs` [17] e [18].
 
 ## Chaves do Firebase (REGRA FIXA)
 

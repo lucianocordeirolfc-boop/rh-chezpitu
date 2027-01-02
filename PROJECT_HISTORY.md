@@ -7,6 +7,63 @@ Este arquivo registra decisões, bugs recorrentes e correções importantes.
 > ANTES ou junto do commit. Ver `PROJECT_RULES.md` → "Registro obrigatório no
 > histórico".
 
+## 2027-01-02 (4) — Senha a cada 90 dias, saída por inatividade e limpeza ao sair
+
+Pedido: excluir a conta `administracao@`, manter `reservas@` e `compras@`, trocar
+senha a cada 90 dias no RH, sair por inatividade e limpar o computador após Sair.
+
+- **Contas:** criação de contas fechada pelo usuário no Console (conferido).
+  `administracao@chezpitu.com.br` excluída com autorização (32 contas; cópia dos
+  dados, sem senha, em `backups-rh-chezpitu`); saiu da Verificação Documental.
+- **js/politica-senha.js (cópia da fonte do grupo), js/auth.js:** senha vencida ou
+  provisória bloqueia a entrada até a troca.
+- **js/session.js (novo):** sai após 30 min sem uso, com aviso; ao sair apaga a
+  cópia local da base e recarrega a página.
+- **js/firebase-sync.js, js/data.js:** marca de "tudo confirmado pelo servidor";
+  sem ela a cópia não é apagada. Nada é enviado antes da primeira leitura
+  (evita gravar listas vazias por cima da base).
+- **Testes:** `verify-acesso-rh.mjs` (29) e `verify-sync-chaves.mjs` (85).
+  Nenhum dado do RH em produção alterado.
+- **Publicação:** aguardando autorização do usuário.
+
+## 2027-01-02 (3) — Perfis de acesso nas regras do Firebase e login só com acesso ao RH
+
+Pedido: criar perfis de acesso nas regras do Firebase e reduzir o risco de acesso
+não autorizado.
+
+- **Achados:** (CRÍTICO) qualquer conta logada lia toda a `sistemaRH`, e a
+  criação de contas está aberta na configuração do Firebase; 33 contas no
+  projeto, 5 com RH. Todas têm a marca do Portal: nenhuma conta estranha.
+- **Regras (projetos/chezpitu-firebase):** leitura por perfil (admin/RH; EPI e
+  Comissões só o que usam), base não pode ser apagada inteira, auto-registro no
+  EPI exige conta da empresa. 146 testes lá + simulador independente.
+- **js/auth.js:** login sem acesso ao RH não abre o sistema e sai da sessão.
+- **database.rules.json:** estava defasado (sem o EPI); virou cópia com aviso.
+- **Testes:** nova suíte `verify-acesso-rh.mjs` (12). Nenhum dado, conta ou regra
+  de produção alterado.
+- **Publicação:** aguardando autorização do usuário.
+
+## 2027-01-02 (2) — Sub-aba Verificação Documental (Processo Seletivo)
+
+Pedido: implantar a sub-aba do documento
+`Especificacao_Subaba_Verificacao_Documental_Chez_Pitu.docx`.
+
+- **js/doc-verification.js (novo):** 6 atalhos oficiais por categoria, em nova
+  aba; edição de nome, serviço, endereço e status; só `.gov.br`/`.jus.br`;
+  orientações de uso (LGPD, Tema 001 do TST).
+- **Acesso (decisão do usuário):** três logins veem e administram — direção, RH e
+  administração (esta excluída no mesmo dia; ver item 4). Lista por hash do e-mail; antes o sistema não tinha perfis.
+- **js/data.js, js/firebase-sync.js:** `docLinks` (edição mais recente vence),
+  aninhado em nó já permitido; `recordAudit` aceita `detail`.
+- **js/app.js:** troca de login sem recarregar atualiza as sub-abas.
+- **Diferença da especificação:** ela cita React; o sistema é JavaScript puro e
+  foi mantido assim.
+- **Links (02/01/2027):** 5 abriram em computador e celular; Polícia Federal tem
+  verificação anti-robô e depende de conferência manual.
+- **Testes:** nova suíte `verify-verificacao-documental.mjs`. Nenhum dado de
+  produção lido ou alterado.
+- **Publicação:** aguardando autorização do usuário.
+
 ## 2027-01-02 (1) — Aba Processo Seletivo, com Quadro de Vagas como sub-aba
 
 Pedido: "Crie uma nova aba com o nome processo seletivo", movendo o Quadro de

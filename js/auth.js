@@ -79,6 +79,7 @@
   }
 
   function login(email, password) {
+    window.AppSession.markActivity(); // entrada nova: zera o tempo sem uso
     var btn = document.getElementById("loginButton");
     if (btn) { btn.disabled = true; btn.textContent = "Entrando…"; }
 
@@ -98,7 +99,13 @@
       });
   }
 
+  /** Botão Sair: confirma o envio dos dados antes (js/session.js). */
   function logout() {
+    return window.AppSession.logout();
+  }
+
+  /** Encerra a sessão já; a limpeza acontece em onAuthStateChanged. */
+  function signOutNow() {
     return auth.signOut();
   }
 
@@ -124,11 +131,73 @@
     }
   }
 
+  /**
+   * Mesma condição das regras do Realtime Database (fonte oficial:
+   * projetos/chezpitu-firebase/database.rules.json): admin ou módulo RH, dados
+   * pelo Portal. As regras protegem a base; aqui só se evita abrir o sistema.
+   */
+  function hasRhAccess(claims) {
+    return Boolean(claims) && claims.empresa === "chezpitu" && (claims.role === "admin" || claims.rhEscrita === true);
+  }
+
+  const NO_ACCESS = "Seu login não tem acesso ao RH. Peça a liberação ao administrador, na Gestão de Acessos do Portal.";
+
+  /**
+   * Confere o acesso e a validade da senha (90 dias, política do grupo —
+   * js/politica-senha.js; a tela de troca só fecha com a senha trocada ou Sair).
+   * Sem internet não dá para conferir: mantém o uso offline de quem já entrou.
+   */
+  async function checkAccess(user) {
+    try {
+      let claims = (await user.getIdTokenResult()).claims;
+      // Acesso ou senha alterados há pouco: o token guardado pode estar velho.
+      if (!hasRhAccess(claims) || window.CPSenha.status(claims).precisaTrocar) {
+        claims = (await user.getIdTokenResult(true)).claims;
+      }
+      if (!hasRhAccess(claims)) return false;
+      await window.CPSenha.garantir({ user: user, claims: claims, sair: signOutNow });
+      return true;
+    } catch (error) {
+      console.warn("[Auth] Acesso não conferido:", error && error.code);
+      return Boolean(error) && error.code === "auth/network-request-failed";
+    }
+  }
+
+  let authCheck = 0;
+  let endMessage = "";
+  let sessionSeen = false; // houve login (aceito ou não) nesta página
+
   auth.onAuthStateChanged(function (user) {
+    const check = ++authCheck;
+    if (!user) {
+      if (sessionSeen) window.AppSession.finish(endMessage);
+      else applyUser(null);
+      return;
+    }
+    sessionSeen = true;
+    if (window.AppSession.isExpired()) {
+      endMessage = window.AppSession.IDLE_MESSAGE;
+      signOutNow();
+      return;
+    }
+    checkAccess(user).then(function (allowed) {
+      if (check !== authCheck) return; // o login mudou durante a conferência
+      if (allowed) {
+        applyUser(user);
+        return;
+      }
+      console.warn("[Auth] Login sem acesso ao RH.");
+      endMessage = NO_ACCESS;
+      signOutNow();
+    });
+  });
+
+  function applyUser(user) {
     currentUser = user;
     if (user) {
       console.log("[Auth] Usuário autenticado:", user.email);
       showApp();
+      window.AppSession.start();
       try {
         if (typeof onLoginCallback === "function") onLoginCallback(user);
       } catch (e) {
@@ -137,8 +206,10 @@
     } else {
       console.log("[Auth] Sem usuário");
       showLogin();
+      const message = window.AppSession.takeMessage();
+      if (message) showLoginError(message);
     }
-  });
+  }
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", bindUI);
@@ -146,5 +217,5 @@
     bindUI();
   }
 
-  window.AppAuth = { getUser: getUser, isLoggedIn: isLoggedIn, login: login, logout: logout, onLogin: onLogin };
+  window.AppAuth = { getUser: getUser, isLoggedIn: isLoggedIn, login: login, logout: logout, signOutNow: signOutNow, onLogin: onLogin };
 })();

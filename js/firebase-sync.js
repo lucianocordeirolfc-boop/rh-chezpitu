@@ -34,6 +34,43 @@ if (window.firebase && firebase.apps.length) {
   /** Carimbos (updatedAt) gerados por ESTE dispositivo, para descartar só o eco. */
   const ownPushes = new Map();
 
+  /**
+   * Nada é enviado antes da primeira leitura do servidor: com a cópia local
+   * limpa (saída do sistema) e internet lenta, o estado inicial vazio iria por
+   * cima da base.
+   */
+  let remoteLoaded = false;
+
+  // Há alteração local ainda não confirmada? Ver confirmPending.
+  let unsent = true;
+  let inFlight = 0;
+  let saveSeq = 0;
+  let lastFailedSeq = 0;
+  const CONFIRM_TIMEOUT_MS = 8000;
+
+  function setUnsent(value) {
+    unsent = value;
+    window.AppData?.setLocalCacheSynced?.(!value);
+  }
+
+  /**
+   * Antes de sair: envia o que falta e espera a confirmação do servidor. Se não
+   * há nada pendente, não grava nada (evita que um computador que acordou da
+   * suspensão regrave dados velhos). Resolve true quando está tudo no servidor.
+   */
+  function confirmPending(state) {
+    if (unsent && !inFlight) save(state);
+    return new Promise((resolve) => {
+      const started = Date.now();
+      const check = () => {
+        if (!inFlight) resolve(!unsent);
+        else if (Date.now() - started >= CONFIRM_TIMEOUT_MS) resolve(false);
+        else setTimeout(check, 100);
+      };
+      check();
+    });
+  }
+
   /** Caminho → JSON do último envio confirmado (base do envio incremental). */
   let lastSentByPath = new Map();
 
@@ -276,7 +313,9 @@ if (window.firebase && firebase.apps.length) {
       feriadosCalendario: state.calendarHolidays || [],
       coverageAlerts: state.coverageAlerts || [],
       coveragePrincipalBindings: state.coveragePrincipalBindings || {},
-      scaleCodeConfig: state.scaleCodeConfig || {},
+      // Atalhos da Verificação Documental vão ANINHADOS neste nó já permitido
+      // (sem nó novo de topo) e sobrevivem a computador com versão antiga aberta.
+      scaleCodeConfig: { ...(state.scaleCodeConfig || {}), __docLinks: state.docLinks || {} },
       valeTransporte: state.valeTransporte || {},
       // Exclusões (tombstones) para propagar remoções entre PCs sem ressuscitar.
       // Os tombstones de feriado e de vínculo trafegam ANINHADOS aqui (nó já
@@ -380,6 +419,8 @@ if (window.firebase && firebase.apps.length) {
       idTombstones[k] = rawTombstones[k];
     });
 
+    const { __docLinks: docLinks, ...scaleCodeConfig } = data.scaleCodeConfig || {};
+
     return {
       pageFilters: data.configuracoes?.pageFilters || {},
       escalaSelectedYearMonth: data.configuracoes?.escalaYearMonth || "",
@@ -391,7 +432,8 @@ if (window.firebase && firebase.apps.length) {
       calendarHolidays: data.feriadosCalendario || data.calendarHolidays || [],
       coverageAlerts: data.coverageAlerts || [],
       coveragePrincipalBindings: data.coveragePrincipalBindings || {},
-      scaleCodeConfig: data.scaleCodeConfig || {},
+      scaleCodeConfig,
+      docLinks: docLinks || {},
       tombstones: idTombstones,
       // Extraídos do nó tombstones (com fallback ao formato antigo top-level).
       holidayTombstones: nestedHolidayTombstones || data.holidayTombstones || {},
@@ -541,6 +583,7 @@ if (window.firebase && firebase.apps.length) {
       .ref(ROOT)
       .once("value")
       .then((snap) => {
+        remoteLoaded = true;
         const val = snap.val();
         if (!val) return null;
         return firebaseToState(val);
@@ -558,7 +601,8 @@ if (window.firebase && firebase.apps.length) {
    * outros PCs (ref.update() pode lançar de forma síncrona ao validar o payload).
    */
   function save(state) {
-    if (!ready || !isOnline() || !window.AppAuth?.isLoggedIn()) {
+    setUnsent(true);
+    if (!ready || !remoteLoaded || !isOnline() || !window.AppAuth?.isLoggedIn()) {
       return Promise.resolve();
     }
 
@@ -581,6 +625,7 @@ if (window.firebase && firebase.apps.length) {
     // Nada mudou desde o último envio: não gravar. Evita tráfego inútil e evita
     // acordar os outros computadores com um snapshot idêntico ao que já têm.
     if (!changed) {
+      if (!inFlight) setUnsent(false);
       setStatus("online", "Dados sincronizados em tempo real");
       return Promise.resolve();
     }
@@ -607,11 +652,20 @@ if (window.firebase && firebase.apps.length) {
       lastSentByPath.set(path, serialized.get(path));
     });
 
+    inFlight += 1;
+    const seq = (saveSeq += 1);
+
     return request
       .then(() => {
+        inFlight -= 1;
+        // Só o envio mais recente, sem falha no meio, prova que está tudo lá.
+        if (seq === saveSeq && seq > lastFailedSeq) setUnsent(false);
         setStatus("online", "Dados sincronizados em tempo real");
       })
       .catch((error) => {
+        inFlight -= 1;
+        lastFailedSeq = saveSeq;
+        setUnsent(true);
         // Desfaz só o que ainda corresponde a ESTE envio, para que a alteração
         // volte a ser enviada na próxima gravação (sem desfazer um envio mais
         // novo que já tenha passado por cima).
@@ -700,6 +754,7 @@ if (window.firebase && firebase.apps.length) {
       if (!remoteState) return;
 
       applyRemote(remoteState);
+      remoteLoaded = true;
       setStatus("online", "Atualizado em tempo real");
     };
 
@@ -821,6 +876,7 @@ if (window.firebase && firebase.apps.length) {
     isReady,
     isOnline,
     save,
+    confirmPending,
     loadFromFirebase,
     bootstrap,
     startSync,

@@ -4435,3 +4435,23 @@ body {
   width: auto;
   flex: none;
 }
+
+/* Aviso de saída por inatividade (js/session.js): acima de qualquer janela. */
+.idle-warning {
+  z-index: 99990;
+}
+
+.idle-warning .popup-card {
+  max-width: 420px;
+  padding-bottom: 16px;
+}
+
+.idle-warning p {
+  margin: 14px 24px 0;
+}
+
+.idle-warning .popup-actions {
+  margin: 16px 24px 0;
+  padding: 0;
+  border: 0;
+}

@@ -1,5 +1,7 @@
 (function () {
   const STORAGE_KEY = "chezPituPeopleSystem.v1";
+  /** "1" = o servidor confirmou tudo que está na cópia local (ver js/session.js). */
+  const CACHE_SYNCED_KEY = "rh.cacheSynced";
   const LEGACY_VT_BACKUP_KEY = "chezPituVtBackup.v1";
 
   // ───────────────────────────────────────────────────────────────────────────
@@ -202,6 +204,7 @@
       employeeId: info.employeeId || "",
       employeeName: info.employeeName || "",
       company: info.company || "",
+      ...(info.detail ? { detail: info.detail } : {}),
       user: currentUserEmail()
     });
     if (state.auditLog.length > AUDIT_LOG_LIMIT) {
@@ -1179,6 +1182,8 @@
       coverageAlerts: [],
       coveragePrincipalBindings: {},
       scaleCodeConfig: {},
+      // Edições dos atalhos da Verificação Documental ({ id: registro }).
+      docLinks: {},
       valeTransporte: {
         selectedYearMonth: monthKey(),
         discountValues: {},
@@ -2599,6 +2604,8 @@
         ...(local.coveragePrincipalBindings || {})
       },
       scaleCodeConfig: { ...(remote.scaleCodeConfig || {}), ...(local.scaleCodeConfig || {}) },
+      // Mesmo formato das observações da escala: união por chave, newer-wins.
+      docLinks: mergeScaleNotes(local.docLinks, remote.docLinks),
       companies: {},
       valeTransporte: {
         selectedYearMonth:
@@ -3280,6 +3287,7 @@
       pageFilters: src.pageFilters || {},
       escalaSelectedYearMonth: src.escalaSelectedYearMonth || "",
       scaleCodeConfig: src.scaleCodeConfig || {},
+      docLinks: src.docLinks || {},
       coveragePrincipalBindings: src.coveragePrincipalBindings || {},
       valeTransporte: { selectedYearMonth: src.valeTransporte?.selectedYearMonth || "" },
       // Exclusões são minúsculas e críticas para o merge: preserva mesmo no lean.
@@ -3299,6 +3307,44 @@
     { name: "slim", build: buildSlimPersistedState },
     { name: "lean", build: buildLeanPersistedState }
   ];
+
+  let localCacheCleared = false;
+
+  /** Marca se a cópia local está toda no servidor. Ver js/firebase-sync.js. */
+  function setLocalCacheSynced(synced) {
+    if (localCacheCleared) return;
+    try {
+      if (synced) localStorage.setItem(CACHE_SYNCED_KEY, "1");
+      else localStorage.removeItem(CACHE_SYNCED_KEY);
+    } catch (_) {
+      /* sem marca = tratada como não enviada (não apaga) */
+    }
+  }
+
+  function isLocalCacheSynced() {
+    try {
+      return localStorage.getItem(CACHE_SYNCED_KEY) === "1";
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /**
+   * Saída do sistema: apaga a CÓPIA da base guardada no navegador. Só com tudo
+   * confirmado pelo servidor; nada é apagado no Firebase. Depois disto esta
+   * página não grava mais localmente (é recarregada em seguida).
+   */
+  function clearLocalCache() {
+    if (!isLocalCacheSynced()) return false;
+    try {
+      [STORAGE_KEY, LEGACY_VT_BACKUP_KEY, CACHE_SYNCED_KEY].forEach((key) => localStorage.removeItem(key));
+    } catch (error) {
+      console.warn("[AppData] Não foi possível limpar a cópia local:", error);
+      return false;
+    }
+    localCacheCleared = true;
+    return true;
+  }
 
   function trySetStorage(payload) {
     let serialized;
@@ -3321,7 +3367,7 @@
    * @returns {{ok:boolean, tier:string, bytes?:number}}
    */
   function persistStateToLocal(stateObj) {
-    if (!stateObj || typeof stateObj !== "object") return { ok: false, tier: "none" };
+    if (!stateObj || typeof stateObj !== "object" || localCacheCleared) return { ok: false, tier: "none" };
 
     for (let i = persistFloor; i < PERSIST_TIERS.length; i += 1) {
       const tier = PERSIST_TIERS[i];
@@ -3467,6 +3513,7 @@
 
   function saveState() {
     delete state.selectedCompany;
+    setLocalCacheSynced(false); // até o servidor confirmar este salvamento
     // Persiste localmente em camadas (nunca lança). A sincronização com o
     // Firebase ocorre SEMPRE, mesmo que o cache local esteja cheio/indisponível.
     persistStateToLocal(state);
@@ -3557,6 +3604,31 @@
       if (picked && typeof picked === "object") merged[ym] = picked;
     });
     return merged;
+  }
+
+  function getDocLinks() {
+    return state?.docLinks && typeof state.docLinks === "object" ? state.docLinks : {};
+  }
+
+  /**
+   * Alteração administrativa de um atalho da Verificação Documental (regras e
+   * permissão em js/doc-verification.js). Registra quem/quando/o quê na trilha
+   * de auditoria. Nunca recebe dado de candidato.
+   */
+  function saveDocLink(id, link, detail) {
+    state.docLinks = {
+      ...getDocLinks(),
+      [id]: {
+        name: link.name,
+        service: link.service,
+        url: link.url,
+        active: link.active,
+        updatedAt: now(),
+        updatedBy: currentUserEmail()
+      }
+    };
+    recordAudit("atalho_verificacao_documental", { detail });
+    saveState();
   }
 
   function getScaleNote(company, yearMonth) {
@@ -6929,6 +7001,11 @@
     cboDigits,
     newId: uid,
     currentUserEmail,
+    getDocLinks,
+    saveDocLink,
+    setLocalCacheSynced,
+    isLocalCacheSynced,
+    clearLocalCache,
     addManualWorkedEmployee,
     removeVacation,
     saveState,

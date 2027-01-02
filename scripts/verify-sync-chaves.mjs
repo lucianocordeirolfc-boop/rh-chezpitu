@@ -57,6 +57,16 @@ function loadSandbox(options = {}) {
   return sandbox;
 }
 
+/** Inicia a sincronização e faz a primeira leitura, como o boot (sem ela nada é enviado). */
+async function connect(sandbox) {
+  const db = sandbox.window.firebaseDB;
+  sandbox.window.firebaseDB = {
+    ref: (...args) => ({ once: () => Promise.resolve({ val: () => null }), ...db.ref(...args) })
+  };
+  sandbox.FirebaseSync.init();
+  await sandbox.FirebaseSync.loadFromFirebase();
+}
+
 /** Mesma validação que o SDK do Firebase aplica ao payload de ref.update(). */
 const INVALID_KEY_RE = /[.$#\[\]\/\u0000-\u001f\u007f]/;
 function findRtdbViolations(node, nodePath = "sistemaRH", out = []) {
@@ -79,14 +89,14 @@ function violationsOfPayload(sandbox) {
  * primeiro nível são CAMINHOS ("sistemaRH/feriados") — a barra é legítima ali,
  * então a validação começa no valor de cada caminho.
  */
-function violationsOfSentUpdates(sandbox) {
-  const captured = captureUpdates(sandbox);
+async function violationsOfSentUpdates(sandbox) {
+  const captured = await captureUpdates(sandbox);
   sandbox.FirebaseSync.save(sandbox.AppData.state);
   const out = [];
   Object.entries(captured.last || {}).forEach(([nodePath, value]) => findRtdbViolations(value, nodePath, out));
   return { violations: out, sent: captured.last || {} };
 }
-function captureUpdates(sandbox) {
+async function captureUpdates(sandbox) {
   const captured = { last: null, calls: 0 };
   sandbox.window.firebaseDB = {
     ref: () => ({
@@ -94,7 +104,7 @@ function captureUpdates(sandbox) {
       on() {}, off() {}, once: () => Promise.resolve({ val: () => null })
     })
   };
-  sandbox.FirebaseSync.init();
+  await connect(sandbox);
   return captured;
 }
 
@@ -221,7 +231,7 @@ console.log("\n[6] Rede de segurança: payload saneado antes do envio");
   const A = sb.AppData;
   A.state.tombstones.employees["Chez Pitu"] = { "id.com.ponto": 1, ok: 2, ruim: undefined };
   A.state.coverageAlerts = [{ msg: "x", valor: NaN }];
-  const { violations, sent } = violationsOfSentUpdates(sb);
+  const { violations, sent } = await violationsOfSentUpdates(sb);
   assert(violations.length === 0, `o que vai ao servidor não tem chave/valor inválido${violations.length ? " — " + violations[0] : ""}`);
   const tomb = sent["sistemaRH/tombstones"].employees["Chez Pitu"];
   assert(tomb["id%2Ecom%2Eponto"] === 1 && tomb.ok === 2, "chave inválida escapada sem perder o valor");
@@ -247,7 +257,7 @@ console.log("\n[7] Erro de envio não pode deixar o computador surdo");
       off() {}, once: () => Promise.resolve({ val: () => null })
     })
   };
-  sb.FirebaseSync.init();
+  await connect(sb);
   let aplicados = 0;
   sb.FirebaseSync.startSync(() => { aplicados += 1; });
 
@@ -272,7 +282,7 @@ console.log("\n[8] Alteração de outro PC durante um save local");
       off() {}, once: () => Promise.resolve({ val: () => null })
     })
   };
-  sb.FirebaseSync.init();
+  await connect(sb);
   let aplicados = 0;
   sb.FirebaseSync.startSync(() => { aplicados += 1; });
   sb.FirebaseSync.save(sb.AppData.state); // save local em andamento
@@ -293,7 +303,7 @@ console.log("\n[9] Eco do próprio envio continua sendo ignorado");
       off() {}, once: () => Promise.resolve({ val: () => null })
     })
   };
-  sb.FirebaseSync.init();
+  await connect(sb);
   let aplicados = 0;
   sb.FirebaseSync.startSync(() => { aplicados += 1; });
   sb.FirebaseSync.save(sb.AppData.state);
@@ -362,7 +372,7 @@ console.log("\n[12] Envio incremental (só os nós alterados)");
       on() {}, off() {}, once: () => Promise.resolve({ val: () => null })
     })
   };
-  sb.FirebaseSync.init();
+  await connect(sb);
 
   await sb.FirebaseSync.save(A.state);
   const primeiro = Object.keys(enviados[0] || {});
@@ -412,7 +422,7 @@ console.log("\n[13] Envio que falha não é dado como enviado");
       on() {}, off() {}, once: () => Promise.resolve({ val: () => null })
     })
   };
-  sb.FirebaseSync.init();
+  await connect(sb);
   await sb.FirebaseSync.save(A.state);
   assert(sb.__badge.textContent === "Erro de sincronização", "falha de rede aparece no selo");
   falhar = false;
@@ -438,7 +448,7 @@ console.log("\n[14] Selo avisa quando o relógio do PC está fora de hora");
       off() {}, once: () => Promise.resolve({ val: () => null })
     })
   };
-  sb.FirebaseSync.init();
+  await connect(sb);
   assert(typeof clockCb === "function", "o app assina .info/serverTimeOffset");
 
   clockCb({ val: () => 5000 }); // 5s de diferença: irrelevante
@@ -504,6 +514,69 @@ console.log("\n[16] Guarda: texto perigoso em todos os campos digitáveis");
     JSON.stringify(A.state.companies[CO].companyInfo).includes(perigoso),
     "o texto digitado continua íntegro no VALOR (só a CHAVE é escapada)"
   );
+}
+
+console.log("\n[17] Nada é enviado antes da primeira leitura do servidor");
+{
+  const sb = loadSandbox({ quiet: true });
+  const enviados = [];
+  sb.window.firebaseDB = { ref: () => ({ update: (v) => { enviados.push(v); return Promise.resolve(); }, on() {}, off() {}, once: () => Promise.resolve({ val: () => null }) }) };
+  sb.FirebaseSync.init();
+  sb.AppData.saveState();
+  assert(enviados.length === 0, "computador limpo + internet lenta: estado vazio não vai por cima da base");
+  assert(sb.AppData.isLocalCacheSynced() === false, "e a cópia local fica marcada como não enviada");
+  await sb.FirebaseSync.loadFromFirebase();
+  await sb.FirebaseSync.save(sb.AppData.state);
+  assert(enviados.length === 1 && sb.AppData.isLocalCacheSynced(), "depois da leitura envia, e a confirmação marca a cópia como enviada");
+}
+
+console.log("\n[18] Saída: só confirma quando o servidor tem tudo");
+{
+  const sb = loadSandbox({ quiet: true });
+  const enviados = [];
+  const liberar = [];
+  let modo = "ok";
+  sb.window.firebaseDB = {
+    ref: () => ({
+      update: (v) => {
+        enviados.push(v);
+        if (modo === "falha") return Promise.reject(new Error("rede"));
+        if (modo === "espera") return new Promise((resolve, reject) => liberar.push({ resolve, reject }));
+        return Promise.resolve();
+      },
+      on() {}, off() {}
+    })
+  };
+  await connect(sb);
+  const A = sb.AppData;
+  const KEY = "chezPituPeopleSystem.v1";
+  const pausa = () => new Promise((r) => setTimeout(r, 10));
+  const nota = (texto) => A.saveScaleNote(CO, "2026-06", texto);
+  nota("um");
+  assert(await sb.FirebaseSync.confirmPending(A.state), "tudo enviado: confirma");
+  const antes = enviados.length;
+  assert((await sb.FirebaseSync.confirmPending(A.state)) && enviados.length === antes, "sem pendência não grava nada");
+  modo = "falha";
+  nota("dois");
+  await pausa();
+  assert((await sb.FirebaseSync.confirmPending(A.state)) === false && !A.isLocalCacheSynced(), "envio que falha: não confirma");
+  assert(A.clearLocalCache() === false && sb.localStorage.getItem(KEY), "e a cópia local NÃO é apagada");
+  modo = "ok";
+  assert((await sb.FirebaseSync.confirmPending(A.state)) && A.isLocalCacheSynced(), "voltou a rede: reenvia e confirma");
+  // Um envio falha enquanto outro, mais novo, dá certo: o primeiro ainda falta.
+  modo = "espera";
+  nota("três");
+  A.saveDocLink("pf-cac", { name: "x", service: "y", url: "z", active: true }, "teste");
+  liberar[0].reject(new Error("rede"));
+  await pausa();
+  liberar[1].resolve();
+  await pausa();
+  assert(!A.isLocalCacheSynced(), "falha no meio de envios simultâneos não é dada como enviada");
+  modo = "ok";
+  assert(await sb.FirebaseSync.confirmPending(A.state), "a saída reenvia o que faltou");
+  assert(A.clearLocalCache() && !sb.localStorage.getItem(KEY), "tudo confirmado: a cópia local é apagada");
+  A.setRemoteState(A.state);
+  assert(!sb.localStorage.getItem(KEY), "depois da limpeza a página não regrava a cópia");
 }
 
 console.log(`\n=== RESULTADO: ${passed} asserções OK, ${failed} falha(s) ===\n`);

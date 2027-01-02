@@ -20,8 +20,24 @@ js/cargos.js
 Tela Cargos e Salários (sub-abas Funções e Salários / Comissões).
 
 js/processo-seletivo.js
-Aba Processo Seletivo do menu: só navegação, hospeda as sub-abas (hoje, Quadro
-de Vagas) em painéis permanentes. Sub-aba nova: incluir em SUB_TABS.
+Aba Processo Seletivo do menu: só navegação, hospeda as sub-abas (Quadro de
+Vagas e Verificação Documental) em painéis permanentes. Sub-aba nova: incluir em
+SUB_TABS.
+
+js/session.js
+Saída por inatividade e limpeza da cópia local ao sair (só com tudo enviado).
+
+js/politica-senha.js
+Troca de senha a cada 90 dias. Cópia de projetos/chezpitu-firebase/hosting/shared.
+
+js/auth.js
+Login (Firebase Auth). Só abre para admin ou módulo RH, mesma condição das
+regras do banco (fonte oficial em projetos/chezpitu-firebase).
+
+js/doc-verification.js
+Verificação Documental: atalhos para portais oficiais, acesso por login (hash do
+e-mail) e validação de endereço. Edições em state.docLinks; no Firebase,
+aninhadas em scaleCodeConfig.__docLinks.
 
 js/quadro-vagas.js
 Tela Quadro de Vagas, sub-aba de Processo Seletivo (sub-abas Vagas em aberto / Painel RH / Recrutamento e

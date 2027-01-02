@@ -1,8 +1,50 @@
+// CÓPIA PARA CONSULTA — NÃO PUBLICAR DAQUI. Fonte oficial: projetos/chezpitu-firebase
+// (o mesmo banco guarda o sistema EPI). Cópia de 2027-01-02.
 {
   "rules": {
     "sistemaRH": {
-      ".read": "auth !== null",
-      ".write": "auth !== null"
+      ".read": "auth != null && auth.token.empresa === 'chezpitu' && (auth.token.role === 'admin' || auth.token.rhEscrita === true)",
+      ".write": "auth != null && auth.token.empresa === 'chezpitu' && (auth.token.role === 'admin' || auth.token.rhEscrita === true) && newData.child('funcionarios').exists() && newData.child('empresas').exists()",
+      "empresas": {
+        ".read": "auth != null && auth.token.empresa === 'chezpitu' && auth.token.rhCadastro === true"
+      },
+      "funcionarios": {
+        ".read": "auth != null && auth.token.empresa === 'chezpitu' && auth.token.rhCadastro === true"
+      },
+      "ferias": {
+        "$empresa": {
+          "__rh": {
+            "cargos": {
+              ".read": "auth != null && auth.token.empresa === 'chezpitu' && auth.token.rhCargos === true"
+            }
+          }
+        }
+      }
+    },
+    "sistemaEPI": {
+      ".read": "auth != null && root.child('sistemaEPI/usuarios').child(auth.uid).exists()",
+      "usuarios": {
+        ".write": "auth != null && auth.token.empresa === 'chezpitu' && (!data.exists() || root.child('sistemaEPI/usuarios').child(auth.uid).child('papel').val() === 'admin')",
+        "$uid": {
+          ".read": "auth != null && auth.uid === $uid",
+          ".write": "auth != null && auth.token.empresa === 'chezpitu' && auth.uid === $uid && !data.exists() && (newData.child('papel').val() === 'operador' || (newData.child('papel').val() === 'admin' && auth.token.role === 'admin'))"
+        }
+      },
+      "catalogo": {
+        ".write": "auth != null && (root.child('sistemaEPI/usuarios').child(auth.uid).child('papel').val() === 'admin' || root.child('sistemaEPI/usuarios').child(auth.uid).child('papel').val() === 'operador')"
+      },
+      "estoque": {
+        ".write": "auth != null && (root.child('sistemaEPI/usuarios').child(auth.uid).child('papel').val() === 'admin' || root.child('sistemaEPI/usuarios').child(auth.uid).child('papel').val() === 'operador')"
+      },
+      "movimentos": {
+        ".write": "auth != null && (root.child('sistemaEPI/usuarios').child(auth.uid).child('papel').val() === 'admin' || root.child('sistemaEPI/usuarios').child(auth.uid).child('papel').val() === 'operador')"
+      },
+      "entregas": {
+        ".write": "auth != null && (root.child('sistemaEPI/usuarios').child(auth.uid).child('papel').val() === 'admin' || root.child('sistemaEPI/usuarios').child(auth.uid).child('papel').val() === 'operador')"
+      },
+      "arquivos": {
+        ".write": "auth != null && (root.child('sistemaEPI/usuarios').child(auth.uid).child('papel').val() === 'admin' || root.child('sistemaEPI/usuarios').child(auth.uid).child('papel').val() === 'operador')"
+      }
     }
   }
 }
