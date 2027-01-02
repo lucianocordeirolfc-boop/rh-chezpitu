@@ -19,7 +19,8 @@ Pedido: excluir a sub-aba; não será possível usá-la por ora.
   Civil – RJ por `https://certidaocacciifppcerj.detran.rj.gov.br/` (informado pelo
   usuário).
 - Nenhum atalho havia sido editado no banco; nenhum dado alterado.
-- **Publicação:** aguardando autorização do usuário.
+- **Publicação:** autorizada ("sim"). Versão **`20270102.04`**, commit `0402b1b`
+  (+ carimbo). Aguardando aprovação do usuário.
 
 ## 2027-01-02 (5) — Tela Acessos: abas do RH por login
 
