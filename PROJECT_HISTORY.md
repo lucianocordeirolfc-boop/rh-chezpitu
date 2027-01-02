@@ -19,7 +19,10 @@ Vagas para dentro dela como sub-aba.
 - **js/manual.js** e documentação atualizados.
 - **Testes:** nova suíte `verify-processo-seletivo.mjs` (menu real no navegador).
   Nenhum dado de produção lido ou alterado.
-- **Publicação:** aguardando autorização do usuário.
+- **Resultado:** `npm test` 47/47; 63/63 suítes.
+- **Publicação:** autorizada ("sim"). Versão **`20270102.01`**, commit `e8dbd71`
+  (+ carimbo), Firebase Hosting, push em `origin/main`. Aguardando aprovação do
+  usuário.
 
 ## 2026-12-30 (6) — Aprovação da versão 20261230.03 + conferência do passado
 

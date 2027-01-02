@@ -8,9 +8,9 @@
 ## Identificação
 
 - **Projeto:** RH Chez Pitu — Sistema de Gestão de Pessoal (SPA web)
-- **Versão atual:** `20261230.03` (exibida como `v2026.12.30.03`) — fonte: `js/version.js`
+- **Versão atual:** `20270102.01` (exibida como `v2027.01.02.01`) — fonte: `js/version.js`
 - **Branch atual:** `main` — sincronizado com `origin/main`
-- **Último commit de código:** `c946029` — feat(escala): domingos alternados não perde folga (+ carimbo) — `20261230.03` publicada e aprovada pelo usuário em 2026-12-30. Antes: `abda40b` — fix(escala): semana de domingo a sábado (+ carimbo) — `20261230.02` publicada e aprovada pelo usuário em 2026-12-30. Antes: `85d8ba1` — feat(escala): domingo de folga tira a folga mais próxima (+ carimbo) — `20261230.01` publicada e aprovada pelo usuário em 2026-12-30. Antes: `6b8506a` — feat(cadastro): CPF repetido só com nova admissão (+ carimbo) — `20261229.01` publicada e aprovada pelo usuário em 2026-12-29. Antes: `8ebac54` — feat(cadastro): Alterar horários em lote (+ carimbo) — `20261228.01` publicada e aprovada pelo usuário em 2026-12-28. Antes: `140e49a` — feat(escala): código HO (Home Office)
+- **Último commit de código:** `e8dbd71` — feat(processo-seletivo): aba com Quadro de Vagas como sub-aba (+ carimbo) — `20270102.01` publicada em 2027-01-02, aguardando aprovação do usuário. Antes: `c946029` — feat(escala): domingos alternados não perde folga (+ carimbo) — `20261230.03` publicada e aprovada pelo usuário em 2026-12-30. Antes: `abda40b` — fix(escala): semana de domingo a sábado (+ carimbo) — `20261230.02` publicada e aprovada pelo usuário em 2026-12-30. Antes: `85d8ba1` — feat(escala): domingo de folga tira a folga mais próxima (+ carimbo) — `20261230.01` publicada e aprovada pelo usuário em 2026-12-30. Antes: `6b8506a` — feat(cadastro): CPF repetido só com nova admissão (+ carimbo) — `20261229.01` publicada e aprovada pelo usuário em 2026-12-29. Antes: `8ebac54` — feat(cadastro): Alterar horários em lote (+ carimbo) — `20261228.01` publicada e aprovada pelo usuário em 2026-12-28. Antes: `140e49a` — feat(escala): código HO (Home Office)
   (+ carimbo) — `20261218.01` publicada e aprovada pelo usuário em 2026-12-18. Antes: `9064193` — feat(escala): contador "Folgas: X de 9"
   na linha do funcionário (+ carimbo) — **`20261201.03` em produção, aprovada pelo
   usuário em 2026-12-01**. Antes: `058b0d2` — feat(contador): folga trabalhada (FT)
@@ -39,6 +39,10 @@
   datas de compensação da Raquel (perdidas em 07/08), se o usuário as obtiver.
   Anteriores `.05`–`.07` aprovadas em 2026-11-29. Pendente: decidir
   compensações da Cinthia (Pengold) em dias de férias (01/07 e 03/07). Pendente do usuário: configurar Jéssica (Folga fixa Sábado + 2ª folga fixa Domingo) no Cadastro.
+
+## ▶ 2027-01-02 (1) — `20270102.01` em produção — aguardando aprovação: aba Processo Seletivo
+
+- Quadro de Vagas virou sub-aba de Processo Seletivo (`js/processo-seletivo.js`, só navegação). Teste `verify-processo-seletivo.mjs` (8). Ver PROJECT_HISTORY 2027-01-02 (1).
 
 ## ▶ 2026-12-30 (5) — `20261230.03` em produção — **aprovada pelo usuário em 2026-12-30**: Domingos alternados não perde folga
 
