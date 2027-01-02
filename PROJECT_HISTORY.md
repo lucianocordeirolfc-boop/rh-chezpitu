@@ -22,9 +22,14 @@ senha a cada 90 dias no RH, sair por inatividade e limpar o computador após Sai
 - **js/firebase-sync.js, js/data.js:** marca de "tudo confirmado pelo servidor";
   sem ela a cópia não é apagada. Nada é enviado antes da primeira leitura
   (evita gravar listas vazias por cima da base).
+- **7 contas bloqueadas excluídas** a pedido (25 restantes; cópia sem senha em
+  `backups-rh-chezpitu`). Regras do banco publicadas e conferidas no ar (projeto
+  central, commit `ae6f278`). Pendente lá: functions + migração de 3 contas, só
+  para futuros usuários apenas de EPI/Comissões.
 - **Testes:** `verify-acesso-rh.mjs` (29) e `verify-sync-chaves.mjs` (85).
   Nenhum dado do RH em produção alterado.
-- **Publicação:** aguardando autorização do usuário.
+- **Publicação:** autorizada ("pode publicar tudo"). Versão **`20270102.02`**,
+  commit `498b75f` (+ carimbo). Aguardando aprovação do usuário.
 
 ## 2027-01-02 (3) — Perfis de acesso nas regras do Firebase e login só com acesso ao RH
 
@@ -41,7 +46,8 @@ não autorizado.
 - **database.rules.json:** estava defasado (sem o EPI); virou cópia com aviso.
 - **Testes:** nova suíte `verify-acesso-rh.mjs` (12). Nenhum dado, conta ou regra
   de produção alterado.
-- **Publicação:** aguardando autorização do usuário.
+- **Publicação:** autorizada ("pode publicar tudo"). Versão **`20270102.02`**,
+  commit `498b75f` (+ carimbo). Aguardando aprovação do usuário.
 
 ## 2027-01-02 (2) — Sub-aba Verificação Documental (Processo Seletivo)
 
@@ -62,7 +68,8 @@ Pedido: implantar a sub-aba do documento
   verificação anti-robô e depende de conferência manual.
 - **Testes:** nova suíte `verify-verificacao-documental.mjs`. Nenhum dado de
   produção lido ou alterado.
-- **Publicação:** aguardando autorização do usuário.
+- **Publicação:** autorizada ("pode publicar tudo"). Versão **`20270102.02`**,
+  commit `498b75f` (+ carimbo). Aguardando aprovação do usuário.
 
 ## 2027-01-02 (1) — Aba Processo Seletivo, com Quadro de Vagas como sub-aba
 
